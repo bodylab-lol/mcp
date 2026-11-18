@@ -611,7 +611,7 @@
                   "type": "object",
                   "properties": {
                     "key": {
-                      "description": "Which wellness signal this is. Known values: hrv, restingHr, sleep, energy. Treat unknown values as \"other\".",
+                      "description": "Which wellness signal this is. Known values: hrv, hrvSdnn, restingHr, sleep, sleepTime, energy. Treat unknown values as \"other\".",
                       "type": "string"
                     },
                     "label": {
@@ -647,6 +647,17 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "description": "Why a signal with readings isn't scoring, where `state` alone would mislead: `fortnight_short` (baselining) — fewer than 10 of the last 14 nights have a figure, so time asleep has no fortnight's median yet; `none_lately` (missing) — nights are on record but none in the last 3 days. Null for every other case and signal. Known values: fortnight_short, none_lately. Treat unknown values as \"other\".",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -655,7 +666,8 @@
                     "state",
                     "score",
                     "weight",
-                    "z"
+                    "z",
+                    "reason"
                   ]
                 }
               },
@@ -7926,7 +7938,7 @@
     {
       "name": "get_progress",
       "title": "What got better",
-      "description": "What has improved lately and what has changed, across everything Body Lab records: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass and composition, blood pressure, resting heart rate, HRV, and every blood marker. Lifts are weights actually lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so measurement noise is never reported as a result. Use for 'what's improved?' or 'any PRs lately?'. The `improvement` flag decides your tone: where it is true the athlete trained for that number to move and you may say so. Where it is false Body Lab asserts no better direction — that covers body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate and every blood marker — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.",
+      "description": "What has improved lately and what has changed, across everything Body Lab records: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass and composition, blood pressure, resting heart rate, HRV, and every blood marker. Lifts are weights actually lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so measurement noise is never reported as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where it is true the athlete trained for that number to move and you may say so. Where it is false Body Lab asserts no better direction — that covers body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate and every blood marker — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.",
       "scope": "training:read",
       "readOnly": true,
       "inputSchema": {
@@ -8001,18 +8013,86 @@
             "items": {
               "type": "string"
             }
+          },
+          "totals": {
+            "description": "Sessions, time and distance this year, this week so far and all of last week, on the athlete's calendar. A workout two sources recorded counts once, as on list_activities. Weeks run Monday to Sunday. Null when the totals couldn't be read this time; the notes above are still current.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "today": {
+                    "description": "Today on the athlete's calendar, which every span below is counted from.",
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "yearToDate": {
+                    "description": "From January 1 in the athlete's time zone through today.",
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "thisWeek": {
+                    "description": "From this week's Monday through today: the same week `block.week.startDate` on the recommendation names.",
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "lastWeek": {
+                    "description": "The whole of the Monday-to-Sunday week before this one, which may begin in the previous year.",
+                    "$ref": "#/$defs/__schema1"
+                  }
+                },
+                "required": [
+                  "today",
+                  "yearToDate",
+                  "thisWeek",
+                  "lastWeek"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "since",
           "notes",
-          "waitingOn"
+          "waitingOn",
+          "totals"
         ],
         "$defs": {
           "__schema0": {
             "description": "A day on the athlete's own calendar: YYYY-MM-DD, no time zone.",
             "type": "string",
             "format": "date"
+          },
+          "__schema1": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "description": "The first day counted, inclusive.",
+                "$ref": "#/$defs/__schema0"
+              },
+              "to": {
+                "description": "The last day counted, inclusive. Today for a span still running.",
+                "$ref": "#/$defs/__schema0"
+              },
+              "sessions": {
+                "description": "Workouts in the span: each grouped activity once, and each strength session logged without a recording.",
+                "type": "integer"
+              },
+              "durationS": {
+                "description": "Their recorded duration, summed. A session with no duration adds nothing.",
+                "type": "number"
+              },
+              "distanceM": {
+                "description": "Their recorded distance, summed. Sessions without a distance (most lifts, a swim with no length) add nothing.",
+                "type": "number"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "sessions",
+              "durationS",
+              "distanceM"
+            ]
           }
         }
       }
@@ -8265,7 +8345,7 @@
                   "type": "object",
                   "properties": {
                     "key": {
-                      "description": "Which wellness signal this is. Known values: hrv, restingHr, sleep, energy. Treat unknown values as \"other\".",
+                      "description": "Which wellness signal this is. Known values: hrv, hrvSdnn, restingHr, sleep, sleepTime, energy. Treat unknown values as \"other\".",
                       "type": "string"
                     },
                     "label": {
@@ -8301,6 +8381,17 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "description": "Why a signal with readings isn't scoring, where `state` alone would mislead: `fortnight_short` (baselining) — fewer than 10 of the last 14 nights have a figure, so time asleep has no fortnight's median yet; `none_lately` (missing) — nights are on record but none in the last 3 days. Null for every other case and signal. Known values: fortnight_short, none_lately. Treat unknown values as \"other\".",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -8309,7 +8400,8 @@
                     "state",
                     "score",
                     "weight",
-                    "z"
+                    "z",
+                    "reason"
                   ]
                 }
               },
@@ -9962,7 +10054,7 @@
                   ]
                 },
                 "sleepMinutes": {
-                  "description": "Minutes asleep on the night that ended this morning, awake time excluded, as the source's sleep tracking measured it. Not used by readiness.",
+                  "description": "Minutes asleep on the night that ended this morning, awake time excluded, as the source's sleep tracking measured it. Readiness reads it only as the median of the last 14 nights against the athlete's own normal, never one night, and only when no device sleep score is present.",
                   "anyOf": [
                     {
                       "type": "integer",
