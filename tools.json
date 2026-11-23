@@ -586,6 +586,7 @@
             "type": "object",
             "properties": {
               "band": {
+                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -595,6 +596,7 @@
                 ]
               },
               "score": {
+                "description": "The composite, −1 to +1, positive meaning recovered. Null when no signal scored, which `restingHrRaised` can still make an amber morning.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -638,7 +640,7 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's is its 7-day mean against the spread of 7-day means; resting heart rate's is its 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -682,6 +684,7 @@
                 ]
               },
               "restingHrDelta": {
+                "description": "Resting heart rate's 7-day mean minus its baseline (the 60 days before that week), in bpm. Null unless resting heart rate scored.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -690,6 +693,23 @@
                     "type": "null"
                   }
                 ]
+              },
+              "restingHrRaised": {
+                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does. Absent means not raised.",
+                "type": "boolean"
+              },
+              "restingHrHeld": {
+                "description": "`restingHrRaised` is what made the band amber: without it the composite was green or had nothing to score. Absent means not held.",
+                "type": "boolean"
+              },
+              "hrvScored": {
+                "description": "HRV (overnight, or the Apple Watch estimate in its place) scored this morning, which decides the band edges described on `band`. Read this rather than working it out from the contributors. Absent from an older server.",
+                "type": "boolean"
+              },
+              "restingHrTrendDays": {
+                "description": "Mornings in a row, ending this one, that were amber only because resting heart rate's 7-day mean was above the athlete's usual. 0 on any other morning. From 14 the rationale says how long; it changes nothing about the session.",
+                "type": "integer",
+                "minimum": 0
               }
             },
             "required": [
@@ -7390,7 +7410,7 @@
                 "type": "object",
                 "properties": {
                   "activities": {
-                    "description": "Recorded or typed-in activities.",
+                    "description": "Recorded or typed-in activities, less any strength recording that stands for a session already in strengthSessions, so activities + strengthSessions counts each workout once.",
                     "type": "integer"
                   },
                   "durationS": {
@@ -7400,7 +7420,7 @@
                     "type": "number"
                   },
                   "strengthSessions": {
-                    "description": "Strength sessions logged in Body Lab.",
+                    "description": "Strength sessions: those logged in Body Lab, plus at most one a day for a device-recorded strength workout of 20 minutes or more on a day with none logged. The count the strength floor reads.",
                     "type": "integer"
                   },
                   "restDays": {
@@ -7573,12 +7593,20 @@
                 "description": "Sessions in the 14 days to the Sunday, the count the engine's own rule reads.",
                 "type": "integer"
               },
+              "recordedSessions": {
+                "description": "How many of `sessions` were counted from a device-recorded strength workout rather than logged: at most one a day, and never on a day with a logged session.",
+                "type": "integer"
+              },
+              "shortRecordings": {
+                "description": "Strength workouts a device recorded that were too short to count as a session (under 20 minutes), on days nothing else counted. A second recording on a day that already counts isn't included: it wouldn't change the count.",
+                "type": "integer"
+              },
               "unloggedRecordings": {
-                "description": "Strength workouts a device recorded that were never logged, which the floor can't count.",
+                "description": "Deprecated: the same number as shortRecordings, under the name it had when every unlogged strength recording was left out of the count. Read shortRecordings.",
                 "type": "integer"
               },
               "liftsOnHardDays": {
-                "description": "Logged lifts on a day that also held an interval session (a long steady session doesn't count). Counted at every focus; the summary mentions it only for the two strength options, which keep lifts off interval days.",
+                "description": "Lifts, logged or counted from a recording, on a day that also held an interval session (a long steady session doesn't count). Counted at every focus; the summary mentions it only for the two strength options, which keep lifts off interval days.",
                 "type": "integer"
               },
               "focus": {
@@ -8273,6 +8301,11 @@
                 "type": "integer"
               },
               "strengthSessionsLast14": {
+                "description": "Strength sessions in the last 14 days: those logged, plus at most one a day for a device-recorded strength workout of 20 minutes or more on a day with none logged.",
+                "type": "integer"
+              },
+              "strengthFloorLast14": {
+                "description": "The strength sessions in 14 days the athlete's training focus asks for, which strengthSessionsLast14 is measured against: 4, or 6 at either strength option.",
                 "type": "integer"
               },
               "meetsStrengthFloor": {
@@ -8320,6 +8353,7 @@
             "type": "object",
             "properties": {
               "band": {
+                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -8329,6 +8363,7 @@
                 ]
               },
               "score": {
+                "description": "The composite, −1 to +1, positive meaning recovered. Null when no signal scored, which `restingHrRaised` can still make an amber morning.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -8372,7 +8407,7 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's is its 7-day mean against the spread of 7-day means; resting heart rate's is its 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -8416,6 +8451,7 @@
                 ]
               },
               "restingHrDelta": {
+                "description": "Resting heart rate's 7-day mean minus its baseline (the 60 days before that week), in bpm. Null unless resting heart rate scored.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -8424,6 +8460,23 @@
                     "type": "null"
                   }
                 ]
+              },
+              "restingHrRaised": {
+                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does. Absent means not raised.",
+                "type": "boolean"
+              },
+              "restingHrHeld": {
+                "description": "`restingHrRaised` is what made the band amber: without it the composite was green or had nothing to score. Absent means not held.",
+                "type": "boolean"
+              },
+              "hrvScored": {
+                "description": "HRV (overnight, or the Apple Watch estimate in its place) scored this morning, which decides the band edges described on `band`. Read this rather than working it out from the contributors. Absent from an older server.",
+                "type": "boolean"
+              },
+              "restingHrTrendDays": {
+                "description": "Mornings in a row, ending this one, that were amber only because resting heart rate's 7-day mean was above the athlete's usual. 0 on any other morning. From 14 the rationale says how long; it changes nothing about the session.",
+                "type": "integer",
+                "minimum": 0
               }
             },
             "required": [
