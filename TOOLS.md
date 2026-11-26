@@ -191,7 +191,7 @@ Scope: `training:read`. Read-only.
 
 ## `get_recovery` — Recovery readings
 
-Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100). Days without readings are absent. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.
+Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100), minutes asleep, and where the device measures it the night's average blood oxygen while asleep (sleepSpo2Pct, %). Days without readings are absent. Blood oxygen is the device's own estimate and Body Lab doesn't interpret it: report the number if asked, without calling it low, normal or a sign of anything. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.
 
 Scope: `training:read`. Read-only.
 
@@ -217,7 +217,7 @@ Scope: `training:read`. Read-only.
 
 | Argument | Type | |
 | --- | --- | --- |
-| `types` | array | The series to return. restingHrBpm, hrvMs (overnight RMSSD), sleepScore and energyScore (each device's own 0–100 scale), sleepMinutes: one value per morning. steps: one count per day. weightKg, vo2maxMlKgMin, vo2maxCyclingMlKgMin, ftpW, lthrBpm, lthrCyclingBpm, thresholdSpeedMs (m/s): dated values, measured when they were. bloodPressure: every reading, grouped into sittings. at least 1, at most 15 |
+| `types` | array | The series to return. restingHrBpm, hrvMs (overnight RMSSD), sleepScore and energyScore (each device's own 0–100 scale), sleepMinutes, sleepSpo2Pct (the night's average blood oxygen while asleep, a device estimate Body Lab doesn't interpret): one value per morning. steps: one count per day. weightKg, vo2maxMlKgMin, vo2maxCyclingMlKgMin, ftpW, lthrBpm, lthrCyclingBpm, thresholdSpeedMs (m/s): dated values, measured when they were. bloodPressure: every reading, grouped into sittings. at least 1, at most 16 |
 | `days` | integer (optional) | How many days back, ending at `to` (default today), counting both ends. Defaults to 90. Not with `from`. min 1, max 732 |
 | `from` |  (optional) | First day, inclusive, on the athlete's calendar (take today from get_today). Not with `days`. |
 | `to` |  (optional) | Last day, inclusive. Defaults to today; a later day is treated as today. |
@@ -253,6 +253,71 @@ Scope: `training:read`. Read-only.
 | `query` | string (optional) | Words matched against each exercise's name and other names — 'squat', 'rdl', 'skull crusher', 'pushup'. Every word must match, whole or as the start of a word ('sq', 'dumbb'); plurals find singulars. Exact names rank first, then whole words, then prefixes. |
 | `movementPattern` | string (optional) |  |
 | `muscle` | string (optional) | Only exercises chosen for this muscle group: biceps, triceps, delts, chest, lats, upper_back, quads, hamstrings, glutes, adductors, calves, trunk. |
+
+## `log_strength_session` — Log a strength workout
+
+Logs a strength workout the athlete did, exactly as if they'd logged it in Body Lab: it counts toward their strength floor, training load, Progress records and lift trends, and today's session. Use exercise ids from find_exercises; a name is used only if it names one exercise outright, otherwise nothing is logged and the candidates come back to ask about. Sets take reps or seconds (whichever the exercise is counted in), a weight in the athlete's display units or `weightUnit`, and warm-up and assisted flags. Time is a date and HH:MM on their clock — now by default; an earlier day needs a time; never the future. A recording from the same time is linked by itself. Before calling, read the workout back — every exercise, set, rep and weight — and get the athlete's yes. Returns what was saved and any record it set. Sending the identical session again logs nothing new.
+
+Scope: `strength:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `exercises` | array | In the order they were done, each with its sets. An exercise done in two separate blocks is two entries. At most 200 sets in all. at least 1, at most 40 |
+| `exercises[].exerciseId` | string (optional) | The exercise's id from find_exercises. Give this or `name`. |
+| `exercises[].name` | string (optional) | The exercise's name as the athlete said it, when you have no id. Used only if the catalogue answers it outright; otherwise nothing is logged and the candidates come back to ask about. |
+| `exercises[].sets` | array | In the order they were done. at least 1, at most 200 |
+| `exercises[].sets[].reps` |  (optional) | Repetitions done, for an exercise counted in reps (find_exercises' `defaultUnit`). |
+| `exercises[].sets[].seconds` |  (optional) | Seconds, for an exercise counted in seconds — a plank, a hang, a carry. Give reps or seconds, whichever the exercise is counted in. |
+| `exercises[].sets[].weight` | number (optional) | The load, in `weightUnit`: the total, bar or both dumbbells included. Leave it out for bodyweight. Always a positive number; assistance is `assisted`. min 0, max 2205 |
+| `exercises[].sets[].assisted` | boolean (optional) | `weight` is assistance taken off — an assisted pull-up machine's counterweight, a band. Only on an exercise whose `allowsAssistance` is true. default false |
+| `exercises[].sets[].warmup` | boolean (optional) | A warm-up set. Kept, and left out of volume, records and the weights Body Lab prescribes next. default false |
+| `exercises[].sets[].rir` | number (optional) | Reps in reserve: how many more the athlete could have done. If they give a set's RPE instead, it's 10 minus that. Leave it out if they didn't say. min 0, max 10 |
+| `date` | string (optional) | The day it happened, on the athlete's calendar. Defaults to today; an earlier day needs `time`. |
+| `time` | string (optional) | When it started, HH:MM on the athlete's own clock (24-hour). |
+| `durationS` | integer (optional) | How long the whole session took, in seconds (45 minutes is 2700). min 0, max 28800 |
+| `sessionRpe` | number (optional) | How hard the whole session was, 1–10. With a duration it gives the session its training load; leave it out if the athlete didn't say. min 1, max 10 |
+| `notes` | string (optional) | The athlete's own note, as they said it. |
+| `weightUnit` | string (optional) | The unit every `weight` is in. Defaults to the athlete's display units (get_profile's `units`: kg for metric, lb for imperial). |
+| `activityId` |  (optional) | A recording of the same workout from list_activities, to count the two as one. Leave it out and Body Lab links a recording from the same time by itself when exactly one fits, now or when it arrives. |
+| `routineId` |  (optional) | The strength routine on the calendar this was done from (list_strength_routines' `id`), so the weekly review counts its sets against the plan. |
+
+## `update_strength_session` — Correct a logged strength workout
+
+Corrects a strength workout this app logged with log_strength_session — a wrong weight, a missed set, the wrong day. Only sessions this app logged: one the athlete logged in Body Lab, or another app did, is refused, and the athlete changes it there. Pass `exercises` to replace every set (send them all, as they should now read), `date` or `time` to move it, or any single field; everything left out stays as it was. Read the change back to the athlete and get their yes before calling. Returns the session as now saved, with any record it now sets.
+
+Scope: `strength:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `sessionId` |  | The session to correct: log_strength_session's `session.id`. Only one this app logged. |
+| `exercises` | array (optional) | Every exercise and set, as they should now read. Replaces all the sets; leave it out to keep them. at least 1, at most 40 |
+| `exercises[].exerciseId` | string (optional) | The exercise's id from find_exercises. Give this or `name`. |
+| `exercises[].name` | string (optional) | The exercise's name as the athlete said it, when you have no id. Used only if the catalogue answers it outright; otherwise nothing is logged and the candidates come back to ask about. |
+| `exercises[].sets` | array | In the order they were done. at least 1, at most 200 |
+| `exercises[].sets[].reps` |  (optional) | Repetitions done, for an exercise counted in reps (find_exercises' `defaultUnit`). |
+| `exercises[].sets[].seconds` |  (optional) | Seconds, for an exercise counted in seconds — a plank, a hang, a carry. Give reps or seconds, whichever the exercise is counted in. |
+| `exercises[].sets[].weight` | number (optional) | The load, in `weightUnit`: the total, bar or both dumbbells included. Leave it out for bodyweight. Always a positive number; assistance is `assisted`. min 0, max 2205 |
+| `exercises[].sets[].assisted` | boolean (optional) | `weight` is assistance taken off — an assisted pull-up machine's counterweight, a band. Only on an exercise whose `allowsAssistance` is true. default false |
+| `exercises[].sets[].warmup` | boolean (optional) | A warm-up set. Kept, and left out of volume, records and the weights Body Lab prescribes next. default false |
+| `exercises[].sets[].rir` | number (optional) | Reps in reserve: how many more the athlete could have done. If they give a set's RPE instead, it's 10 minus that. Leave it out if they didn't say. min 0, max 10 |
+| `date` | string (optional) | Move it to this day, keeping its time unless `time` is given. |
+| `time` | string (optional) | Move it to this time, keeping its day unless `date` is given. |
+| `durationS` | integer or null (optional) | The session's length in seconds; null clears it. Left out, it stays. |
+| `sessionRpe` | number or null (optional) | The session's RPE, 1–10; null clears it. Left out, it stays. |
+| `notes` | string or null (optional) | The note; null clears it. Left out, it stays. |
+| `weightUnit` | string (optional) | The unit every `weight` is in. Defaults to the athlete's display units (get_profile's `units`: kg for metric, lb for imperial). |
+| `activityId` |  (optional) | Link it to this recording instead. Left out, the current link stays. |
+| `routineId` | null (optional) | The routine it was done from; null clears it. Left out, it stays. |
+
+## `delete_strength_session` — Remove a logged strength workout
+
+Removes a strength workout this app logged with log_strength_session — logged twice, or not the athlete's after all. Only sessions this app logged: one the athlete logged in Body Lab, or another app did, is refused. Removing is permanent: the sets leave the strength floor, load, Progress and the lift trends, and a recording it was linked to counts on its own again. Read the session's day, time and exercises back to the athlete and get their yes before calling.
+
+Scope: `strength:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `sessionId` | string | The session to remove: log_strength_session's `session.id`. Only one this app logged. |
 
 ## `suggest_routes` — Routes for today
 

@@ -80,26 +80,32 @@ Body Lab about today, put sessions you've arranged and strength routines
 you've chosen on your calendar and take them off again, add races and goals
 at priority B or C, see your lab results and add new ones, for example from a
 PDF or photo of a lab report, do the same with body composition scans
-such as DEXA, and read or record your daily updates: how you felt and what
-happened the night before, and the patterns Body Lab finds in them. It can't change your training history, delete anything, or make
-an event the A race your plan is built around — that's yours to do in Body
-Lab.
+such as DEXA, read or record your daily updates: how you felt and what
+happened the night before, and the patterns Body Lab finds in them, and log
+strength workouts you did. Apart from correcting or removing a strength
+workout it logged itself, it can't change your training history, delete
+anything, or make an event the A race your plan is built around — that's
+yours to do in Body Lab.
 
 | Tool | For |
 | --- | --- |
 | `get_today` | Today's (and tomorrow's) prescribed session, with heart-rate and power targets and, on runs once your critical speed is known, a pace; the reasons behind it, alternatives, readiness, and what Body Lab is calling out today: a pattern in sleep or recovery readings, a new best, a note about the plan, or missing data |
 | `set_today_context` | Tells Body Lab how long you have today, what equipment is to hand and which sports are out, and returns the re-prescribed session. Today only. Needs `today:write` |
+| `set_equipment_place` | Says where you're training — one of the places you named in Body Lab, such as your garage or a hotel gym, or what's to hand just for today — and returns the session Body Lab writes for it. Needs `equipment:write` |
 | `get_week` | The next seven days as the engine projects them: detailed through tomorrow, summarised after, and shifting each morning |
 | `schedule_session` | Puts a session you've arranged — a club ride, a run with a friend — on your calendar, one entry per occurrence, so Body Lab plans the week around it. The same session twice is stored once. Needs `schedule:write` |
 | `schedule_strength_routine` | Puts strength routines you've chosen — a program's days, a session a coach wrote — on your calendar: named exercises from Body Lab's catalogue with sets, reps, rest and a weight, a share of your max or reps in reserve. Leave a weight out and Body Lab fills it on the day from your own lifting; a weight you state is kept as given. A routine on its own is that day's session, and you run and log it in Body Lab's strength runner. The same routine twice on a day is stored once; an exercise Body Lab doesn't have is refused with suggestions. Needs `schedule:write` |
 | `list_strength_routines` | The strength routines on your calendar over up to 60 days, each with its exercises, sets, reps and weights as written |
 | `withdraw_session` | Takes a session you arranged, or a strength routine, off the calendar again. It's kept and marked withdrawn, never deleted; Body Lab's own sessions can't be touched. Needs `schedule:write` |
+| `log_strength_session` | Logs a strength workout you did, the same as logging it in Body Lab: exercises from Body Lab's catalogue (by `find_exercises` id, or a name only when it matches one exercise), each set as reps or seconds held, weights in your units, warm-up and assisted sets. It's dated now unless you say otherwise, never in the future, and linked to a recording from your watch or phone at the same time. It answers with what was saved and any record you set. The same workout sent twice is logged once. Needs `strength:write` |
+| `update_strength_session` | Corrects a strength workout this assistant logged. It can't change one you logged yourself. Needs `strength:write` |
+| `delete_strength_session` | Removes a strength workout this assistant logged, after reading it back to you. It can't remove one you logged yourself. Needs `strength:write` |
 | `schedule_event` | Adds a race or goal at priority B or C. It refuses to add an A event, and can't edit one: both are yours to do in Body Lab. Needs `events:write` |
 | `remove_event` | Takes off a race it added itself, after reading it back to you. It can't remove one you entered, and can't remove an A race even if it added it — promoting a race to A is your decision, so taking it back is too. Removing is permanent. Needs `events:write` |
 | `get_weekly_review` | How a complete week went against what was prescribed, load against the band, the strength floor, and whether training so far supports an upcoming event |
 | `get_training_status` | Fitness, fatigue, form, workload ratio, strain, intensity balance, week by week, and critical speed for runners: the pace at the edge of sustainable hard running, from your own recent hard runs, with its ± |
 | `list_activities`, `get_activity` | Your activities, and one in detail with load, zones, power and speed bests and plan adherence |
-| `get_recovery` | Morning resting HR, HRV, sleep and energy scores |
+| `get_recovery` | Morning resting HR, HRV, sleep and energy scores, and blood oxygen while asleep when your device measures it (shown as recorded, never interpreted) |
 | `get_daily_steps` | Steps counted each day, with the source each count came from and the mean of the last seven complete days. Each day is one source's count, never several devices added together; today's is marked as so far |
 | `get_measurements` | Any of your measurement series over a range, several at once: morning readings, steps, weight, VO2max, FTP and threshold values, and every blood pressure reading grouped into sittings. Up to two years per series, within a budget per answer |
 | `get_strength` | The strength session Body Lab would prescribe now, estimated maxes, recent sessions |
@@ -129,6 +135,7 @@ and each is off unless you turn it on when you approve an assistant:
 | --- | --- |
 | `training:read` | See your training, recovery, activities and profile |
 | `today:write` | Tell Body Lab about today: your time, equipment and sports you can't do. It can't change your training history |
+| `equipment:write` | Switch which of your places your sessions are written for — your garage, a hotel gym — and add one just for today. It can't name or delete a place, or change your training history |
 | `schedule:write` | Put sessions and strength routines on your calendar — a routine's exercises, sets, reps and weights included — and take them off again. It can't change your training history |
 | `events:write` | Add and remove races and goals you give it. It can't make one an A race — that rebuilds months of your plan, and you do that in Body Lab |
 | `checkins:read` | See your daily updates: how you felt, what you noted about yesterday, including drinks and your cycle, and the patterns Body Lab found |
@@ -137,6 +144,7 @@ and each is off unless you turn it on when you approve an assistant:
 | `labs:write` | Add lab results you give it. It can't change or delete them |
 | `body:read` | See your body composition scans |
 | `body:write` | Add body composition scans you give it. It can't change or delete them |
+| `strength:write` | Log strength workouts you did, and correct or remove ones it logged. It can't change a workout you logged yourself, or anything else in your training history |
 
 `schedule:write` covers sessions you've arranged and strength routines you've
 chosen, and nothing Body Lab prescribed: a withdrawn session stays on record,
@@ -187,9 +195,9 @@ The server follows the MCP authorization spec (2026-07-28):
 - **Clients:** public only (`token_endpoint_auth_method: none`). Refresh
   tokens rotate. Revoke at `/oauth/revoke`.
 - **Scopes:** `training:read` (every connection), plus the optional
-  `today:write`, `schedule:write`, `events:write`, `checkins:read`,
-  `checkins:write`, `labs:read`, `labs:write`, `body:read` and `body:write`.
-  A 401 names all ten; the athlete chooses the
+  `today:write`, `equipment:write`, `schedule:write`, `events:write`, `checkins:read`,
+  `checkins:write`, `labs:read`, `labs:write`, `body:read`, `body:write` and
+  `strength:write`. A 401 names all twelve; the athlete chooses the
   optional ones on the consent page, and the token response's `scope` says
   what was granted. `tools/list` shows only the tools the grant covers. A
   `tools/call` for a tool it doesn't cover gets `403` with

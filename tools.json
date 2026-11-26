@@ -16,7 +16,8 @@
     "body:read": "See your body composition scans",
     "body:write": "Add body composition scans you give it. It can't change or delete them",
     "checkins:read": "See your daily updates: how you felt, what you noted about yesterday, including drinks and your cycle, and the patterns Body Lab found",
-    "checkins:write": "Record a daily update you give it. It can't change your training history"
+    "checkins:write": "Record a daily update you give it. It can't change your training history",
+    "strength:write": "Log strength workouts you did, and correct or remove ones it logged. It can't change a workout you logged yourself, or anything else in your training history"
   },
   "tools": [
     {
@@ -9800,6 +9801,28 @@
                       }
                     ]
                   },
+                  "routineId": {
+                    "description": "The strength routine it was logged from (`routineId` when it was logged), or null.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/__schema0"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "loggedBy": {
+                    "description": "The connected app that logged it, as its OAuth client id. Null when the athlete logged it themselves, in any of their own apps. A connected app may correct or delete only the sessions it logged.",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "sets": {
                     "type": "array",
                     "items": {
@@ -9884,6 +9907,8 @@
                   "sessionRpe",
                   "notes",
                   "load",
+                  "routineId",
+                  "loggedBy",
                   "sets"
                 ]
               },
@@ -10023,7 +10048,7 @@
     {
       "name": "get_recovery",
       "title": "Recovery readings",
-      "description": "Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100). Days without readings are absent. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.",
+      "description": "Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100), minutes asleep, and where the device measures it the night's average blood oxygen while asleep (sleepSpo2Pct, %). Days without readings are absent. Blood oxygen is the device's own estimate and Body Lab doesn't interpret it: report the number if asked, without calling it low, normal or a sign of anything. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.",
       "scope": "training:read",
       "readOnly": true,
       "inputSchema": {
@@ -10113,6 +10138,19 @@
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 1440
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "sleepSpo2Pct": {
+                  "description": "Average blood oxygen saturation (SpO2) while asleep on the night that ended this morning, whole percent, as the source device estimated it; each device measures it its own way. The night's average only, never its lowest. Body Lab doesn't interpret it: it isn't part of readiness or any recommendation, and it is not a medical reading. Null when the source of the day's readings reported none. Never typed in.",
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 50,
+                      "maximum": 100
                     },
                     {
                       "type": "null"
@@ -10297,9 +10335,9 @@
         "type": "object",
         "properties": {
           "types": {
-            "description": "The series to return. restingHrBpm, hrvMs (overnight RMSSD), sleepScore and energyScore (each device's own 0–100 scale), sleepMinutes: one value per morning. steps: one count per day. weightKg, vo2maxMlKgMin, vo2maxCyclingMlKgMin, ftpW, lthrBpm, lthrCyclingBpm, thresholdSpeedMs (m/s): dated values, measured when they were. bloodPressure: every reading, grouped into sittings.",
+            "description": "The series to return. restingHrBpm, hrvMs (overnight RMSSD), sleepScore and energyScore (each device's own 0–100 scale), sleepMinutes, sleepSpo2Pct (the night's average blood oxygen while asleep, a device estimate Body Lab doesn't interpret): one value per morning. steps: one count per day. weightKg, vo2maxMlKgMin, vo2maxCyclingMlKgMin, ftpW, lthrBpm, lthrCyclingBpm, thresholdSpeedMs (m/s): dated values, measured when they were. bloodPressure: every reading, grouped into sittings.",
             "minItems": 1,
-            "maxItems": 15,
+            "maxItems": 16,
             "type": "array",
             "items": {
               "type": "string",
@@ -10308,6 +10346,7 @@
                 "hrvMs",
                 "sleepScore",
                 "sleepMinutes",
+                "sleepSpo2Pct",
                 "energyScore",
                 "steps",
                 "weightKg",
@@ -10413,6 +10452,20 @@
           },
           "sleepMinutes": {
             "description": "Minutes asleep on the night that ended that morning. Newest first; days without a value are absent. Null when not requested.",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema1"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sleepSpo2Pct": {
+            "description": "Average blood oxygen (SpO2) while asleep on the night that ended that morning, whole percent, as the source device estimated it. The night's average only; not interpreted, not part of readiness, and not a medical reading. Newest first; days without a value are absent. Null when not requested.",
             "anyOf": [
               {
                 "type": "array",
@@ -10686,6 +10739,7 @@
           "hrvMs",
           "sleepScore",
           "sleepMinutes",
+          "sleepSpo2Pct",
           "energyScore",
           "steps",
           "weightKg",
@@ -12015,6 +12069,1173 @@
           "__schema0": {
             "description": "An item of equipment, as on the athlete's profile. Known values: barbell, rack, bench, dumbbells, kettlebells, pull_up_bar, low_bar, bands, step, machines. Treat unknown values as \"other\".",
             "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "log_strength_session",
+      "title": "Log a strength workout",
+      "description": "Logs a strength workout the athlete did, exactly as if they'd logged it in Body Lab: it counts toward their strength floor, training load, Progress records and lift trends, and today's session. Use exercise ids from find_exercises; a name is used only if it names one exercise outright, otherwise nothing is logged and the candidates come back to ask about. Sets take reps or seconds (whichever the exercise is counted in), a weight in the athlete's display units or `weightUnit`, and warm-up and assisted flags. Time is a date and HH:MM on their clock — now by default; an earlier day needs a time; never the future. A recording from the same time is linked by itself. Before calling, read the workout back — every exercise, set, rep and weight — and get the athlete's yes. Returns what was saved and any record it set. Sending the identical session again logs nothing new.",
+      "scope": "strength:write",
+      "readOnly": false,
+      "replaces": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exercises": {
+            "description": "In the order they were done, each with its sets. An exercise done in two separate blocks is two entries. At most 200 sets in all.",
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exerciseId": {
+                  "description": "The exercise's id from find_exercises. Give this or `name`.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "name": {
+                  "description": "The exercise's name as the athlete said it, when you have no id. Used only if the catalogue answers it outright; otherwise nothing is logged and the candidates come back to ask about.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "sets": {
+                  "description": "In the order they were done.",
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "reps": {
+                        "description": "Repetitions done, for an exercise counted in reps (find_exercises' `defaultUnit`).",
+                        "$ref": "#/$defs/__schema0"
+                      },
+                      "seconds": {
+                        "description": "Seconds, for an exercise counted in seconds — a plank, a hang, a carry. Give reps or seconds, whichever the exercise is counted in.",
+                        "$ref": "#/$defs/__schema0"
+                      },
+                      "weight": {
+                        "description": "The load, in `weightUnit`: the total, bar or both dumbbells included. Leave it out for bodyweight. Always a positive number; assistance is `assisted`.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2205
+                      },
+                      "assisted": {
+                        "description": "`weight` is assistance taken off — an assisted pull-up machine's counterweight, a band. Only on an exercise whose `allowsAssistance` is true.",
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "warmup": {
+                        "description": "A warm-up set. Kept, and left out of volume, records and the weights Body Lab prescribes next.",
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "rir": {
+                        "description": "Reps in reserve: how many more the athlete could have done. If they give a set's RPE instead, it's 10 minus that. Leave it out if they didn't say.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "sets"
+              ]
+            }
+          },
+          "date": {
+            "description": "The day it happened, on the athlete's calendar. Defaults to today; an earlier day needs `time`.",
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "description": "When it started, HH:MM on the athlete's own clock (24-hour).",
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "durationS": {
+            "description": "How long the whole session took, in seconds (45 minutes is 2700).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 28800
+          },
+          "sessionRpe": {
+            "description": "How hard the whole session was, 1–10. With a duration it gives the session its training load; leave it out if the athlete didn't say.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "notes": {
+            "description": "The athlete's own note, as they said it.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "weightUnit": {
+            "description": "The unit every `weight` is in. Defaults to the athlete's display units (get_profile's `units`: kg for metric, lb for imperial).",
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ]
+          },
+          "activityId": {
+            "description": "A recording of the same workout from list_activities, to count the two as one. Leave it out and Body Lab links a recording from the same time by itself when exactly one fits, now or when it arrives.",
+            "$ref": "#/$defs/__schema1"
+          },
+          "routineId": {
+            "description": "The strength routine on the calendar this was done from (list_strength_routines' `id`), so the weekly review counts its sets against the plan.",
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "required": [
+          "exercises"
+        ],
+        "$defs": {
+          "__schema0": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "__schema1": {
+            "description": "Opaque identifier.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "description": "Today on the athlete's calendar.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "timezone": {
+            "description": "The athlete's IANA time zone.",
+            "type": "string"
+          },
+          "weightUnit": {
+            "description": "The unit every `weight` below is in: the athlete's display units.",
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ]
+          },
+          "session": {
+            "description": "The session as Body Lab now holds it — read it back to the athlete, since it is what was saved rather than what was asked for.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "For update_strength_session and delete_strength_session.",
+                "$ref": "#/$defs/__schema1"
+              },
+              "date": {
+                "description": "The day it happened, on the athlete's calendar.",
+                "$ref": "#/$defs/__schema0"
+              },
+              "time": {
+                "description": "When it started, HH:MM on the athlete's clock.",
+                "type": "string"
+              },
+              "durationS": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sessionRpe": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "load": {
+                "description": "The training load it counts for: from RPE and duration, or from the linked recording. Null when neither gives one; it still counts toward the strength floor.",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "notes": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "routineId": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "activityId": {
+                "description": "The recording it's linked to and counted with, if any.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "exercises": {
+                "description": "In the order they were done; an exercise done in two blocks appears twice.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "exerciseId": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "countedIn": {
+                      "type": "string",
+                      "enum": [
+                        "reps",
+                        "seconds"
+                      ]
+                    },
+                    "sets": {
+                      "description": "In the order they were done.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "setIndex": {
+                            "type": "integer"
+                          },
+                          "reps": {
+                            "description": "Repetitions; null for an exercise counted in seconds.",
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "seconds": {
+                            "description": "Seconds; null for an exercise counted in reps.",
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weight": {
+                            "description": "The load in `weightUnit`, to one decimal: what to read back. Null for bodyweight. A magnitude; `assisted` says whether it was taken off.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weightKg": {
+                            "description": "As stored, in kilograms. Negative is assistance.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "assisted": {
+                            "type": "boolean"
+                          },
+                          "isWarmup": {
+                            "type": "boolean"
+                          },
+                          "rir": {
+                            "description": "Reps in reserve.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "setIndex",
+                          "reps",
+                          "seconds",
+                          "weight",
+                          "weightKg",
+                          "assisted",
+                          "isWarmup",
+                          "rir"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "exerciseId",
+                    "name",
+                    "countedIn",
+                    "sets"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "date",
+              "time",
+              "durationS",
+              "sessionRpe",
+              "load",
+              "notes",
+              "routineId",
+              "activityId",
+              "exercises"
+            ]
+          },
+          "records": {
+            "description": "What this session's lifts set, as get_progress words it: a heaviest set, or the first time a lift was logged. Empty when it set none. Pass the sentences on as written.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "description": "`best` is a new extreme in something training is meant to move. `change` is a move beyond that metric's normal variation, with no claim about whether it is welcome. `first` is a first recording.",
+                  "type": "string",
+                  "enum": [
+                    "best",
+                    "change",
+                    "first"
+                  ]
+                },
+                "metric": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "on": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "improvement": {
+                  "description": "Whether Body Lab asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
+                  "type": "boolean"
+                },
+                "text": {
+                  "description": "The sentence to pass on as written. It cites the numbers it rests on.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "metric",
+                "label",
+                "on",
+                "improvement",
+                "text"
+              ]
+            }
+          },
+          "note": {
+            "description": "What was saved, linked or left as it was. Read it with the result.",
+            "type": "string"
+          },
+          "outcome": {
+            "description": "logged: saved by this call. already_logged: the identical session was already there, so nothing new was written — say so rather than reporting a second workout.",
+            "type": "string",
+            "enum": [
+              "logged",
+              "already_logged"
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "timezone",
+          "weightUnit",
+          "session",
+          "records",
+          "note",
+          "outcome"
+        ],
+        "$defs": {
+          "__schema0": {
+            "description": "A day on the athlete's own calendar: YYYY-MM-DD, no time zone.",
+            "type": "string",
+            "format": "date"
+          },
+          "__schema1": {
+            "description": "Opaque identifier.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "update_strength_session",
+      "title": "Correct a logged strength workout",
+      "description": "Corrects a strength workout this app logged with log_strength_session — a wrong weight, a missed set, the wrong day. Only sessions this app logged: one the athlete logged in Body Lab, or another app did, is refused, and the athlete changes it there. Pass `exercises` to replace every set (send them all, as they should now read), `date` or `time` to move it, or any single field; everything left out stays as it was. Read the change back to the athlete and get their yes before calling. Returns the session as now saved, with any record it now sets.",
+      "scope": "strength:write",
+      "readOnly": false,
+      "replaces": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "description": "The session to correct: log_strength_session's `session.id`. Only one this app logged.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "exercises": {
+            "description": "Every exercise and set, as they should now read. Replaces all the sets; leave it out to keep them.",
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exerciseId": {
+                  "description": "The exercise's id from find_exercises. Give this or `name`.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "name": {
+                  "description": "The exercise's name as the athlete said it, when you have no id. Used only if the catalogue answers it outright; otherwise nothing is logged and the candidates come back to ask about.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "sets": {
+                  "description": "In the order they were done.",
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "reps": {
+                        "description": "Repetitions done, for an exercise counted in reps (find_exercises' `defaultUnit`).",
+                        "$ref": "#/$defs/__schema1"
+                      },
+                      "seconds": {
+                        "description": "Seconds, for an exercise counted in seconds — a plank, a hang, a carry. Give reps or seconds, whichever the exercise is counted in.",
+                        "$ref": "#/$defs/__schema1"
+                      },
+                      "weight": {
+                        "description": "The load, in `weightUnit`: the total, bar or both dumbbells included. Leave it out for bodyweight. Always a positive number; assistance is `assisted`.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2205
+                      },
+                      "assisted": {
+                        "description": "`weight` is assistance taken off — an assisted pull-up machine's counterweight, a band. Only on an exercise whose `allowsAssistance` is true.",
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "warmup": {
+                        "description": "A warm-up set. Kept, and left out of volume, records and the weights Body Lab prescribes next.",
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "rir": {
+                        "description": "Reps in reserve: how many more the athlete could have done. If they give a set's RPE instead, it's 10 minus that. Leave it out if they didn't say.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "sets"
+              ]
+            }
+          },
+          "date": {
+            "description": "Move it to this day, keeping its time unless `time` is given.",
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "description": "Move it to this time, keeping its day unless `date` is given.",
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "durationS": {
+            "description": "The session's length in seconds; null clears it. Left out, it stays.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 28800
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sessionRpe": {
+            "description": "The session's RPE, 1–10; null clears it. Left out, it stays.",
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "description": "The note; null clears it. Left out, it stays.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weightUnit": {
+            "description": "The unit every `weight` is in. Defaults to the athlete's display units (get_profile's `units`: kg for metric, lb for imperial).",
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ]
+          },
+          "activityId": {
+            "description": "Link it to this recording instead. Left out, the current link stays.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "routineId": {
+            "description": "The routine it was done from; null clears it. Left out, it stays.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sessionId"
+        ],
+        "$defs": {
+          "__schema0": {
+            "description": "Opaque identifier.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "__schema1": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "description": "Today on the athlete's calendar.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "timezone": {
+            "description": "The athlete's IANA time zone.",
+            "type": "string"
+          },
+          "weightUnit": {
+            "description": "The unit every `weight` below is in: the athlete's display units.",
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ]
+          },
+          "session": {
+            "description": "The session as Body Lab now holds it — read it back to the athlete, since it is what was saved rather than what was asked for.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "For update_strength_session and delete_strength_session.",
+                "$ref": "#/$defs/__schema1"
+              },
+              "date": {
+                "description": "The day it happened, on the athlete's calendar.",
+                "$ref": "#/$defs/__schema0"
+              },
+              "time": {
+                "description": "When it started, HH:MM on the athlete's clock.",
+                "type": "string"
+              },
+              "durationS": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sessionRpe": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "load": {
+                "description": "The training load it counts for: from RPE and duration, or from the linked recording. Null when neither gives one; it still counts toward the strength floor.",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "notes": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "routineId": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "activityId": {
+                "description": "The recording it's linked to and counted with, if any.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "exercises": {
+                "description": "In the order they were done; an exercise done in two blocks appears twice.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "exerciseId": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "countedIn": {
+                      "type": "string",
+                      "enum": [
+                        "reps",
+                        "seconds"
+                      ]
+                    },
+                    "sets": {
+                      "description": "In the order they were done.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "setIndex": {
+                            "type": "integer"
+                          },
+                          "reps": {
+                            "description": "Repetitions; null for an exercise counted in seconds.",
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "seconds": {
+                            "description": "Seconds; null for an exercise counted in reps.",
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weight": {
+                            "description": "The load in `weightUnit`, to one decimal: what to read back. Null for bodyweight. A magnitude; `assisted` says whether it was taken off.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weightKg": {
+                            "description": "As stored, in kilograms. Negative is assistance.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "assisted": {
+                            "type": "boolean"
+                          },
+                          "isWarmup": {
+                            "type": "boolean"
+                          },
+                          "rir": {
+                            "description": "Reps in reserve.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "setIndex",
+                          "reps",
+                          "seconds",
+                          "weight",
+                          "weightKg",
+                          "assisted",
+                          "isWarmup",
+                          "rir"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "exerciseId",
+                    "name",
+                    "countedIn",
+                    "sets"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "date",
+              "time",
+              "durationS",
+              "sessionRpe",
+              "load",
+              "notes",
+              "routineId",
+              "activityId",
+              "exercises"
+            ]
+          },
+          "records": {
+            "description": "What this session's lifts set, as get_progress words it: a heaviest set, or the first time a lift was logged. Empty when it set none. Pass the sentences on as written.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "description": "`best` is a new extreme in something training is meant to move. `change` is a move beyond that metric's normal variation, with no claim about whether it is welcome. `first` is a first recording.",
+                  "type": "string",
+                  "enum": [
+                    "best",
+                    "change",
+                    "first"
+                  ]
+                },
+                "metric": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "on": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "improvement": {
+                  "description": "Whether Body Lab asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
+                  "type": "boolean"
+                },
+                "text": {
+                  "description": "The sentence to pass on as written. It cites the numbers it rests on.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "metric",
+                "label",
+                "on",
+                "improvement",
+                "text"
+              ]
+            }
+          },
+          "note": {
+            "description": "What was saved, linked or left as it was. Read it with the result.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "timezone",
+          "weightUnit",
+          "session",
+          "records",
+          "note"
+        ],
+        "$defs": {
+          "__schema0": {
+            "description": "A day on the athlete's own calendar: YYYY-MM-DD, no time zone.",
+            "type": "string",
+            "format": "date"
+          },
+          "__schema1": {
+            "description": "Opaque identifier.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "delete_strength_session",
+      "title": "Remove a logged strength workout",
+      "description": "Removes a strength workout this app logged with log_strength_session — logged twice, or not the athlete's after all. Only sessions this app logged: one the athlete logged in Body Lab, or another app did, is refused. Removing is permanent: the sets leave the strength floor, load, Progress and the lift trends, and a recording it was linked to counts on its own again. Read the session's day, time and exercises back to the athlete and get their yes before calling.",
+      "scope": "strength:write",
+      "readOnly": false,
+      "replaces": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "description": "The session to remove: log_strength_session's `session.id`. Only one this app logged.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "description": "Today on the athlete's calendar.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "weightUnit": {
+            "description": "The unit every `weight` below is in.",
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ]
+          },
+          "removed": {
+            "description": "The session as it was before it was removed.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "For update_strength_session and delete_strength_session.",
+                "$ref": "#/$defs/__schema1"
+              },
+              "date": {
+                "description": "The day it happened, on the athlete's calendar.",
+                "$ref": "#/$defs/__schema0"
+              },
+              "time": {
+                "description": "When it started, HH:MM on the athlete's clock.",
+                "type": "string"
+              },
+              "durationS": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sessionRpe": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "load": {
+                "description": "The training load it counts for: from RPE and duration, or from the linked recording. Null when neither gives one; it still counts toward the strength floor.",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "notes": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "routineId": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "activityId": {
+                "description": "The recording it's linked to and counted with, if any.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "exercises": {
+                "description": "In the order they were done; an exercise done in two blocks appears twice.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "exerciseId": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "countedIn": {
+                      "type": "string",
+                      "enum": [
+                        "reps",
+                        "seconds"
+                      ]
+                    },
+                    "sets": {
+                      "description": "In the order they were done.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "setIndex": {
+                            "type": "integer"
+                          },
+                          "reps": {
+                            "description": "Repetitions; null for an exercise counted in seconds.",
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "seconds": {
+                            "description": "Seconds; null for an exercise counted in reps.",
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weight": {
+                            "description": "The load in `weightUnit`, to one decimal: what to read back. Null for bodyweight. A magnitude; `assisted` says whether it was taken off.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weightKg": {
+                            "description": "As stored, in kilograms. Negative is assistance.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "assisted": {
+                            "type": "boolean"
+                          },
+                          "isWarmup": {
+                            "type": "boolean"
+                          },
+                          "rir": {
+                            "description": "Reps in reserve.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "setIndex",
+                          "reps",
+                          "seconds",
+                          "weight",
+                          "weightKg",
+                          "assisted",
+                          "isWarmup",
+                          "rir"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "exerciseId",
+                    "name",
+                    "countedIn",
+                    "sets"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "date",
+              "time",
+              "durationS",
+              "sessionRpe",
+              "load",
+              "notes",
+              "routineId",
+              "activityId",
+              "exercises"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "weightUnit",
+          "removed",
+          "note"
+        ],
+        "$defs": {
+          "__schema0": {
+            "description": "A day on the athlete's own calendar: YYYY-MM-DD, no time zone.",
+            "type": "string",
+            "format": "date"
+          },
+          "__schema1": {
+            "description": "Opaque identifier.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
           }
         }
       }
