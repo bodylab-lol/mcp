@@ -128,8 +128,11 @@ with input and output schemas: [tools.json](tools.json).
 ## Your data and permissions
 
 Every connection can see your training (`training:read`). Daily updates, lab
-results and body composition scans are separate from it and from each other,
-and each is off unless you turn it on when you approve an assistant:
+results and body composition scans are separate from it and from each other.
+When you approve an assistant, **Allow everything, including permissions Body
+Lab adds later** starts ticked, with every permission below ticked under it so
+you can see what that means; untick any one and you choose them one by one
+instead. You can add or remove them later from a chat or in Settings:
 
 | Scope | Lets the assistant |
 | --- | --- |
@@ -158,14 +161,44 @@ mistake. Every session or event an assistant adds is recorded as that
 assistant's, and each assistant is held to a rolling limit on how much it can
 schedule.
 
+### Adding a permission later
+
+You never need to disconnect and reconnect an assistant to give it more.
+
+- **From the chat.** Assistants see every Body Lab tool, including the ones
+  you haven't allowed yet; those say they need your permission first. If you
+  ask for something one of them does — "log the workout I just did":
+  - **In Claude** (claude.ai, Desktop and mobile), Claude asks you to
+    reconnect Body Lab right there in the chat. Body Lab's page opens with what
+    Claude can already do still ticked and the one new permission ticked and
+    named; tap **Allow** and Claude finishes what you asked.
+  - **In other assistants**, the assistant gets back a link to Body Lab. Open
+    it, check which assistant and which permission it names, and tap
+    **Allow**. Then tell the assistant to try again: it works straight away,
+    in the same chat. The link only works when you're signed in to the Body
+    Lab account the assistant is connected to, and it adds that one permission
+    and nothing else. **Cancel** changes nothing.
+- **In Settings.** Under **Settings → AI assistants** (on the web and in the
+  iPhone app), each connected assistant has a switch for every permission
+  above, worded as on the approval page, and one at the top for **All
+  permissions, including future ones**. Turning one on or off applies on the
+  assistant's next request; turning the top one off keeps what the assistant
+  can do now, each as its own switch. Seeing your training is always on while
+  an assistant is connected; disconnect it to stop that.
+
+If you allowed an assistant everything, a permission Body Lab adds in a later
+release is that assistant's as soon as it exists, and Today shows a short note
+naming the assistant and what it can now do, with a link to switch it off.
+
+Body Lab keeps a record of when each permission was added or removed, and
+whether that was when you connected, from a chat link, in Settings or by
+"allow everything" reaching a new permission. It's included in your data
+export.
+
 An assistant you already allowed to schedule sessions can put strength
-routines on your calendar too, without reconnecting: they come under the same
-permission. Otherwise, an assistant you connected before these existed doesn't
-get them automatically, and one you allowed for lab results doesn't get body
-composition. To allow any of them, connect it again (in Claude, disconnect and
-reconnect Body Lab) and tick those boxes when Body Lab asks. To correct or
-delete a lab result, to remove a scan, or to change or remove a race, use Body
-Lab on the web.
+routines on your calendar too: they come under the same permission. To correct
+or delete a lab result, to remove a scan, or to change or remove a race, use
+Body Lab on the web.
 
 Body composition scans, including bone density, are measurements you
 recorded. Body Lab shows them back to you and nothing more: they are not a
@@ -176,8 +209,8 @@ nothing Body Lab prescribes reads them.
   unverified), where it will send you back to, and what it can do.
 - What an assistant reads goes to that assistant's provider, and they handle it
   under their own terms.
-- See and disconnect assistants any time in Body Lab under **Settings → AI
-  assistants**. Disconnecting works immediately.
+- See assistants, change what each may do, and disconnect them any time in
+  Body Lab under **Settings → AI assistants**. Both work immediately.
 - Body Lab's recommendations are training guidance, not medical advice.
 - Full details: [Privacy Policy](https://bodylab.lol/privacy) and
   [Terms of Service](https://bodylab.lol/terms).
@@ -199,10 +232,28 @@ The server follows the MCP authorization spec (2026-07-28):
   `checkins:write`, `labs:read`, `labs:write`, `body:read`, `body:write` and
   `strength:write`. A 401 names all twelve; the athlete chooses the
   optional ones on the consent page, and the token response's `scope` says
-  what was granted. `tools/list` shows only the tools the grant covers. A
-  `tools/call` for a tool it doesn't cover gets `403` with
+  what was granted. The athlete can add or remove optional scopes later
+  without a new authorization, or allow every scope including future ones; a
+  request's scopes are the grant's as it is at that moment, so a change
+  applies to the next request with the access token the client already holds
+  (the token's `scope` claim is what was granted when it was issued, not a
+  limit). A refresh that sends a narrower `scope` gets a token held to it:
+  later additions to the grant don't reach that token, removals still do. A
+  refresh that sends no `scope`, or every scope, follows the grant.
+- **Missing scopes:** `tools/list` shows every tool. A tool the grant doesn't
+  cover has its description prefixed with "Needs the athlete's permission
+  first; calling it returns a link." For most clients a `tools/call` for it
+  returns a normal result with `isError: true` whose text includes a link to
+  `https://bodylab.lol/settings/assistants/allow?grant=…&scope=…`: show it to
+  the athlete, and retry after they allow it. Clients known to run step-up
+  authorization on a tool call (today, Claude's
+  `https://claude.ai/oauth/mcp-oauth-client-metadata`) get `403` with
   `WWW-Authenticate: Bearer error="insufficient_scope"` and a `scope` naming
-  the grant's scopes plus the one needed, for step-up authorization.
+  the grant's scopes plus the one needed instead; the consent page then opens
+  with the grant's scopes ticked and the new one highlighted, and approving
+  updates the same grant. A `prompts/get` for a prompt the grant doesn't cover
+  (prompts are listed only when covered) gets the same `403` from every
+  client.
 - **Transport:** Streamable HTTP, stateless, on protocol 2026-07-28 and the 2025
   `initialize` handshake.
 
