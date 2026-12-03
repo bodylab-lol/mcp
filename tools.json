@@ -7786,6 +7786,17 @@
                         }
                       ]
                     },
+                    "swappedFor": {
+                      "description": "The routine done instead of this one, by name, when the athlete switched to another routine on the day; null otherwise. A swap counts as done: its status is as_prescribed and `reason` is null.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "text": {
                       "$ref": "#/$defs/__schema1"
                     }
