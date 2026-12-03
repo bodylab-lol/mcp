@@ -7787,7 +7787,7 @@
                       ]
                     },
                     "swappedFor": {
-                      "description": "The routine done instead of this one, by name, when the athlete switched to another routine on the day; null otherwise. A swap counts as done: its status is as_prescribed and `reason` is null.",
+                      "description": "What was done instead of this one when the athlete switched on the day: the routine's name, or the phrase \"a session you built\" when the session done instead had no name (an empty session filled as they went); null otherwise. A swap counts as done: its status is as_prescribed and `reason` is null.",
                       "anyOf": [
                         {
                           "type": "string"
