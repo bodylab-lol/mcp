@@ -95,7 +95,9 @@ yours to do in Body Lab.
 | `get_week` | The next seven days as the engine projects them: detailed through tomorrow, summarised after, and shifting each morning |
 | `schedule_session` | Puts a session you've arranged — a club ride, a run with a friend — on your calendar, one entry per occurrence, so Body Lab plans the week around it. The same session twice is stored once. Needs `schedule:write` |
 | `schedule_strength_routine` | Puts strength routines you've chosen — a program's days, a session a coach wrote — on your calendar: named exercises from Body Lab's catalogue with sets, reps, rest and a weight, a share of your max or reps in reserve. Leave a weight out and Body Lab fills it on the day from your own lifting; a weight you state is kept as given. A routine on its own is that day's session, and you run and log it in Body Lab's strength runner. The same routine twice on a day is stored once; an exercise Body Lab doesn't have is refused with suggestions. Needs `schedule:write` |
-| `list_strength_routines` | The strength routines on your calendar over up to 60 days, each with its exercises, sets, reps and weights as written |
+| `list_strength_routines` | The strength routines on your calendar over up to 60 days, each with its exercises, sets, reps and weights as written, and your routine library: Body Lab's Official routines (read-only, copyable) and the ones you or an app saved, each with about how long it takes and any equipment your active place lacks |
+| `save_strength_routine` | Saves a routine to your library, undated, to start in Body Lab whenever you choose — "save this as a routine", "change my hotel routine" — or copies an Official or saved routine first. Leave a weight out and Body Lab fills it from your own lifting and moves it on as you progress. It can change only routines this assistant saved, and reads the routine back to you first. Needs `strength:write` |
+| `remove_strength_routine` | Removes a routine this assistant saved from your library, after reading it back to you. It can't remove an Official routine or one you saved yourself; sessions logged from it are kept. Needs `strength:write` |
 | `withdraw_session` | Takes a session you arranged, or a strength routine, off the calendar again. It's kept and marked withdrawn, never deleted; Body Lab's own sessions can't be touched. Needs `schedule:write` |
 | `log_strength_session` | Logs a strength workout you did, the same as logging it in Body Lab: exercises from Body Lab's catalogue (by `find_exercises` id, or a name only when it matches one exercise), each set as reps or seconds held, weights in your units, warm-up and assisted sets. It's dated now unless you say otherwise, never in the future, and linked to a recording from your watch or phone at the same time. It answers with what was saved and any record you set. The same workout sent twice is logged once. Needs `strength:write` |
 | `update_strength_session` | Corrects a strength workout this assistant logged. It can't change one you logged yourself. Needs `strength:write` |
@@ -147,7 +149,7 @@ instead. You can add or remove them later from a chat or in Settings:
 | `labs:write` | Add lab results you give it. It can't change or delete them |
 | `body:read` | See your body composition scans |
 | `body:write` | Add body composition scans you give it. It can't change or delete them |
-| `strength:write` | Log strength workouts you did, and correct or remove ones it logged. It can't change a workout you logged yourself, or anything else in your training history |
+| `strength:write` | Log strength workouts you did, save routines to your library, and correct or remove ones it logged or saved. It can't change a workout or routine you saved yourself, or anything else in your training history |
 
 `schedule:write` covers sessions you've arranged and strength routines you've
 chosen, and nothing Body Lab prescribed: a withdrawn session stays on record,

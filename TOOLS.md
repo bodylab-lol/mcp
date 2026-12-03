@@ -97,9 +97,9 @@ Scope: `schedule:write`. Writes: can change or take back something already there
 | `occurrences[].forDate` | string | The day, on the athlete's own calendar, as YYYY-MM-DD. Take today from get_today and count from there rather than guessing which Monday. Up to 180 days ahead; yesterday at the earliest. |
 | `occurrences[].routine` | string | The name of one of `routines`. |
 
-## `list_strength_routines` — Strength routines on the calendar
+## `list_strength_routines` — Strength routines: calendar and library
 
-The strength routines on the athlete's calendar over up to 60 days (by default the next four weeks from today), each with its exercises in order — sets, reps (per leg or side where marked), rest, cues and weights as stated. A weight left to Body Lab is null here and filled on the day from the athlete's own lifting; get_today shows today's with the weight filled. Lists routines the athlete added and any app added (`scheduledBy`). Use for "what's in Thursday's gym session" or to check a program before changing it. get_week shows the coming seven days as Body Lab plans them.
+The strength routines on the athlete's calendar over up to 60 days (by default the next four weeks from today), each with its exercises in order — sets, reps (per leg or side where marked), rest, cues and weights as stated. A weight left to Body Lab is null here and filled on the day from the athlete's own lifting; get_today shows today's with the weight filled. Lists routines the athlete added and any app added (`scheduledBy`). Also `library`: the routines the athlete keeps to start whenever, undated — Body Lab's Official routines, which are read-only and can be copied, and the ones they or an app saved (`writtenBy`), each with its exercises, about how long it takes and any equipment their active place lacks for it. Use for "what's in Thursday's gym session", "what's my hotel routine", or to check a program before changing it. get_week shows the coming seven days as Body Lab plans them.
 
 Scope: `training:read`. Read-only.
 
@@ -318,6 +318,39 @@ Scope: `strength:write`. Writes: can change or take back something already there
 | Argument | Type | |
 | --- | --- | --- |
 | `sessionId` | string | The session to remove: log_strength_session's `session.id`. Only one this app logged. |
+
+## `save_strength_routine` — Save a strength routine to the library
+
+Saves a strength routine to the athlete's library, undated, to start in Body Lab whenever they choose — "save this as a routine", "change my hotel routine". Call find_exercises first and use its ids. Without `id` a new routine is saved: calling twice saves two, so check list_strength_routines' `library` first. With `id` it changes a routine this app saved: `name` or `exercises`, whichever is sent, replaces its own; one the athlete saved, or another app did, is refused. `copyOf` copies an Official routine or a saved one into the library first, then applies them to the copy. weightKg is kilograms of total load, both dumbbells included; leave it out and Body Lab fills it from the athlete's own lifting and moves it on as they progress. Read the routine back to the athlete — every exercise, set, rep and weight — and get their yes before calling. To put a routine on a day, use schedule_strength_routine.
+
+Scope: `strength:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `id` |  (optional) | A routine in the library that this app saved, to change it: `name` and `exercises`, whichever are sent, replace its own and the rest stays. Left out, a new routine is saved. Not with `copyOf`. |
+| `copyOf` |  (optional) | Copy this one into the library first, then apply `name` and `exercises` to the copy: official_a, official_b, official_foundation, or the id of a routine in the library. A copy of an Official routine leaves every weight and rest to Body Lab. Not with `id`. |
+| `name` | string (optional) | What the athlete calls it: "Hotel room", "Glutes + core". Needed for a new routine. |
+| `exercises` | array (optional) | In the order they're done, every one of them: they replace the routine's exercises whole. Each exerciseId comes from find_exercises. weightKg is kilograms of total load (the bar, or both dumbbells, included); leave it and percentOfMax out to let Body Lab fill the weight from the athlete's own lifting and move it on as they progress. At most 60 sets in a routine. Needed for a new routine. at least 1, at most 20 |
+| `exercises[].exerciseId` |  | A catalogue id from `GET /exercises`. An id the catalogue doesn't hold refuses the routine with UNKNOWN_EXERCISE and suggestions to choose from. |
+| `exercises[].sets` | integer | min 1, max 10 |
+| `exercises[].reps` | integer | Reps (1–100), or seconds (1–600) for an exercise counted in seconds. Per side for a unilateral exercise. min 1, max 600 |
+| `exercises[].unit` | string (optional) | Defaults to the exercise's own `defaultUnit`, and must match it when given (UNIT_MISMATCH): a plank is held for seconds and a squat counted in reps. |
+| `exercises[].weightKg` | number or null (optional) | A fixed total load in kilograms, including the bar or both dumbbells, never pounds. Negative is assistance, only for an exercise that allows it. Left out (with no `percentOfMax`), the weight is Auto: Body Lab fills it on the day from the athlete's own lifting and moves it on as they progress. Not with `percentOfMax`. |
+| `exercises[].percentOfMax` | number (optional) | A share of the athlete's estimated one-rep max, 0.3–1.0, turned into a weight on the day. Not with `weightKg`. min 0.3, max 1 |
+| `exercises[].rir` | number (optional) | Reps in reserve to stop at. RPE 8 is rir 2. min 0, max 5 |
+| `exercises[].restS` | integer (optional) | Rest between this exercise's sets. Left out, Body Lab rests it as it rests its own sessions. min 0, max 600 |
+| `exercises[].supersetGroup` | string (optional) | Exercises sharing a letter alternate, in array order. |
+| `exercises[].cue` | string (optional) | The athlete's note to self for this exercise, shown as theirs. |
+
+## `remove_strength_routine` — Remove a routine from the library
+
+Removes a routine this app saved with save_strength_routine from the athlete's library — saved by mistake, or no longer wanted. Only routines this app saved: an Official routine, one the athlete saved in Body Lab, or one another app saved is refused, and the athlete removes their own there. Sessions logged from it are kept, still named as they were; a routine on the calendar isn't touched (withdraw_session takes one off). Read the routine's name and exercises back to the athlete and get their yes before calling.
+
+Scope: `strength:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `id` | string | The routine to remove: save_strength_routine's `routine.id`, or one in list_strength_routines' `library.saved`. Only one this app saved. |
 
 ## `suggest_routes` — Routes for today
 
