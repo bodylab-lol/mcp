@@ -111,7 +111,7 @@ Scope: `training:read`. Read-only.
 
 ## `schedule_event` — Add a race or goal
 
-Adds a race or a goal the athlete has entered — a marathon in April, a gran fondo — at priority B or C, so it sits on their calendar, its date becomes an event day, and nearby days lean toward its sport. It can't add an A event and refuses to: an A event is the one the plan is built around — preparation phases, volume tapering in, a protected recovery window after — which is months of training restructured, so the athlete promotes an event to A themselves in Body Lab, where the screen shows what changes. Always tell them that's where to do it. Not for a session they've arranged: a weekly club ride entered as events would keep Body Lab leaning toward that sport for good — that's schedule_session. Check get_today's `events` first and read the name, date and sport back to the athlete before calling: calling twice adds two, and only the athlete can edit or remove one, in Body Lab.
+Adds a race or a goal the athlete has entered — a marathon in April, a gran fondo — at priority B or C, so it sits on their calendar, its date becomes an event day, and nearby days lean toward its sport. It can't add an A event and refuses to: an A event is the one the plan is built around — preparation phases, volume tapering in, a protected recovery window after — which is months of training restructured, so the athlete promotes an event to A themselves in Body Lab, where the screen shows what changes. Always tell them that's where to do it. Not for a session they've arranged: a weekly club ride entered as events would keep Body Lab leaning toward that sport for good — that's schedule_session. Check get_today's `events` first and read the name, date and sport back to the athlete before calling: calling twice adds two, only the athlete can edit one, in Body Lab, and remove_event takes back only what this app added.
 
 Scope: `events:write`. Writes: adds data, and can't change or delete it. The same call again adds again.
 
@@ -129,7 +129,7 @@ Scope: `events:write`. Writes: adds data, and can't change or delete it. The sam
 
 Removes a race or goal this assistant added — the athlete isn't doing it after all. It can only remove what it added itself: a race the athlete entered in Body Lab is theirs, and it says so rather than removing it. It can't remove an A race at all, even one it added that the athlete has since promoted, because the plan is built around that date — preparation, a taper into it, a protected week after — and only the athlete can take that decision back, in Body Lab. Removing is permanent and there is no undo, so read the race's name and date back to the athlete and get a yes before calling. Use get_today's `events` for the id.
 
-Scope: `events:write`. Writes: adds data, and can't change or delete it. The same call again adds again.
+Scope: `events:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
 
 | Argument | Type | |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ Scope: `training:read`. Read-only.
 
 ## `get_progress` — What got better
 
-What has improved lately and what has changed, across everything Body Lab records: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass and composition, blood pressure, resting heart rate, HRV, and every blood marker. Lifts are weights actually lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so measurement noise is never reported as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where it is true the athlete trained for that number to move and you may say so. Where it is false Body Lab asserts no better direction — that covers body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate and every blood marker — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.
+What has improved lately and what has changed: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass, blood pressure, resting heart rate and HRV; blood markers only where this app may see lab results (labs:read), and body composition only where it may see scans (body:read). Lifts are weights lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so noise never reads as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where true, the athlete trained for that number to move and you may say so. Where false Body Lab asserts no better direction — body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate, blood markers — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.
 
 Scope: `training:read`. Read-only.
 

@@ -1,7 +1,7 @@
 {
   "server": {
     "name": "body-lab",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "url": "https://bodylab.lol/mcp",
     "instructions": "Body Lab is the athlete's training app: it reads their training load and morning recovery signals and prescribes one session a day (endurance with heart-rate, power and, on runs, pace targets, or strength with sets, reps and weights), citing the metric behind each call.\n\n- Body Lab's prescription and rationale are the source of truth for what the athlete should do; explain them rather than substituting your own plan, and say so when you disagree.\n- Quantities are SI with the unit in the field name (durationS seconds, distanceM metres, weightKg, avgPowerW). Convert to the athlete's display units (`units`: metric or imperial) when talking to them.\n- Dates like 2026-09-13 are days on the athlete's own calendar; instants are ISO-8601 UTC. get_today returns today's date and the athlete's time zone.\n- Training load is on Body Lab's calibrated scale; CTL is fitness, ATL fatigue, form = CTL − ATL, ACWR the acute:chronic ratio.\n- This is training guidance, not medical advice."
   },
@@ -26,6 +26,13 @@
       "description": "The session Body Lab prescribes for today and tomorrow, with the reasons behind each (citing the metric that drove it) and alternatives in other sports; what's already been done today, sessions the athlete committed to, this morning's readiness; the races and goals still to come, the event the plan is built around or today's event at any priority, and the preparation phase the run-up is in — Base, Build, Specific (often called Peak) or Taper, an emphasis recomputed each morning, not a plan; and anything the athlete told Body Lab about today — being ill, sore or injured, short on time, away from their equipment or sports, or today's altitude — which the session already respects, plus any return window after a cleared one. Start here when the athlete asks what to do, whether to train or rest, why the plan says what it does, or how a race affects it. Endurance targets are heart-rate (bpm), power (W) and, on runs, pace (m/s) ranges; strength lists sets, reps, weight (kg) and reps in reserve.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Today's session",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -587,7 +594,7 @@
             "type": "object",
             "properties": {
               "band": {
-                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least.",
+                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -641,7 +648,18 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's is its 7-day mean against the spread of 7-day means; resting heart rate's is its 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "deviationPct": {
+                      "description": "For an HRV row (`hrv` or `hrvSdnn`) that scored: its 7-day average against the athlete's usual (the 60 days before that week), in percent, from the geometric means: −13 is 13% below. What to show an athlete for HRV in place of `z`, since it needs no statistics and matches what their own device's app shows. Null for every other row and state.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -670,11 +688,13 @@
                     "score",
                     "weight",
                     "z",
+                    "deviationPct",
                     "reason"
                   ]
                 }
               },
               "hrvZ": {
+                "description": "Overnight HRV's 7-day mean against the 60 days before that week, in single-morning SDs: the `z` of the `hrv` contributor. Null unless that term scored; never the Apple Watch estimate's.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -696,7 +716,7 @@
                 ]
               },
               "restingHrRaised": {
-                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does. Absent means not raised.",
+                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does, or a red run whose HRV keeps falling. Absent means not raised.",
                 "type": "boolean"
               },
               "restingHrHeld": {
@@ -774,7 +794,7 @@
             ]
           },
           "notes": {
-            "description": "What Body Lab's timeline is calling out today — a pattern in sleep or recovery readings, a new best, a structural note about the plan, or missing data — exactly as the athlete sees it in the app, less any they've hidden. Empty most days. Never name a condition, diagnose, or add advice beyond the note.",
+            "description": "What Body Lab's timeline is calling out today — a pattern in sleep or recovery readings, a new best, a structural note about the plan, or missing data — exactly as the athlete sees it in the app, less any they've hidden. Patterns found in daily updates come only where this app may see daily updates (checkins:read). Empty most days. Never name a condition, diagnose, or add advice beyond the note.",
             "type": "array",
             "items": {
               "type": "object",
@@ -1558,6 +1578,35 @@
                         "weightCheck": {
                           "description": "A sentence to show where this exercise's sets are recorded, when the routine stated a weight more than 10% above the athlete's estimated one-rep max for it — the shape of pounds read as kilograms. It names the lift and the likely slip. Advice about the number only: `weightKg` is still the routine's, and logging is never blocked. Absent otherwise, including whenever there is no estimate to compare with.",
                           "type": "string"
+                        },
+                        "restored": {
+                          "description": "Set only on the exercises and swap options of StrengthTemplate.unadjusted, when today's adjustments would have changed this lift or left it out. Show a Restored tag, and `caution` in amber when it's set. Absent everywhere else.",
+                          "type": "object",
+                          "properties": {
+                            "kinds": {
+                              "description": "Which adjustments it was restored from.",
+                              "type": "array",
+                              "items": {
+                                "description": "An adjustment this lift was restored from. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                                "type": "string"
+                              }
+                            },
+                            "caution": {
+                              "description": "The amber note for a lift brought back despite something the athlete reported, which repeats what they reported and adds nothing (\"You said your knee hurts to load.\"). Null when it loads nothing they reported.",
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kinds",
+                            "caution"
+                          ]
                         }
                       },
                       "required": [
@@ -1619,6 +1668,14 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "title": {
+                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "type": "string"
+                  },
+                  "official": {
+                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -1791,6 +1848,13 @@
       "scope": "today:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Tell Body Lab about today",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2784,6 +2848,35 @@
                         "weightCheck": {
                           "description": "A sentence to show where this exercise's sets are recorded, when the routine stated a weight more than 10% above the athlete's estimated one-rep max for it — the shape of pounds read as kilograms. It names the lift and the likely slip. Advice about the number only: `weightKg` is still the routine's, and logging is never blocked. Absent otherwise, including whenever there is no estimate to compare with.",
                           "type": "string"
+                        },
+                        "restored": {
+                          "description": "Set only on the exercises and swap options of StrengthTemplate.unadjusted, when today's adjustments would have changed this lift or left it out. Show a Restored tag, and `caution` in amber when it's set. Absent everywhere else.",
+                          "type": "object",
+                          "properties": {
+                            "kinds": {
+                              "description": "Which adjustments it was restored from.",
+                              "type": "array",
+                              "items": {
+                                "description": "An adjustment this lift was restored from. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                                "type": "string"
+                              }
+                            },
+                            "caution": {
+                              "description": "The amber note for a lift brought back despite something the athlete reported, which repeats what they reported and adds nothing (\"You said your knee hurts to load.\"). Null when it loads nothing they reported.",
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kinds",
+                            "caution"
+                          ]
                         }
                       },
                       "required": [
@@ -2845,6 +2938,14 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "title": {
+                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "type": "string"
+                  },
+                  "official": {
+                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -2985,6 +3086,13 @@
       "scope": "equipment:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Where the athlete is training",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3837,6 +3945,35 @@
                         "weightCheck": {
                           "description": "A sentence to show where this exercise's sets are recorded, when the routine stated a weight more than 10% above the athlete's estimated one-rep max for it — the shape of pounds read as kilograms. It names the lift and the likely slip. Advice about the number only: `weightKg` is still the routine's, and logging is never blocked. Absent otherwise, including whenever there is no estimate to compare with.",
                           "type": "string"
+                        },
+                        "restored": {
+                          "description": "Set only on the exercises and swap options of StrengthTemplate.unadjusted, when today's adjustments would have changed this lift or left it out. Show a Restored tag, and `caution` in amber when it's set. Absent everywhere else.",
+                          "type": "object",
+                          "properties": {
+                            "kinds": {
+                              "description": "Which adjustments it was restored from.",
+                              "type": "array",
+                              "items": {
+                                "description": "An adjustment this lift was restored from. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                                "type": "string"
+                              }
+                            },
+                            "caution": {
+                              "description": "The amber note for a lift brought back despite something the athlete reported, which repeats what they reported and adds nothing (\"You said your knee hurts to load.\"). Null when it loads nothing they reported.",
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kinds",
+                            "caution"
+                          ]
                         }
                       },
                       "required": [
@@ -3898,6 +4035,14 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "title": {
+                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "type": "string"
+                  },
+                  "official": {
+                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -4041,6 +4186,13 @@
       "description": "A projection of the next seven days, today first: for each day the kind of session (rest, easy, long/build, quality, strength), the sport and roughly how long, which day is the long one, when strength follows a session, planned volume cuts, and whether a taper, event day, post-event recovery or recovery week shapes it, with any illness or injury it assumes is still active. Each day carries its preparation phase too (Base, Build, Specific — often called Peak — or Taper): an emphasis recomputed each morning from the A event's date, not a plan. Today and tomorrow match get_today; later days are outlines with no targets. It is not a plan: each day is decided that morning from how training and recovery actually went, so always pass on the `note` and the assumptions. Use for 'what does my week look like', 'when's my long day', or planning around rest days and a race.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "The week ahead",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -4498,6 +4650,13 @@
       "scope": "schedule:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Put a session on the calendar",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4996,6 +5155,13 @@
       "scope": "schedule:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Take a session off the calendar",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5414,6 +5580,13 @@
       "scope": "schedule:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Put a strength routine on the calendar",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6264,6 +6437,35 @@
                         "weightCheck": {
                           "description": "A sentence to show where this exercise's sets are recorded, when the routine stated a weight more than 10% above the athlete's estimated one-rep max for it — the shape of pounds read as kilograms. It names the lift and the likely slip. Advice about the number only: `weightKg` is still the routine's, and logging is never blocked. Absent otherwise, including whenever there is no estimate to compare with.",
                           "type": "string"
+                        },
+                        "restored": {
+                          "description": "Set only on the exercises and swap options of StrengthTemplate.unadjusted, when today's adjustments would have changed this lift or left it out. Show a Restored tag, and `caution` in amber when it's set. Absent everywhere else.",
+                          "type": "object",
+                          "properties": {
+                            "kinds": {
+                              "description": "Which adjustments it was restored from.",
+                              "type": "array",
+                              "items": {
+                                "description": "An adjustment this lift was restored from. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                                "type": "string"
+                              }
+                            },
+                            "caution": {
+                              "description": "The amber note for a lift brought back despite something the athlete reported, which repeats what they reported and adds nothing (\"You said your knee hurts to load.\"). Null when it loads nothing they reported.",
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kinds",
+                            "caution"
+                          ]
                         }
                       },
                       "required": [
@@ -6333,6 +6535,14 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "title": {
+                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "type": "string"
+                  },
+                  "official": {
+                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -6388,6 +6598,13 @@
       "description": "The strength routines on the athlete's calendar over up to 60 days (by default the next four weeks from today), each with its exercises in order — sets, reps (per leg or side where marked), rest, cues and weights as stated. A weight left to Body Lab is null here and filled on the day from the athlete's own lifting; get_today shows today's with the weight filled. Lists routines the athlete added and any app added (`scheduledBy`). Use for \"what's in Thursday's gym session\" or to check a program before changing it. get_week shows the coming seven days as Body Lab plans them.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Strength routines on the calendar",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6642,9 +6859,16 @@
     {
       "name": "schedule_event",
       "title": "Add a race or goal",
-      "description": "Adds a race or a goal the athlete has entered — a marathon in April, a gran fondo — at priority B or C, so it sits on their calendar, its date becomes an event day, and nearby days lean toward its sport. It can't add an A event and refuses to: an A event is the one the plan is built around — preparation phases, volume tapering in, a protected recovery window after — which is months of training restructured, so the athlete promotes an event to A themselves in Body Lab, where the screen shows what changes. Always tell them that's where to do it. Not for a session they've arranged: a weekly club ride entered as events would keep Body Lab leaning toward that sport for good — that's schedule_session. Check get_today's `events` first and read the name, date and sport back to the athlete before calling: calling twice adds two, and only the athlete can edit or remove one, in Body Lab.",
+      "description": "Adds a race or a goal the athlete has entered — a marathon in April, a gran fondo — at priority B or C, so it sits on their calendar, its date becomes an event day, and nearby days lean toward its sport. It can't add an A event and refuses to: an A event is the one the plan is built around — preparation phases, volume tapering in, a protected recovery window after — which is months of training restructured, so the athlete promotes an event to A themselves in Body Lab, where the screen shows what changes. Always tell them that's where to do it. Not for a session they've arranged: a weekly club ride entered as events would keep Body Lab leaning toward that sport for good — that's schedule_session. Check get_today's `events` first and read the name, date and sport back to the athlete before calling: calling twice adds two, only the athlete can edit one, in Body Lab, and remove_event takes back only what this app added.",
       "scope": "events:write",
       "readOnly": false,
+      "annotations": {
+        "title": "Add a race or goal",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7105,6 +7329,14 @@
       "description": "Removes a race or goal this assistant added — the athlete isn't doing it after all. It can only remove what it added itself: a race the athlete entered in Body Lab is theirs, and it says so rather than removing it. It can't remove an A race at all, even one it added that the athlete has since promoted, because the plan is built around that date — preparation, a taper into it, a protected week after — and only the athlete can take that decision back, in Body Lab. Removing is permanent and there is no undo, so read the race's name and date back to the athlete and get a yes before calling. Use get_today's `events` for the id.",
       "scope": "events:write",
       "readOnly": false,
+      "replaces": true,
+      "annotations": {
+        "title": "Take a race off the calendar",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7238,6 +7470,13 @@
       "description": "A review of one finished week (Monday to Sunday on the athlete's calendar; only complete weeks). The sessions the athlete committed to (planned, exported or sent to a device) against what was done: as prescribed, differently (fewer intervals, less work at target, another sport), skipped, done without a recording, or no_data (nothing could reach Body Lab that day, so never a skip), judged in the metric each workout targeted, with any illness, injury or short day that explains it. Where the acute:chronic ratio and chronic load sat and moved; the strength floor with the count; what the athlete reported. For the most recent week, also what changes in the next seven days and why, as a projection, and what the training so far supports for an A event in the next eight weeks, from rules Body Lab already applies, not a prediction. Omit `week` for the most recent week. Use for 'how did my week go', 'did I do what was planned' or 'am I on track for my race'. Pass the sentences on as written; they cite their numbers.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "How the week went",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7967,9 +8206,16 @@
     {
       "name": "get_progress",
       "title": "What got better",
-      "description": "What has improved lately and what has changed, across everything Body Lab records: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass and composition, blood pressure, resting heart rate, HRV, and every blood marker. Lifts are weights actually lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so measurement noise is never reported as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where it is true the athlete trained for that number to move and you may say so. Where it is false Body Lab asserts no better direction — that covers body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate and every blood marker — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.",
+      "description": "What has improved lately and what has changed: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass, blood pressure, resting heart rate and HRV; blood markers only where this app may see lab results (labs:read), and body composition only where it may see scans (body:read). Lifts are weights lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so noise never reads as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where true, the athlete trained for that number to move and you may say so. Where false Body Lab asserts no better direction — body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate, blood markers — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "What got better",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8132,6 +8378,13 @@
       "description": "Where the athlete's training stands: fitness (CTL), fatigue (ATL), form, acute:chronic workload ratio and ramp rate; monotony and strain, with the athlete's own strain high and whether this week is above it; the easy/moderate/hard split; strength and impact frequency; readiness; the current training block; the event the plan is built around, if one is set — its name, days until, and whether the day sits in its taper or the recovery window after it, or is the day of an event at any priority — and the preparation phase the run-up to it is in (Base, Build, Specific — often called Peak — or Taper), which is an emphasis worked out daily from the event's date rather than a plan — plus load, fitness and fatigue week by week across the window; and the runner's critical speed from recent hard runs, with its ±, or why there isn't one. Use for 'how's my training going', 'am I overdoing it', 'what pace is hard for me', or comparing recent weeks.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Training status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -8354,7 +8607,7 @@
             "type": "object",
             "properties": {
               "band": {
-                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least.",
+                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -8408,7 +8661,18 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's is its 7-day mean against the spread of 7-day means; resting heart rate's is its 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "deviationPct": {
+                      "description": "For an HRV row (`hrv` or `hrvSdnn`) that scored: its 7-day average against the athlete's usual (the 60 days before that week), in percent, from the geometric means: −13 is 13% below. What to show an athlete for HRV in place of `z`, since it needs no statistics and matches what their own device's app shows. Null for every other row and state.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -8437,11 +8701,13 @@
                     "score",
                     "weight",
                     "z",
+                    "deviationPct",
                     "reason"
                   ]
                 }
               },
               "hrvZ": {
+                "description": "Overnight HRV's 7-day mean against the 60 days before that week, in single-morning SDs: the `z` of the `hrv` contributor. Null unless that term scored; never the Apple Watch estimate's.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -8463,7 +8729,7 @@
                 ]
               },
               "restingHrRaised": {
-                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does. Absent means not raised.",
+                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does, or a red run whose HRV keeps falling. Absent means not raised.",
                 "type": "boolean"
               },
               "restingHrHeld": {
@@ -8957,6 +9223,13 @@
       "description": "The athlete's activities, newest first, 25 per page: recorded and typed-in sessions and strength workouts, with sport, start time, duration (s), distance (m) and training load. For a question about a particular span — last week, a month, the day of a race — give `from` and `to` rather than paging back to it. Use get_activity with an id for the detail of one.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Activities",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9124,6 +9397,13 @@
       "description": "One activity in detail: duration, distance, elevation, heart rate, power, session RPE, notes, the training load and where it came from, time in each heart-rate zone, power bests (the best average watts over each duration within this activity; after intervals a longer duration's best can be higher than a shorter one's, because the longer window spans two efforts and the shorter can hold only one plus recovery), a run's speed bests the same way (m/s, raw and grade-adjusted; say them as pace), how it compared with the planned session (if there was one), and the strength sets logged against it.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "One activity",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -9823,6 +10103,133 @@
                       }
                     ]
                   },
+                  "adjustmentsApplied": {
+                    "description": "The kinds of today's adjustments that were in force when the session was logged, each once. Null when the client that logged it didn't say, as an older app or an assistant doesn't; empty when it said there were none.",
+                    "anyOf": [
+                      {
+                        "maxItems": 12,
+                        "type": "array",
+                        "items": {
+                          "description": "An adjustment kind. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                          "type": "string",
+                          "maxLength": 40
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "adjustmentsOverridden": {
+                    "description": "The kinds the athlete turned off with the runner's switch, each once; empty when they left them on. Null when the client that logged it didn't say; empty when it said none were turned off.",
+                    "anyOf": [
+                      {
+                        "maxItems": 12,
+                        "type": "array",
+                        "items": {
+                          "description": "An adjustment kind. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                          "type": "string",
+                          "maxLength": 40
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "exercises": {
+                    "description": "Each slot as the runner had it at Log, done or not, in order. Empty when the client that logged it didn't send them.",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "position": {
+                          "description": "The slot, 0-based, in the order the runner had the session at Log.",
+                          "$ref": "#/$defs/__schema11"
+                        },
+                        "exerciseId": {
+                          "description": "The lift done in this slot.",
+                          "$ref": "#/$defs/__schema0"
+                        },
+                        "prescribedExerciseId": {
+                          "description": "The lift Body Lab wrote in this slot, when it was swapped or replaced; null when it's `exerciseId`, or was added.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema0"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedSets": {
+                          "description": "How many sets Body Lab prescribed in this slot, 1–10, done or not. Null for a lift it didn't prescribe, such as one added.",
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedReps": {
+                          "description": "The reps (1–100), or seconds (1–600), prescribed per set for `exerciseId` in this slot, or null.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema12"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedWeightKg": {
+                          "description": "The total load in kilograms prescribed per set, negative for assistance, or null.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema13"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedRir": {
+                          "description": "The reps in reserve prescribed, 0–5, or null.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema14"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "source": {
+                          "description": "Where the exercise came from. Known values: prescribed, swapped, replaced, added. Treat unknown values as \"other\".",
+                          "type": "string"
+                        },
+                        "restored": {
+                          "description": "Brought back by turning today's adjustments off.",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "position",
+                        "exerciseId",
+                        "prescribedExerciseId",
+                        "prescribedSets",
+                        "prescribedReps",
+                        "prescribedWeightKg",
+                        "prescribedRir",
+                        "source",
+                        "restored"
+                      ]
+                    }
+                  },
                   "sets": {
                     "type": "array",
                     "items": {
@@ -9882,6 +10289,50 @@
                         },
                         "isWarmup": {
                           "type": "boolean"
+                        },
+                        "position": {
+                          "description": "The slot, 0-based, in the order the runner had the session at Log. Null when the client didn't say.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema11"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedReps": {
+                          "description": "The reps (1–100), or seconds (1–600) for a lift counted in seconds, Body Lab prescribed for this set. Null for a set Body Lab didn't prescribe, such as one added beyond the prescription.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema12"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedWeightKg": {
+                          "description": "The total load in kilograms Body Lab prescribed for this set, as the engine wrote it, never re-derived from a displayed weight. Negative is assistance. Null when it prescribed none.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema13"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "prescribedRir": {
+                          "description": "The reps in reserve Body Lab prescribed for this set, 0–5, or null.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema14"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -10041,6 +10492,26 @@
                 "type": "null"
               }
             ]
+          },
+          "__schema11": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 39
+          },
+          "__schema12": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "__schema13": {
+            "type": "number",
+            "minimum": -200,
+            "maximum": 1000
+          },
+          "__schema14": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
           }
         }
       }
@@ -10051,6 +10522,13 @@
       "description": "Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100), minutes asleep, and where the device measures it the night's average blood oxygen while asleep (sleepSpo2Pct, %). Days without readings are absent. Blood oxygen is the device's own estimate and Body Lab doesn't interpret it: report the number if asked, without calling it low, normal or a sign of anything. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Recovery readings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10193,6 +10671,13 @@
       "description": "Steps counted each day, newest first, with the source each count came from, and the mean of the last seven complete days. Use for 'how much have I moved outside training lately?'. Each day is one source's count, never several devices added together; days without a count are absent, not zero. Today's count is marked partial and is only so far. A whoop count is a cycle, which runs from one sleep to the next, dated by the morning that sleep ended. Recorded sessions' steps are inside these totals, and nothing in Body Lab's prescription reads steps. For steps beside other series, or a chosen range, use get_measurements.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Daily steps",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10331,6 +10816,13 @@
       "description": "Any of the athlete's measurement series over a range, several at once, as recorded: morning readings (resting HR, HRV, sleep, energy), daily steps, dated values (weight, VO2max, FTP, threshold HR and speed), and every blood pressure reading, grouped into sittings with each reading kept. Use for 'how has my weight moved since June', 'show my blood pressure this month', or one series against another; for today's readiness verdict use get_today, and for a steps average get_daily_steps. Each requested series is newest first, days without a value left out; series not asked for are null. A dated value measured before the range is included as the series' oldest entry, marked carriedForward: the value in effect when the range begins. Blood pressure is systolic over diastolic: read it back as measurements and nothing else — no category, threshold, 'high' or 'normal', no comparison with anyone — since Body Lab diagnoses nothing and never trains from them; questions about them go to a clinician.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Measurements over time",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10805,6 +11297,13 @@
       "description": "The strength session Body Lab would prescribe now (exercises, sets, reps, weights in kg, reps in reserve, and why each weight moved or held); the most recent logged sessions, exercise by exercise in `exercises` (`sets` is the same sets flat, and can be ignored); and `trend`, the heaviest working set of each session per lift over the past year with the heaviest ever recorded. Every number in `trend` is a weight the athlete actually lifted: nothing is estimated there, and it must not be presented as a one-rep max. The template's `oneRepMaxes` are the opposite — estimates, which account for reps left in reserve and are usually higher than anything the athlete has lifted — so quote `trend` for 'what's my best squat' and never the estimate. Give `lift` to ask about one exercise. Use for 'how's my lifting going', 'is my deadlift moving', or what today's session would be.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Strength training",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10989,6 +11488,35 @@
                         "weightCheck": {
                           "description": "A sentence to show where this exercise's sets are recorded, when the routine stated a weight more than 10% above the athlete's estimated one-rep max for it — the shape of pounds read as kilograms. It names the lift and the likely slip. Advice about the number only: `weightKg` is still the routine's, and logging is never blocked. Absent otherwise, including whenever there is no estimate to compare with.",
                           "type": "string"
+                        },
+                        "restored": {
+                          "description": "Set only on the exercises and swap options of StrengthTemplate.unadjusted, when today's adjustments would have changed this lift or left it out. Show a Restored tag, and `caution` in amber when it's set. Absent everywhere else.",
+                          "type": "object",
+                          "properties": {
+                            "kinds": {
+                              "description": "Which adjustments it was restored from.",
+                              "type": "array",
+                              "items": {
+                                "description": "An adjustment this lift was restored from. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                                "type": "string"
+                              }
+                            },
+                            "caution": {
+                              "description": "The amber note for a lift brought back despite something the athlete reported, which repeats what they reported and adds nothing (\"You said your knee hurts to load.\"). Null when it loads nothing they reported.",
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kinds",
+                            "caution"
+                          ]
                         }
                       },
                       "required": [
@@ -11032,6 +11560,14 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "title": {
+                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "type": "string"
+                  },
+                  "official": {
+                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -11089,6 +11625,40 @@
               "clipWeightKg": {
                 "description": "The weight of ONE clip or collar, in kilograms; both sleeves get one, so twice this comes off the total before the rest is split between the sides. Zero unless the athlete said otherwise — gym spring clips weigh next to nothing while competition collars are 2.5 kg each, and assuming the latter would add 5 kg to every barbell lift.",
                 "type": "number"
+              },
+              "adjustments": {
+                "description": "Every cut in today's session, in the order Body Lab made them. One kind may appear more than once (two lifts that hurt to load). Empty when nothing was cut; absent from a server that predates it.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "description": "What Body Lab cut for. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                      "type": "string"
+                    },
+                    "changed": {
+                      "description": "What it changed, one sentence: \"Back Squat left out.\"",
+                      "type": "string"
+                    },
+                    "why": {
+                      "description": "Why, one sentence: \"Recovery week.\" or \"You said your knee hurts to load.\"",
+                      "type": "string"
+                    },
+                    "exerciseIds": {
+                      "description": "The lifts it took out or changed, both sides of a substitution included. Empty when it touched every lift.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/__schema0"
+                      }
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "changed",
+                    "why",
+                    "exerciseIds"
+                  ]
+                }
               }
             },
             "required": [
@@ -11425,6 +11995,13 @@
       "description": "The athlete's profile: sports, strength equipment (which decides the exercises a strength session names), training focus (endurance first, strength and endurance equally, or strength first: strength floor, lift placement, endurance volume), whether the athlete has left jumps out of strength sessions, time zone, display units, heart-rate anchors (max, resting, threshold — each saying whether it was entered, estimated or observed), FTP, weight, and the athlete's most recent blood pressure in millimetres of mercury; dated test results (FTP, VO2max, threshold HR); and the power curve, recent and all-time. Blood pressure is two numbers from one reading, systolic over diastolic. Read them back as measurements and nothing else: don't call a value healthy, ideal, high or low, don't name a category or a threshold, and don't compare the athlete with anyone. Body Lab can't diagnose anything, a blood pressure never changes the training it prescribes, and questions about it go to a clinician. History: get_measurements.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Athlete profile",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -11924,6 +12501,13 @@
       "description": "Body Lab's strength exercise catalogue: each exercise's id, name and other names (\"OHP\", \"RDL\"), movement pattern, the muscles it's chosen for, what equipment it needs and what can load it, whether reps are per side, and whether it's counted in reps or seconds. Filter by words matched against names and other names, by movement pattern (squat, hinge, lunge, horizontal_push, vertical_pull…) or by muscle. Use it before schedule_strength_routine: a routine names exercises by these ids, and nothing is created from a name.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Exercise catalogue",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12080,6 +12664,13 @@
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Log a strength workout",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12520,6 +13111,13 @@
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Correct a logged strength workout",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12983,6 +13581,13 @@
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Remove a logged strength workout",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -13246,6 +13851,13 @@
       "description": "Routes the athlete has done before that fit today's prescribed endurance sessions, grouped by start area and sport, with duration, distance, climbing, how often they've been done and why each fits. Without `modality` it covers today's likeliest sports — the prescribed session and its nearest alternatives — so name a sport to be sure of that one. Only sports with a prescribed session today and a route history appear.",
       "scope": "training:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Routes for today",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -13435,6 +14047,13 @@
       "description": "The athlete's blood test results as entered from lab reports. Each marker over time: every value, the latest against the lab's range and flag and any guideline limit (naming its source and population), whether the change since the last comparable draw is beyond the marker's normal variation, and how loudly to raise it (`tier`, `message`). Pass `message` on word for word, and never call a value safe, healthy or optimal. Lab results never change the training Body Lab prescribes, and this isn't a diagnosis. Use for 'how's my ferritin' or 'what did my last blood test show' — the markers answer both. The draws come too: the same values again as each report printed them, with the lab, the date and the conditions that decide whether two draws compare, which is what to check before recording more. Pass include: markers to leave them out when the markers are all you need.",
       "scope": "labs:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Lab results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -14219,6 +14838,13 @@
       "description": "Records one blood draw and its results from a lab report the athlete gives you (a PDF, a photo, or values they type), exactly as printed. Before calling, read every marker, value, unit and range back to the athlete and get their yes: this can't edit or delete anything afterwards; only the athlete can, in Body Lab on the web. One call per draw date. Use `marker` keys from the list in its description; for a marker not listed, leave `marker` out and give `name` as printed. It's all or nothing: if any result is refused (an unknown key, a unit Body Lab doesn't recognise for that marker, a marker already recorded for a draw on that date, a range whose ends are reversed) nothing is saved, and the error lists each problem so you can fix it and call again. Returns the draw as saved.",
       "scope": "labs:write",
       "readOnly": false,
+      "annotations": {
+        "title": "Record lab results",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -14861,6 +15487,13 @@
       "description": "The athlete's body composition scans (DEXA) as recorded from their reports: total and regional fat, lean and bone mass, body fat percent, visceral fat, and whole-body bone density with the report's own percentiles. Values are as the report gave them, in the unit each field names. Read them back as measurements and nothing else: don't call a value healthy, ideal, high or low, don't suggest a body fat, weight or diet goal, and don't compare the athlete with anyone. Whole-body bone density is a measurement, not a diagnosis, and not a diagnostic bone density exam (those read the hip or spine and give T- or Z-scores); questions about it go to a clinician. Body Lab can't diagnose anything, and a scan never changes the training it prescribes. `comparableToPrevious` is false when the previous scan was done by another company or on another scanner model, which means a change may be the machine — it never means a change is real.",
       "scope": "body:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Body composition scans",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -15227,6 +15860,13 @@
       "description": "Records one body composition scan (DEXA) from a report the athlete gives you — structured data from their scanning service, a PDF, a photo, or values they read out — exactly as printed. Before calling, read every value back to the athlete with its unit and get their yes: this can't edit or delete anything afterwards, and nothing else can edit a scan either; only the athlete can remove one, in Body Lab on the web. Masses are kilograms, density g/cm², volume cm³: convert from pounds yourself and say so in the read-back. Call get_body_composition first to see what's already recorded; one call per scan. It's all or nothing — if anything is refused (a scan already recorded for that date and provider, a region Body Lab doesn't know, fat plus lean plus bone not adding up to the total) nothing is saved, and the error lists each problem. Body Lab can't diagnose anything, and a scan never changes the training it prescribes.",
       "scope": "body:write",
       "readOnly": false,
+      "annotations": {
+        "title": "Record a body composition scan",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -15769,6 +16409,13 @@
       "description": "What the athlete's daily updates add up to over the last 90 days: for each thing they can note about a night (drinks, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom), how the next morning's one fixed reading compared with ordinary nights, with yesterday's training accounted for. Each card's `state` says whether it has enough nights (collecting), shows a difference (pattern), shows none (no_difference) or can't tell yet (unclear). Pass `text` and `cantTell` on together, as written: these compare one person's nights, so never say something caused a reading, and never turn a card into advice beyond it. Also the running or latest 14-night experiment and the ones on offer. None of it changes training.",
       "scope": "checkins:read",
       "readOnly": true,
+      "annotations": {
+        "title": "Patterns from the daily updates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -16114,6 +16761,13 @@
       "scope": "checkins:write",
       "readOnly": false,
       "replaces": true,
+      "annotations": {
+        "title": "Record today's daily update",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
