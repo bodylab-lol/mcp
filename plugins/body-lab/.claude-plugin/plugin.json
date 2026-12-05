@@ -1,7 +1,7 @@
 {
   "name": "body-lab",
   "description": "Connects Claude Code to Orodell's MCP server (https://orodell.com/mcp), with skills for reading training data and reasoning about the day's plan.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "Orodell Labs LLC",
     "url": "https://orodell.com"

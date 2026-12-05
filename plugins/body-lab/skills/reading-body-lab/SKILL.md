@@ -30,6 +30,7 @@ assistant uses them only when the athlete asks.
 | Blood tests: how's my ferritin, what did my last panel show | `get_lab_results` (needs the athlete to have allowed lab results) |
 | Record this lab report | `record_lab_results`, after reading every value back to the athlete and getting their yes |
 | Zones, FTP, max/resting HR, test results, power curve | `get_profile` |
+| Is my FTP right? My critical power | `get_profile`'s `powerCurve.ftpCheck` and `criticalPower` |
 | Which exercise is which | `find_exercises` |
 | Where to ride or run today | `suggest_routes` |
 
@@ -77,10 +78,16 @@ the answers themselves need `checkins:read`.
 - Dates like `2026-09-13` are days on the athlete's own calendar. Instants
   are UTC. Show times in their `timezone`.
 - Training load is on Orodell's own calibrated scale. It's comparable across
-  the athlete's activities, not with other apps' numbers.
+  the athlete's activities, not with other apps' numbers. Each session's load
+  uses the heart-rate settings in effect on its own date, so a new max or
+  resting HR, or a new threshold test, changes loads from then on and leaves
+  earlier ones as they were.
 - `ctl` is fitness (42-day weighted load), `atl` fatigue (7-day), `form` =
   ctl − atl, `acwr` the acute:chronic ratio (null until there's enough
-  history). Readiness `band` is green, amber, red or unknown.
+  history). Readiness `band` is green, amber, red or unknown. Green
+  means the morning readings sit within normal day-to-day variation of the
+  athlete's own baseline, not that they're above it; a hard session on a
+  green morning is as planned.
 - `excludedActivities` above zero means some sessions had no heart rate,
   effort rating or duration to score. The metrics read low; say so.
 - A reading, target or anchor that's `null` is unknown, not zero.
@@ -122,6 +129,22 @@ the answers themselves need `checkins:read`.
   pace yourself. `deviceThreshold` is a watch's lactate-threshold estimate,
   shown for comparison: never offer it as a target or as their critical
   speed.
+- FTP: `get_profile`'s `powerCurve.ftpCheck` is the check to quote.
+  `floorW` is the lowest FTP recent riding supports, read from a critical
+  power fit (`basis: critical_power`) when one qualifies, else from the
+  20-minute best (`best20`); `contradicted` means the athlete's FTP is under
+  it. Name its `windowDays`. `impliedFtpRangeW` is the 88–95% of the
+  20-minute best that FTP usually falls in (recreational to well-trained
+  riders): give it as a range, never one number, and don't call an FTP
+  inside it wrong. `criticalPower` is null when the recent hard rides don't
+  support a fit; don't estimate one yourself.
+- In `get_activity`'s `adherence`, a block with `scoredBy: speed` was a
+  short rep (under about 3 minutes) held to the pace it was given, because
+  heart rate can't reach a band that fast. It was judged on speed, so its
+  heart rate isn't a miss. A short rep with nothing to judge it by (no
+  distance recorded) is unmeasured, not failed: say that rather than
+  quoting a percentage. `get_weekly_review` calls such a session
+  `unmeasured`.
 - In `get_activity`, a run's `speedBests` are its fastest averages over each
   duration, `raw` as recorded and `gap` grade-adjusted. Say them as pace.
 - When more than one source recorded the same session, `list_activities`
