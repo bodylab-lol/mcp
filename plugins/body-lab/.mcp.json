@@ -2,7 +2,7 @@
   "mcpServers": {
     "body-lab": {
       "type": "http",
-      "url": "https://bodylab.lol/mcp"
+      "url": "https://orodell.com/mcp"
     }
   }
 }

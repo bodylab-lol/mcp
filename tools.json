@@ -1,21 +1,21 @@
 {
   "server": {
     "name": "body-lab",
-    "version": "1.2.0",
-    "url": "https://bodylab.lol/mcp",
-    "instructions": "Body Lab is the athlete's training app: it reads their training load and morning recovery signals and prescribes one session a day (endurance with heart-rate, power and, on runs, pace targets, or strength with sets, reps and weights), citing the metric behind each call.\n\n- Body Lab's prescription and rationale are the source of truth for what the athlete should do; explain them rather than substituting your own plan, and say so when you disagree.\n- Quantities are SI with the unit in the field name (durationS seconds, distanceM metres, weightKg, avgPowerW). Convert to the athlete's display units (`units`: metric or imperial) when talking to them.\n- Dates like 2026-09-13 are days on the athlete's own calendar; instants are ISO-8601 UTC. get_today returns today's date and the athlete's time zone.\n- Training load is on Body Lab's calibrated scale; CTL is fitness, ATL fatigue, form = CTL − ATL, ACWR the acute:chronic ratio.\n- This is training guidance, not medical advice."
+    "version": "1.3.0",
+    "url": "https://orodell.com/mcp",
+    "instructions": "Orodell is the athlete's training app: it reads their training load and morning recovery signals and prescribes one session a day (endurance with heart-rate, power and, on runs, pace targets, or strength with sets, reps and weights), citing the metric behind each call.\n\n- Orodell's prescription and rationale are the source of truth for what the athlete should do; explain them rather than substituting your own plan, and say so when you disagree.\n- Quantities are SI with the unit in the field name (durationS seconds, distanceM metres, weightKg, avgPowerW). Convert to the athlete's display units (`units`: metric or imperial) when talking to them.\n- Dates like 2026-09-13 are days on the athlete's own calendar; instants are ISO-8601 UTC. get_today returns today's date and the athlete's time zone.\n- Training load is on Orodell's calibrated scale; CTL is fitness, ATL fatigue, form = CTL − ATL, ACWR the acute:chronic ratio.\n- This is training guidance, not medical advice."
   },
   "scopes": {
     "training:read": "See your training, recovery, activities and profile",
-    "today:write": "Tell Body Lab about today: your time, equipment and sports you can't do. It can't change your training history",
+    "today:write": "Tell Orodell about today: your time, equipment and sports you can't do. It can't change your training history",
     "equipment:write": "Switch which of your places your sessions are written for — your garage, a hotel gym — and add one just for today. It can't name or delete a place, or change your training history",
     "schedule:write": "Put sessions and strength routines on your calendar — a routine's exercises, sets, reps and weights included — and take them off again. It can't change your training history",
-    "events:write": "Add and remove races and goals you give it. It can't make one an A race — that rebuilds months of your plan, and you do that in Body Lab",
+    "events:write": "Add and remove races and goals you give it. It can't make one an A race — that rebuilds months of your plan, and you do that in Orodell",
     "labs:read": "See your lab results",
     "labs:write": "Add lab results you give it. It can't change or delete them",
     "body:read": "See your body composition scans",
     "body:write": "Add body composition scans you give it. It can't change or delete them",
-    "checkins:read": "See your daily updates: how you felt, what you noted about yesterday, including drinks and your cycle, and the patterns Body Lab found",
+    "checkins:read": "See your daily updates: how you felt, what you noted about yesterday, including drinks and your cycle, and the patterns Orodell found",
     "checkins:write": "Record a daily update you give it. It can't change your training history",
     "strength:write": "Log strength workouts you did, save routines to your library, and correct or remove ones it logged or saved. It can't change a workout or routine you saved yourself, or anything else in your training history"
   },
@@ -23,7 +23,7 @@
     {
       "name": "get_today",
       "title": "Today's session",
-      "description": "The session Body Lab prescribes for today and tomorrow, with the reasons behind each (citing the metric that drove it) and alternatives in other sports; what's already been done today, sessions the athlete committed to, this morning's readiness; the races and goals still to come, the event the plan is built around or today's event at any priority, and the preparation phase the run-up is in — Base, Build, Specific (often called Peak) or Taper, an emphasis recomputed each morning, not a plan; and anything the athlete told Body Lab about today — being ill, sore or injured, short on time, away from their equipment or sports, or today's altitude — which the session already respects, plus any return window after a cleared one. Start here when the athlete asks what to do, whether to train or rest, why the plan says what it does, or how a race affects it. Endurance targets are heart-rate (bpm), power (W) and, on runs, pace (m/s) ranges; strength lists sets, reps, weight (kg) and reps in reserve.",
+      "description": "The session Orodell prescribes for today and tomorrow, with the reasons behind each (citing the metric that drove it) and alternatives in other sports; what's already been done today, sessions the athlete committed to, this morning's readiness; the races and goals still to come, the event the plan is built around or today's event at any priority, and the preparation phase the run-up is in — Base, Build, Specific (often called Peak) or Taper, an emphasis recomputed each morning, not a plan; and anything the athlete told Orodell about today — being ill, sore or injured, short on time, away from their equipment or sports, or today's altitude — which the session already respects, plus any return window after a cleared one. Start here when the athlete asks what to do, whether to train or rest, why the plan says what it does, or how a race affects it. Endurance targets are heart-rate (bpm), power (W) and, on runs, pace (m/s) ranges; strength lists sets, reps, weight (kg) and reps in reserve.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -195,7 +195,7 @@
             "type": "integer"
           },
           "events": {
-            "description": "Races and goals still to come, nearest first, at any priority. Any event, at any priority, makes its own date an event day, when nothing is prescribed. Only the nearest A event shapes the run-up to it: the preparation phases, the taper into it, the short easy day before, and the recovery window after. B and C sit on the athlete's calendar and tilt which sport a nearby day picks, but change no session; the two behave identically. The letters come from a coaching convention Body Lab never explains to the athlete, so say what a priority does rather than reading the letter back to them.",
+            "description": "Races and goals still to come, nearest first, at any priority. Any event, at any priority, makes its own date an event day, when nothing is prescribed. Only the nearest A event shapes the run-up to it: the preparation phases, the taper into it, the short easy day before, and the recovery window after. B and C sit on the athlete's calendar and tilt which sport a nearby day picks, but change no session; the two behave identically. The letters come from a coaching convention Orodell never explains to the athlete, so say what a priority does rather than reading the letter back to them.",
             "type": "array",
             "items": {
               "type": "object",
@@ -351,7 +351,7 @@
             ]
           },
           "report": {
-            "description": "What the athlete told Body Lab about today, and any return window still running. Tomorrow's plan carries illnesses and injuries forward, not today's time or equipment.",
+            "description": "What the athlete told Orodell about today, and any return window still running. Tomorrow's plan carries illnesses and injuries forward, not today's time or equipment.",
             "type": "object",
             "properties": {
               "day": {
@@ -415,7 +415,7 @@
                     ]
                   },
                   "woundDown": {
-                    "description": "Whether the athlete was off screens by their chosen wind-down hour the night before today. Null is a night they didn't answer, which is a night not measured rather than a night failed. It changes nothing about the prescription — Body Lab records it so the athlete can see it beside their sleep, and asserts no link between the two.",
+                    "description": "Whether the athlete was off screens by their chosen wind-down hour the night before today. Null is a night they didn't answer, which is a night not measured rather than a night failed. It changes nothing about the prescription — Orodell records it so the athlete can see it beside their sleep, and asserts no link between the two.",
                     "anyOf": [
                       {
                         "type": "boolean"
@@ -594,7 +594,7 @@
             "type": "object",
             "properties": {
               "band": {
-                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
+                "description": "Green from a score of -0.25. Below it, red with HRV scored (overnight HRV or its Apple Watch estimate) and amber without, so a morning scored without HRV is never red. With HRV the score alone never gives amber: `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -648,7 +648,7 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. A device's sleep score and energy are the latest reading against the 60 days before it. Null when the signal isn't judged against a baseline: sleep time, read in minutes against the athlete's median, and a sleep score or energy with fewer than 10 earlier readings, or none that differ, which is scored on the device's own scale instead.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -777,11 +777,11 @@
             }
           },
           "dailyUpdate": {
-            "description": "Body Lab's daily check-in: how the athlete feels and what happened last night. Mention it only so the athlete knows it's there; don't ask its questions yourself unless they want to answer here (record_daily_update needs checkins:write). It never changes today's session.",
+            "description": "Orodell's daily check-in: how the athlete feels and what happened last night. Mention it only so the athlete knows it's there; don't ask its questions yourself unless they want to answer here (record_daily_update needs checkins:write). It never changes today's session.",
             "type": "object",
             "properties": {
               "due": {
-                "description": "Whether today's daily update is waiting for the athlete in Body Lab.",
+                "description": "Whether today's daily update is waiting for the athlete in Orodell.",
                 "type": "boolean"
               },
               "note": {
@@ -794,7 +794,7 @@
             ]
           },
           "notes": {
-            "description": "What Body Lab's timeline is calling out today — a pattern in sleep or recovery readings, a new best, a structural note about the plan, or missing data — exactly as the athlete sees it in the app, less any they've hidden. Patterns found in daily updates come only where this app may see daily updates (checkins:read). Empty most days. Never name a condition, diagnose, or add advice beyond the note.",
+            "description": "What Orodell's timeline is calling out today — a pattern in sleep or recovery readings, a new best, a structural note about the plan, or missing data — exactly as the athlete sees it in the app, less any they've hidden. Patterns found in daily updates come only where this app may see daily updates (checkins:read). Empty most days. Never name a condition, diagnose, or add advice beyond the note.",
             "type": "array",
             "items": {
               "type": "object",
@@ -835,7 +835,7 @@
                   ]
                 },
                 "basis": {
-                  "description": "guideline: a published recommendation. own_baseline: the athlete's own history. convention: a threshold Body Lab chose. engine: the plan's own rule, word for word.",
+                  "description": "guideline: a published recommendation. own_baseline: the athlete's own history. convention: a threshold Orodell chose. engine: the plan's own rule, word for word.",
                   "type": "string",
                   "enum": [
                     "guideline",
@@ -1568,7 +1568,7 @@
                           "type": "string"
                         },
                         "cue": {
-                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Body Lab's words, and apart from `note`, which is Body Lab's. Absent when there is none.",
+                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Orodell's words, and apart from `note`, which is Orodell's. Absent when there is none.",
                           "type": "string"
                         },
                         "supersetGroup": {
@@ -1609,7 +1609,7 @@
                           ]
                         },
                         "caution": {
-                          "description": "Amber note on a lift Body Lab didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
+                          "description": "Amber note on a lift Orodell didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
                           "type": "string"
                         }
                       },
@@ -1637,7 +1637,7 @@
                     "$ref": "#/$defs/__schema4"
                   },
                   "routine": {
-                    "description": "The routine this session is. Absent or null for one of Body Lab's own; `template` is \"routine\" when it's set.",
+                    "description": "The routine this session is. Absent or null for one of Orodell's own; `template` is \"routine\" when it's set.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -1674,11 +1674,11 @@
                     ]
                   },
                   "title": {
-                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "description": "What to call the session: \"Full Body A\" for one of Orodell's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
                     "type": "string"
                   },
                   "official": {
-                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
                   }
                 },
@@ -1847,13 +1847,13 @@
     },
     {
       "name": "set_today_context",
-      "title": "Tell Body Lab about today",
-      "description": "Tells Body Lab what today actually looks like for the athlete — how many minutes they have, which strength equipment is to hand, which sports are out — and returns the session Body Lab prescribes once it knows. Use it when the athlete pushes back with a constraint, instead of shortening the session yourself: the engine's answer is the one to give them. Only the fields you pass change; anything the athlete set in Body Lab today is read first and kept. Today only, on their calendar — gone tomorrow, changeable on Body Lab's Today screen, and nothing in their training history is touched. It can't record an illness or an injury and refuses to try: deciding that someone is ill, or that a sore knee is an injury, is a health judgement, and the athlete reports that themselves in the app. Check with the athlete before calling, then read the `report` it returns back to them before today's session — that's what was recorded, not what was asked for.",
+      "title": "Tell Orodell about today",
+      "description": "Tells Orodell what today actually looks like for the athlete — how many minutes they have, which strength equipment is to hand, which sports are out — and returns the session Orodell prescribes once it knows. Use it when the athlete pushes back with a constraint, instead of shortening the session yourself: the engine's answer is the one to give them. Only the fields you pass change; anything the athlete set in Orodell today is read first and kept. Today only, on their calendar — gone tomorrow, changeable on Orodell's Today screen, and nothing in their training history is touched. It can't record an illness or an injury and refuses to try: deciding that someone is ill, or that a sore knee is an injury, is a health judgement, and the athlete reports that themselves in the app. Check with the athlete before calling, then read the `report` it returns back to them before today's session — that's what was recorded, not what was asked for.",
       "scope": "today:write",
       "readOnly": false,
       "replaces": true,
       "annotations": {
-        "title": "Tell Body Lab about today",
+        "title": "Tell Orodell about today",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1863,7 +1863,7 @@
         "type": "object",
         "properties": {
           "timeAvailableMin": {
-            "description": "Minutes the athlete has for training today, 10 to 600. The session is shortened to fit. Null clears it; leave it out to keep what Body Lab already has.",
+            "description": "Minutes the athlete has for training today, 10 to 600. The session is shortened to fit. Null clears it; leave it out to keep what Orodell already has.",
             "anyOf": [
               {
                 "type": "integer",
@@ -1876,7 +1876,7 @@
             ]
           },
           "equipment": {
-            "description": "The strength equipment to hand today, when it isn't the athlete's usual. It decides which exercises a strength session can name: a rung named for today wins outright over the place the athlete is at, because \"dumbbells only today\" is the whole truth about today rather than their garage minus some things. Null hands today back to whichever place is in force; leave it out to keep what Body Lab already has. For a stay rather than a day, set_equipment_place is the tool — this is gone tomorrow.",
+            "description": "The strength equipment to hand today, when it isn't the athlete's usual. It decides which exercises a strength session can name: a rung named for today wins outright over the place the athlete is at, because \"dumbbells only today\" is the whole truth about today rather than their garage minus some things. Null hands today back to whichever place is in force; leave it out to keep what Orodell already has. For a stay rather than a day, set_equipment_place is the tool — this is gone tomorrow.",
             "anyOf": [
               {
                 "type": "string",
@@ -1892,7 +1892,7 @@
             ]
           },
           "unavailableSports": {
-            "description": "Sports the athlete can't do today — the pool is shut, the bike is in the shop. Body Lab prescribes around them. An empty array clears the list; leave it out to keep what Body Lab already has.",
+            "description": "Sports the athlete can't do today — the pool is shut, the bike is in the shop. Orodell prescribes around them. An empty array clears the list; leave it out to keep what Orodell already has.",
             "maxItems": 20,
             "type": "array",
             "items": {
@@ -1923,7 +1923,7 @@
             ]
           },
           "report": {
-            "description": "Everything Body Lab now has for today, including what the athlete set themselves and this call left alone. Read `day` back to them: it is what was recorded, not what was asked for.",
+            "description": "Everything Orodell now has for today, including what the athlete set themselves and this call left alone. Read `day` back to them: it is what was recorded, not what was asked for.",
             "type": "object",
             "properties": {
               "day": {
@@ -1987,7 +1987,7 @@
                     ]
                   },
                   "woundDown": {
-                    "description": "Whether the athlete was off screens by their chosen wind-down hour the night before today. Null is a night they didn't answer, which is a night not measured rather than a night failed. It changes nothing about the prescription — Body Lab records it so the athlete can see it beside their sleep, and asserts no link between the two.",
+                    "description": "Whether the athlete was off screens by their chosen wind-down hour the night before today. Null is a night they didn't answer, which is a night not measured rather than a night failed. It changes nothing about the prescription — Orodell records it so the athlete can see it beside their sleep, and asserts no link between the two.",
                     "anyOf": [
                       {
                         "type": "boolean"
@@ -2154,7 +2154,7 @@
             ]
           },
           "today": {
-            "description": "Today's session, re-prescribed knowing all of that. This is Body Lab's answer to the constraint — give it to the athlete rather than a session of your own.",
+            "description": "Today's session, re-prescribed knowing all of that. This is Orodell's answer to the constraint — give it to the athlete rather than a session of your own.",
             "type": "object",
             "properties": {
               "additional": {
@@ -2842,7 +2842,7 @@
                           "type": "string"
                         },
                         "cue": {
-                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Body Lab's words, and apart from `note`, which is Body Lab's. Absent when there is none.",
+                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Orodell's words, and apart from `note`, which is Orodell's. Absent when there is none.",
                           "type": "string"
                         },
                         "supersetGroup": {
@@ -2883,7 +2883,7 @@
                           ]
                         },
                         "caution": {
-                          "description": "Amber note on a lift Body Lab didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
+                          "description": "Amber note on a lift Orodell didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
                           "type": "string"
                         }
                       },
@@ -2911,7 +2911,7 @@
                     "$ref": "#/$defs/__schema7"
                   },
                   "routine": {
-                    "description": "The routine this session is. Absent or null for one of Body Lab's own; `template` is \"routine\" when it's set.",
+                    "description": "The routine this session is. Absent or null for one of Orodell's own; `template` is \"routine\" when it's set.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -2948,11 +2948,11 @@
                     ]
                   },
                   "title": {
-                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "description": "What to call the session: \"Full Body A\" for one of Orodell's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
                     "type": "string"
                   },
                   "official": {
-                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
                   }
                 },
@@ -3090,7 +3090,7 @@
     {
       "name": "set_equipment_place",
       "title": "Where the athlete is training",
-      "description": "Says where the athlete is training, and gives back the session Body Lab prescribes once it knows. `place` switches to one of the places they named in Body Lab — their garage, a hotel gym — and holds until they switch again. `items` says they are somewhere different just for today: it reverts to their home place tomorrow and is never added to their list, so for somewhere they'll go back to, ask them to add it in Body Lab and switch to it by name after that. Every session from now on is written from that kit, and it replaces anything set_today_context said about today's equipment, so check with the athlete first and read back the place and the session it returns — that is what was recorded. It can't name, rename or delete a place; they do that in Body Lab, with the list in front of them. Nothing in their training history changes, and calling it twice lands in one place rather than leaving two.",
+      "description": "Says where the athlete is training, and gives back the session Orodell prescribes once it knows. `place` switches to one of the places they named in Orodell — their garage, a hotel gym — and holds until they switch again. `items` says they are somewhere different just for today: it reverts to their home place tomorrow and is never added to their list, so for somewhere they'll go back to, ask them to add it in Orodell and switch to it by name after that. Every session from now on is written from that kit, and it replaces anything set_today_context said about today's equipment, so check with the athlete first and read back the place and the session it returns — that is what was recorded. It can't name, rename or delete a place; they do that in Orodell, with the list in front of them. Nothing in their training history changes, and calling it twice lands in one place rather than leaving two.",
       "scope": "equipment:write",
       "readOnly": false,
       "replaces": true,
@@ -3111,7 +3111,7 @@
             "maxLength": 60
           },
           "items": {
-            "description": "Somewhere different just for today, and only today: what is there, each item mapping to the heaviest single one of it in kilograms, or null for \"enough\" (a rack needs no number). Leave an item out and it isn't there; `{}` is a real answer — a hotel room with nothing in it. It reverts to the athlete's home place tomorrow and is never added to their list, so for somewhere they will go back to, ask them to add it in Body Lab and switch to it by name afterwards. Leave it out when giving `place`.",
+            "description": "Somewhere different just for today, and only today: what is there, each item mapping to the heaviest single one of it in kilograms, or null for \"enough\" (a rack needs no number). Leave an item out and it isn't there; `{}` is a real answer — a hotel room with nothing in it. It reverts to the athlete's home place tomorrow and is never added to their list, so for somewhere they will go back to, ask them to add it in Orodell and switch to it by name afterwards. Leave it out when giving `place`.",
             "type": "object",
             "propertyNames": {
               "anyOf": [
@@ -3182,7 +3182,7 @@
             }
           },
           "today": {
-            "description": "Today's session, re-prescribed from that place's kit. This is Body Lab's answer to being somewhere else — give it to the athlete rather than a session of your own.",
+            "description": "Today's session, re-prescribed from that place's kit. This is Orodell's answer to being somewhere else — give it to the athlete rather than a session of your own.",
             "type": "object",
             "properties": {
               "additional": {
@@ -3943,7 +3943,7 @@
                           "type": "string"
                         },
                         "cue": {
-                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Body Lab's words, and apart from `note`, which is Body Lab's. Absent when there is none.",
+                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Orodell's words, and apart from `note`, which is Orodell's. Absent when there is none.",
                           "type": "string"
                         },
                         "supersetGroup": {
@@ -3984,7 +3984,7 @@
                           ]
                         },
                         "caution": {
-                          "description": "Amber note on a lift Body Lab didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
+                          "description": "Amber note on a lift Orodell didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
                           "type": "string"
                         }
                       },
@@ -4012,7 +4012,7 @@
                     "$ref": "#/$defs/__schema6"
                   },
                   "routine": {
-                    "description": "The routine this session is. Absent or null for one of Body Lab's own; `template` is \"routine\" when it's set.",
+                    "description": "The routine this session is. Absent or null for one of Orodell's own; `template` is \"routine\" when it's set.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -4049,11 +4049,11 @@
                     ]
                   },
                   "title": {
-                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "description": "What to call the session: \"Full Body A\" for one of Orodell's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
                     "type": "string"
                   },
                   "official": {
-                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
                   }
                 },
@@ -4283,7 +4283,7 @@
                   ]
                 },
                 "commitment": {
-                  "description": "Set when this day's session is one the athlete arranged themselves rather than one Body Lab chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Body Lab invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
+                  "description": "Set when this day's session is one the athlete arranged themselves rather than one Orodell chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Orodell invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
                   "anyOf": [
                     {
                       "type": "object",
@@ -4391,7 +4391,7 @@
                         "type": "string"
                       },
                       "priority": {
-                        "description": "What Body Lab does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Body Lab never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
+                        "description": "What Orodell does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Orodell never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
                         "type": "string",
                         "enum": [
                           "A",
@@ -4443,7 +4443,7 @@
                   ]
                 },
                 "estimatedLoad": {
-                  "description": "Estimated training load if the day goes as shown, on Body Lab's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
+                  "description": "Estimated training load if the day goes as shown, on Orodell's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
                   "anyOf": [
                     {
                       "type": "number"
@@ -4658,7 +4658,7 @@
     {
       "name": "schedule_session",
       "title": "Put a session on the calendar",
-      "description": "Puts a session the athlete has arranged on their calendar — a club ride, a run with a friend, a standing Tuesday group session — so Body Lab plans the week around it: the session is that day's session in its sport, and Body Lab prescribes nothing beside it. One entry per occurrence, dated on the athlete's own calendar (take today from get_today; never guess which Thursday); a weekly ride until December is one entry a week, twenty per call. Not for a race or a goal — that's schedule_event. Check the details with the athlete first, then read each entry's outcome back: an identical session already on that day is left as it is (already_scheduled, nothing written), and a refusal says why in words to pass on. Days within the coming week come back re-planned in `week`; later days are planned when they come into range, and `note` says which is which. Take one off again with withdraw_session. Nothing in the athlete's training history is touched.",
+      "description": "Puts a session the athlete has arranged on their calendar — a club ride, a run with a friend, a standing Tuesday group session — so Orodell plans the week around it: the session is that day's session in its sport, and Orodell prescribes nothing beside it. One entry per occurrence, dated on the athlete's own calendar (take today from get_today; never guess which Thursday); a weekly ride until December is one entry a week, twenty per call. Not for a race or a goal — that's schedule_event. Check the details with the athlete first, then read each entry's outcome back: an identical session already on that day is left as it is (already_scheduled, nothing written), and a refusal says why in words to pass on. Days within the coming week come back re-planned in `week`; later days are planned when they come into range, and `note` says which is which. Take one off again with withdraw_session. Nothing in the athlete's training history is touched.",
       "scope": "schedule:write",
       "readOnly": false,
       "replaces": true,
@@ -4686,7 +4686,7 @@
                   "format": "date"
                 },
                 "sport": {
-                  "description": "The sport, e.g. road_biking, running, lap_swimming. Body Lab prescribes nothing beside a session in the same family that day.",
+                  "description": "The sport, e.g. road_biking, running, lap_swimming. Orodell prescribes nothing beside a session in the same family that day.",
                   "type": "string"
                 },
                 "durationS": {
@@ -4696,7 +4696,7 @@
                   "maximum": 86400
                 },
                 "intensity": {
-                  "description": "How hard the athlete says it usually is. easy: steady aerobic, and the week may still put a hard day beside it. mixed: it has efforts in it. hard: it is the day's hard session. mixed and hard both make the day a hard one, which stops Body Lab prescribing a second hard day next to it.",
+                  "description": "How hard the athlete says it usually is. easy: steady aerobic, and the week may still put a hard day beside it. mixed: it has efforts in it. hard: it is the day's hard session. mixed and hard both make the day a hard one, which stops Orodell prescribing a second hard day next to it.",
                   "type": "string",
                   "enum": [
                     "easy",
@@ -4757,7 +4757,7 @@
                   ]
                 },
                 "session": {
-                  "description": "The session as Body Lab holds it, with its id for withdraw_session. Null when refused.",
+                  "description": "The session as Orodell holds it, with its id for withdraw_session. Null when refused.",
                   "anyOf": [
                     {
                       "type": "object",
@@ -4789,7 +4789,7 @@
                           "type": "string"
                         },
                         "withdrawnAt": {
-                          "description": "When the athlete withdrew it — the ride was called off, the friend cancelled. Null for one still standing. A withdrawn commitment stays readable and stays out of every engine rule: that the athlete meant to ride and then didn't is a fact about the week, and nothing in Body Lab deletes one.",
+                          "description": "When the athlete withdrew it — the ride was called off, the friend cancelled. Null for one still standing. A withdrawn commitment stays readable and stays out of every engine rule: that the athlete meant to ride and then didn't is a fact about the week, and nothing in Orodell deletes one.",
                           "anyOf": [
                             {
                               "$ref": "#/$defs/__schema3"
@@ -4866,7 +4866,7 @@
             }
           },
           "week": {
-            "description": "The days this call touched that fall within the coming week, each as Body Lab now plans it with the session in place — the same shape get_week returns. Empty when every day was further out.",
+            "description": "The days this call touched that fall within the coming week, each as Orodell now plans it with the session in place — the same shape get_week returns. Empty when every day was further out.",
             "type": "array",
             "items": {
               "type": "object",
@@ -4932,7 +4932,7 @@
                   ]
                 },
                 "commitment": {
-                  "description": "Set when this day's session is one the athlete arranged themselves rather than one Body Lab chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Body Lab invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
+                  "description": "Set when this day's session is one the athlete arranged themselves rather than one Orodell chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Orodell invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
                   "anyOf": [
                     {
                       "type": "object",
@@ -5041,7 +5041,7 @@
                         "type": "string"
                       },
                       "priority": {
-                        "description": "What Body Lab does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Body Lab never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
+                        "description": "What Orodell does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Orodell never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
                         "type": "string",
                         "enum": [
                           "A",
@@ -5093,7 +5093,7 @@
                   ]
                 },
                 "estimatedLoad": {
-                  "description": "Estimated training load if the day goes as shown, on Body Lab's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
+                  "description": "Estimated training load if the day goes as shown, on Orodell's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
                   "anyOf": [
                     {
                       "type": "number"
@@ -5125,7 +5125,7 @@
             }
           },
           "note": {
-            "description": "Which days came back planned and which will be planned later. Read it with the result, so a day Body Lab hasn't looked at yet isn't described as if it had.",
+            "description": "Which days came back planned and which will be planned later. Read it with the result, so a day Orodell hasn't looked at yet isn't described as if it had.",
             "type": "string"
           }
         },
@@ -5163,7 +5163,7 @@
     {
       "name": "withdraw_session",
       "title": "Take a session off the calendar",
-      "description": "Takes a session the athlete arranged off their calendar — the ride is called off, the friend cancelled — so Body Lab stops planning around it and the weekly review stops expecting it. Name the day (on the athlete's own calendar, from get_today) and, when the day holds more than one session, the sport or the id; a day with two rides is refused with both listed rather than guessed at. The session is kept and marked withdrawn, never deleted: that the athlete meant to train and then didn't is a fact about the week. Withdrawing one already withdrawn changes nothing and succeeds, and says so. It takes a strength routine off too: its day and sport strength_training. Only sessions the athlete arranged can be withdrawn — never a session Body Lab prescribed, an activity, or anything in training history. Check with the athlete before calling, then give them the day as Body Lab now plans it when it comes back in `day`.",
+      "description": "Takes a session the athlete arranged off their calendar — the ride is called off, the friend cancelled — so Orodell stops planning around it and the weekly review stops expecting it. Name the day (on the athlete's own calendar, from get_today) and, when the day holds more than one session, the sport or the id; a day with two rides is refused with both listed rather than guessed at. The session is kept and marked withdrawn, never deleted: that the athlete meant to train and then didn't is a fact about the week. Withdrawing one already withdrawn changes nothing and succeeds, and says so. It takes a strength routine off too: its day and sport strength_training. Only sessions the athlete arranged can be withdrawn — never a session Orodell prescribed, an activity, or anything in training history. Check with the athlete before calling, then give them the day as Orodell now plans it when it comes back in `day`.",
       "scope": "schedule:write",
       "readOnly": false,
       "replaces": true,
@@ -5247,7 +5247,7 @@
                 "type": "string"
               },
               "withdrawnAt": {
-                "description": "When the athlete withdrew it — the ride was called off, the friend cancelled. Null for one still standing. A withdrawn commitment stays readable and stays out of every engine rule: that the athlete meant to ride and then didn't is a fact about the week, and nothing in Body Lab deletes one.",
+                "description": "When the athlete withdrew it — the ride was called off, the friend cancelled. Null for one still standing. A withdrawn commitment stays readable and stays out of every engine rule: that the athlete meant to ride and then didn't is a fact about the week, and nothing in Orodell deletes one.",
                 "anyOf": [
                   {
                     "$ref": "#/$defs/__schema3"
@@ -5286,7 +5286,7 @@
             ]
           },
           "day": {
-            "description": "The day as Body Lab now plans it without the session, when it falls within the coming week; null when it's further out or already past.",
+            "description": "The day as Orodell now plans it without the session, when it falls within the coming week; null when it's further out or already past.",
             "anyOf": [
               {
                 "type": "object",
@@ -5352,7 +5352,7 @@
                     ]
                   },
                   "commitment": {
-                    "description": "Set when this day's session is one the athlete arranged themselves rather than one Body Lab chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Body Lab invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
+                    "description": "Set when this day's session is one the athlete arranged themselves rather than one Orodell chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Orodell invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
                     "anyOf": [
                       {
                         "type": "object",
@@ -5461,7 +5461,7 @@
                           "type": "string"
                         },
                         "priority": {
-                          "description": "What Body Lab does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Body Lab never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
+                          "description": "What Orodell does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Orodell never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
                           "type": "string",
                           "enum": [
                             "A",
@@ -5513,7 +5513,7 @@
                     ]
                   },
                   "estimatedLoad": {
-                    "description": "Estimated training load if the day goes as shown, on Body Lab's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
+                    "description": "Estimated training load if the day goes as shown, on Orodell's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
                     "anyOf": [
                       {
                         "type": "number"
@@ -5588,7 +5588,7 @@
     {
       "name": "schedule_strength_routine",
       "title": "Put a strength routine on the calendar",
-      "description": "Puts strength routines the athlete has chosen — a program's upper and lower days, a session a coach wrote — on their calendar, run and logged in Body Lab's strength runner. Call find_exercises first and use its ids. Write each routine once in `routines` and date it in `occurrences`, one per day, twenty per call (take today from get_today). Read each routine back to the athlete before calling. weightKg is kilograms of total load, the bar or both dumbbells included; leave it out and Body Lab fills it on the day from the athlete's own lifting. A stated weight is stored as given, and one far above what they've logged is flagged to them in the app. A routine alone is that day's session; for a lift plus a ride or run on one date, add those with schedule_session. Each occurrence comes back scheduled, already_scheduled (identical, nothing written) or refused with a reason to pass on. Take one off with withdraw_session.",
+      "description": "Puts strength routines the athlete has chosen — a program's upper and lower days, a session a coach wrote — on their calendar, run and logged in Orodell's strength runner. Call find_exercises first and use its ids. Write each routine once in `routines` and date it in `occurrences`, one per day, twenty per call (take today from get_today). Read each routine back to the athlete before calling. weightKg is kilograms of total load, the bar or both dumbbells included; leave it out and Orodell fills it on the day from the athlete's own lifting. A stated weight is stored as given, and one far above what they've logged is flagged to them in the app. A routine alone is that day's session; for a lift plus a ride or run on one date, add those with schedule_session. Each occurrence comes back scheduled, already_scheduled (identical, nothing written) or refused with a reason to pass on. Take one off with withdraw_session.",
       "scope": "schedule:write",
       "readOnly": false,
       "replaces": true,
@@ -5617,13 +5617,13 @@
                   "maxLength": 120
                 },
                 "durationS": {
-                  "description": "How long it takes, in seconds (an hour is 3600). Left out, Body Lab estimates it from the sets, reps and rests.",
+                  "description": "How long it takes, in seconds (an hour is 3600). Left out, Orodell estimates it from the sets, reps and rests.",
                   "type": "integer",
                   "minimum": 600,
                   "maximum": 14400
                 },
                 "exercises": {
-                  "description": "In the order they're done. Each exerciseId comes from find_exercises. weightKg is kilograms of total load (the bar, or both dumbbells, included); leave it out to have Body Lab fill it on the day from the athlete's own lifting, from percentOfMax or rir. At most 60 sets in a routine.",
+                  "description": "In the order they're done. Each exerciseId comes from find_exercises. weightKg is kilograms of total load (the bar, or both dumbbells, included); leave it out to have Orodell fill it on the day from the athlete's own lifting, from percentOfMax or rir. At most 60 sets in a routine.",
                   "minItems": 1,
                   "maxItems": 20,
                   "type": "array",
@@ -5637,7 +5637,7 @@
                         "maxLength": 64
                       },
                       "name": {
-                        "description": "What the program calls the exercise, as free text. Used only to suggest catalogue ids when `exerciseId` is unknown, and kept with that refusal so Body Lab can see which exercises people are missing. Never stored with the routine and never shown as its name.",
+                        "description": "What the program calls the exercise, as free text. Used only to suggest catalogue ids when `exerciseId` is unknown, and kept with that refusal so Orodell can see which exercises people are missing. Never stored with the routine and never shown as its name.",
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 120
@@ -5662,7 +5662,7 @@
                         ]
                       },
                       "weightKg": {
-                        "description": "The total load in kilograms, including the bar or both dumbbells — never one implement or one side of the bar, and never pounds. Negative is assistance, only for an exercise that allows it. Leave it out to let Body Lab fill a weight on the day from the athlete's own lifting (`percentOfMax`, or `rir` alone). Not with `percentOfMax`.",
+                        "description": "The total load in kilograms, including the bar or both dumbbells — never one implement or one side of the bar, and never pounds. Negative is assistance, only for an exercise that allows it. Leave it out to let Orodell fill a weight on the day from the athlete's own lifting (`percentOfMax`, or `rir` alone). Not with `percentOfMax`.",
                         "anyOf": [
                           {
                             "type": "number",
@@ -5687,7 +5687,7 @@
                         "maximum": 5
                       },
                       "restS": {
-                        "description": "Rest between this exercise's sets. Left out, Body Lab rests it as it rests its own sessions.",
+                        "description": "Rest between this exercise's sets. Left out, Orodell rests it as it rests its own sessions.",
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 600
@@ -5699,7 +5699,7 @@
                         "maxLength": 2
                       },
                       "cue": {
-                        "description": "A short coaching cue, shown as written and attributed to whoever scheduled the routine, never as Body Lab's own words.",
+                        "description": "A short coaching cue, shown as written and attributed to whoever scheduled the routine, never as Orodell's own words.",
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 140
@@ -5796,7 +5796,7 @@
                   ]
                 },
                 "code": {
-                  "description": "Why it was refused: UNKNOWN_EXERCISE (an id Body Lab doesn't have — see `unknownExercises`), UNIT_MISMATCH (reps for an exercise held for seconds, or the reverse), ASSISTANCE_NOT_POSSIBLE (a negative weight on an exercise that can't take weight off), OUT_OF_HORIZON, DATE_OCCUPIED (the day already has three sessions), SCHEDULE_FULL, QUOTA_EXCEEDED, or a validation code. Null unless refused.",
+                  "description": "Why it was refused: UNKNOWN_EXERCISE (an id Orodell doesn't have — see `unknownExercises`), UNIT_MISMATCH (reps for an exercise held for seconds, or the reverse), ASSISTANCE_NOT_POSSIBLE (a negative weight on an exercise that can't take weight off), OUT_OF_HORIZON, DATE_OCCUPIED (the day already has three sessions), SCHEDULE_FULL, QUOTA_EXCEEDED, or a validation code. Null unless refused.",
                   "anyOf": [
                     {
                       "type": "string"
@@ -5818,7 +5818,7 @@
                   ]
                 },
                 "unknownExercises": {
-                  "description": "For UNKNOWN_EXERCISE, each exercise Body Lab doesn't have, with what it probably meant: ask the athlete which, and send the routine again with real ids. Null otherwise.",
+                  "description": "For UNKNOWN_EXERCISE, each exercise Orodell doesn't have, with what it probably meant: ask the athlete which, and send the routine again with real ids. Null otherwise.",
                   "anyOf": [
                     {
                       "type": "array",
@@ -5894,11 +5894,11 @@
                   "type": "string"
                 },
                 "durationS": {
-                  "description": "As stored: the one sent, or Body Lab's estimate.",
+                  "description": "As stored: the one sent, or Orodell's estimate.",
                   "type": "integer"
                 },
                 "exercises": {
-                  "description": "As Body Lab holds them, in order, with the catalogue's names and whether reps are per leg or per side. A weight is the one stated; null means Body Lab fills it on the day.",
+                  "description": "As Orodell holds them, in order, with the catalogue's names and whether reps are per leg or per side. A weight is the one stated; null means Orodell fills it on the day.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -5944,7 +5944,7 @@
                         ]
                       },
                       "weightKg": {
-                        "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Body Lab.",
+                        "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Orodell.",
                         "anyOf": [
                           {
                             "type": "number"
@@ -5975,7 +5975,7 @@
                         ]
                       },
                       "restS": {
-                        "description": "As stated, or null for Body Lab's own rest for that kind of exercise.",
+                        "description": "As stated, or null for Orodell's own rest for that kind of exercise.",
                         "anyOf": [
                           {
                             "type": "integer"
@@ -6032,7 +6032,7 @@
             }
           },
           "week": {
-            "description": "The days this call touched that fall within the coming week, each as Body Lab now plans it with the routine in place — the same shape get_week returns. Empty when every day was further out.",
+            "description": "The days this call touched that fall within the coming week, each as Orodell now plans it with the routine in place — the same shape get_week returns. Empty when every day was further out.",
             "type": "array",
             "items": {
               "type": "object",
@@ -6098,7 +6098,7 @@
                   ]
                 },
                 "commitment": {
-                  "description": "Set when this day's session is one the athlete arranged themselves rather than one Body Lab chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Body Lab invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
+                  "description": "Set when this day's session is one the athlete arranged themselves rather than one Orodell chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Orodell invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
                   "anyOf": [
                     {
                       "type": "object",
@@ -6207,7 +6207,7 @@
                         "type": "string"
                       },
                       "priority": {
-                        "description": "What Body Lab does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Body Lab never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
+                        "description": "What Orodell does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Orodell never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
                         "type": "string",
                         "enum": [
                           "A",
@@ -6259,7 +6259,7 @@
                   ]
                 },
                 "estimatedLoad": {
-                  "description": "Estimated training load if the day goes as shown, on Body Lab's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
+                  "description": "Estimated training load if the day goes as shown, on Orodell's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
                   "anyOf": [
                     {
                       "type": "number"
@@ -6291,7 +6291,7 @@
             }
           },
           "todaySession": {
-            "description": "When a routine landed on today: the session as Body Lab now draws it, with the weights it filled from the athlete's lifting and any note on a stated weight. Null otherwise.",
+            "description": "When a routine landed on today: the session as Orodell now draws it, with the weights it filled from the athlete's lifting and any note on a stated weight. Null otherwise.",
             "anyOf": [
               {
                 "type": "object",
@@ -6439,7 +6439,7 @@
                           "type": "string"
                         },
                         "cue": {
-                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Body Lab's words, and apart from `note`, which is Body Lab's. Absent when there is none.",
+                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Orodell's words, and apart from `note`, which is Orodell's. Absent when there is none.",
                           "type": "string"
                         },
                         "supersetGroup": {
@@ -6480,7 +6480,7 @@
                           ]
                         },
                         "caution": {
-                          "description": "Amber note on a lift Body Lab didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
+                          "description": "Amber note on a lift Orodell didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
                           "type": "string"
                         }
                       },
@@ -6516,7 +6516,7 @@
                     ]
                   },
                   "routine": {
-                    "description": "The routine this session is. Absent or null for one of Body Lab's own; `template` is \"routine\" when it's set.",
+                    "description": "The routine this session is. Absent or null for one of Orodell's own; `template` is \"routine\" when it's set.",
                     "anyOf": [
                       {
                         "type": "object",
@@ -6553,11 +6553,11 @@
                     ]
                   },
                   "title": {
-                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "description": "What to call the session: \"Full Body A\" for one of Orodell's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
                     "type": "string"
                   },
                   "official": {
-                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
                   }
                 },
@@ -6576,7 +6576,7 @@
             ]
           },
           "note": {
-            "description": "Which days came back planned and which will be planned later. Read it with the result, so a day Body Lab hasn't looked at yet isn't described as if it had.",
+            "description": "Which days came back planned and which will be planned later. Read it with the result, so a day Orodell hasn't looked at yet isn't described as if it had.",
             "type": "string"
           }
         },
@@ -6611,7 +6611,7 @@
     {
       "name": "list_strength_routines",
       "title": "Strength routines: calendar and library",
-      "description": "The strength routines on the athlete's calendar over up to 60 days (by default the next four weeks from today), each with its exercises in order — sets, reps (per leg or side where marked), rest, cues and weights as stated. A weight left to Body Lab is null here and filled on the day from the athlete's own lifting; get_today shows today's with the weight filled. Lists routines the athlete added and any app added (`scheduledBy`). Also `library`: the routines the athlete keeps to start whenever, undated — Body Lab's Official routines, which are read-only and can be copied, and the ones they or an app saved (`writtenBy`), each with its exercises, about how long it takes and any equipment their active place lacks for it. Use for \"what's in Thursday's gym session\", \"what's my hotel routine\", or to check a program before changing it. get_week shows the coming seven days as Body Lab plans them.",
+      "description": "The strength routines on the athlete's calendar over up to 60 days (by default the next four weeks from today), each with its exercises in order — sets, reps (per leg or side where marked), rest, cues and weights as stated. A weight left to Orodell is null here and filled on the day from the athlete's own lifting; get_today shows today's with the weight filled. Lists routines the athlete added and any app added (`scheduledBy`). Also `library`: the routines the athlete keeps to start whenever, undated — Orodell's Official routines, which are read-only and can be copied, and the ones they or an app saved (`writtenBy`), each with its exercises, about how long it takes and any equipment their active place lacks for it. Use for \"what's in Thursday's gym session\", \"what's my hotel routine\", or to check a program before changing it. get_week shows the coming seven days as Orodell plans them.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -6726,11 +6726,11 @@
             }
           },
           "library": {
-            "description": "The athlete's routine library: undated routines, started from Body Lab's strength runner whenever they choose. Not on the calendar.",
+            "description": "The athlete's routine library: undated routines, started from Orodell's strength runner whenever they choose. Not on the calendar.",
             "type": "object",
             "properties": {
               "official": {
-                "description": "Body Lab's own, as they'd be drawn with the athlete's equipment today. Read-only: save_strength_routine's `copyOf` copies one to change.",
+                "description": "Orodell's own, as they'd be drawn with the athlete's equipment today. Read-only: save_strength_routine's `copyOf` copies one to change.",
                 "type": "array",
                 "items": {
                   "$ref": "#/$defs/__schema4"
@@ -6824,7 +6824,7 @@
                 ]
               },
               "weightKg": {
-                "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Body Lab.",
+                "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Orodell.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -6855,7 +6855,7 @@
                 ]
               },
               "restS": {
-                "description": "As stated, or null for Body Lab's own rest for that kind of exercise.",
+                "description": "As stated, or null for Orodell's own rest for that kind of exercise.",
                 "anyOf": [
                   {
                     "type": "integer"
@@ -6906,18 +6906,18 @@
             "type": "object",
             "properties": {
               "id": {
-                "description": "A saved routine's id, or official_a / official_b / official_foundation for Body Lab's own.",
+                "description": "A saved routine's id, or official_a / official_b / official_foundation for Orodell's own.",
                 "$ref": "#/$defs/__schema1"
               },
               "name": {
                 "type": "string"
               },
               "official": {
-                "description": "A Body Lab Official routine: read-only, may be duplicated.",
+                "description": "An Orodell Official routine: read-only, may be duplicated.",
                 "type": "boolean"
               },
               "origin": {
-                "description": "How it began: official for Body Lab's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
+                "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
                 "type": "string"
               },
               "copiedFrom": {
@@ -6966,7 +6966,7 @@
                 }
               },
               "exercises": {
-                "description": "In order. A weight left to Body Lab (Auto) is null, and filled when the routine is started.",
+                "description": "In order. A weight left to Orodell (Auto) is null, and filled when the routine is started.",
                 "type": "array",
                 "items": {
                   "$ref": "#/$defs/__schema3"
@@ -7016,7 +7016,7 @@
     {
       "name": "schedule_event",
       "title": "Add a race or goal",
-      "description": "Adds a race or a goal the athlete has entered — a marathon in April, a gran fondo — at priority B or C, so it sits on their calendar, its date becomes an event day, and nearby days lean toward its sport. It can't add an A event and refuses to: an A event is the one the plan is built around — preparation phases, volume tapering in, a protected recovery window after — which is months of training restructured, so the athlete promotes an event to A themselves in Body Lab, where the screen shows what changes. Always tell them that's where to do it. Not for a session they've arranged: a weekly club ride entered as events would keep Body Lab leaning toward that sport for good — that's schedule_session. Check get_today's `events` first and read the name, date and sport back to the athlete before calling: calling twice adds two, only the athlete can edit one, in Body Lab, and remove_event takes back only what this app added.",
+      "description": "Adds a race or a goal the athlete has entered — a marathon in April, a gran fondo — at priority B or C, so it sits on their calendar, its date becomes an event day, and nearby days lean toward its sport. It can't add an A event and refuses to: an A event is the one the plan is built around — preparation phases, volume tapering in, a protected recovery window after — which is months of training restructured, so the athlete promotes an event to A themselves in Orodell, where the screen shows what changes. Always tell them that's where to do it. Not for a session they've arranged: a weekly club ride entered as events would keep Orodell leaning toward that sport for good — that's schedule_session. Check get_today's `events` first and read the name, date and sport back to the athlete before calling: calling twice adds two, only the athlete can edit one, in Orodell, and remove_event takes back only what this app added.",
       "scope": "events:write",
       "readOnly": false,
       "annotations": {
@@ -7045,7 +7045,7 @@
             "type": "string"
           },
           "priority": {
-            "description": "B or C, which behave identically: the event sits on the calendar, its date is an event day, and nearby days tilt toward its sport. A is refused — an A event rebuilds months of the plan, and the athlete promotes an event to A themselves in Body Lab.",
+            "description": "B or C, which behave identically: the event sits on the calendar, its date is an event day, and nearby days tilt toward its sport. A is refused — an A event rebuilds months of the plan, and the athlete promotes an event to A themselves in Orodell.",
             "type": "string",
             "enum": [
               "A",
@@ -7102,7 +7102,7 @@
             "type": "string"
           },
           "event": {
-            "description": "The event as Body Lab stored it.",
+            "description": "The event as Orodell stored it.",
             "type": "object",
             "properties": {
               "id": {
@@ -7118,7 +7118,7 @@
                 "$ref": "#/$defs/__schema2"
               },
               "priority": {
-                "description": "What Body Lab does with the event. A: the plan is built around it — preparation phases in the run-up, volume tapering into it, and a protected recovery window after. B and C move no volume, and the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed, and an upcoming one tilts which sport a nearby day picks. Known values: A, B, C. Treat unknown values as \"other\".",
+                "description": "What Orodell does with the event. A: the plan is built around it — preparation phases in the run-up, volume tapering into it, and a protected recovery window after. B and C move no volume, and the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed, and an upcoming one tilts which sport a nearby day picks. Known values: A, B, C. Treat unknown values as \"other\".",
                 "type": "string"
               },
               "distanceM": {
@@ -7182,7 +7182,7 @@
             ]
           },
           "day": {
-            "description": "The event's day as Body Lab now plans it, when it falls within the coming week; null when it's further out, which for a race is nearly always.",
+            "description": "The event's day as Orodell now plans it, when it falls within the coming week; null when it's further out, which for a race is nearly always.",
             "anyOf": [
               {
                 "type": "object",
@@ -7248,7 +7248,7 @@
                     ]
                   },
                   "commitment": {
-                    "description": "Set when this day's session is one the athlete arranged themselves rather than one Body Lab chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Body Lab invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
+                    "description": "Set when this day's session is one the athlete arranged themselves rather than one Orodell chose — a club ride, a run with friends — and carrying its name. Present on an outline day too, unlike `workoutName`: the sport and a duration alone are indistinguishable from a session Orodell invented, and a surface drawing the week should name the athlete's own arrangement so they recognise it. Null on every other day, including a day with a commitment on it that something else took over (a race on the same date, or an illness that replaced the session).",
                     "anyOf": [
                       {
                         "type": "object",
@@ -7357,7 +7357,7 @@
                           "type": "string"
                         },
                         "priority": {
-                          "description": "What Body Lab does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Body Lab never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
+                          "description": "What Orodell does with the event. A: the plan is built around it — the run-up is shaped into preparation phases, volume tapers into it, the day before is short and easy, and a recovery window is protected after it. B and C: on the athlete's calendar, where they tilt which sport a nearby day picks but change no session; the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed. The letters come from a coaching convention Orodell never explains to the athlete, so say what the priority does rather than reading the letter back to them.",
                           "type": "string",
                           "enum": [
                             "A",
@@ -7409,7 +7409,7 @@
                     ]
                   },
                   "estimatedLoad": {
-                    "description": "Estimated training load if the day goes as shown, on Body Lab's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
+                    "description": "Estimated training load if the day goes as shown, on Orodell's calibrated scale; null when there's none, including an event day, whose race the projection doesn't estimate.",
                     "anyOf": [
                       {
                         "type": "number"
@@ -7483,7 +7483,7 @@
     {
       "name": "remove_event",
       "title": "Take a race off the calendar",
-      "description": "Removes a race or goal this assistant added — the athlete isn't doing it after all. It can only remove what it added itself: a race the athlete entered in Body Lab is theirs, and it says so rather than removing it. It can't remove an A race at all, even one it added that the athlete has since promoted, because the plan is built around that date — preparation, a taper into it, a protected week after — and only the athlete can take that decision back, in Body Lab. Removing is permanent and there is no undo, so read the race's name and date back to the athlete and get a yes before calling. Use get_today's `events` for the id.",
+      "description": "Removes a race or goal this assistant added — the athlete isn't doing it after all. It can only remove what it added itself: a race the athlete entered in Orodell is theirs, and it says so rather than removing it. It can't remove an A race at all, even one it added that the athlete has since promoted, because the plan is built around that date — preparation, a taper into it, a protected week after — and only the athlete can take that decision back, in Orodell. Removing is permanent and there is no undo, so read the race's name and date back to the athlete and get a yes before calling. Use get_today's `events` for the id.",
       "scope": "events:write",
       "readOnly": false,
       "replaces": true,
@@ -7534,7 +7534,7 @@
                 "type": "string"
               },
               "priority": {
-                "description": "What Body Lab does with the event. A: the plan is built around it — preparation phases in the run-up, volume tapering into it, and a protected recovery window after. B and C move no volume, and the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed, and an upcoming one tilts which sport a nearby day picks. Known values: A, B, C. Treat unknown values as \"other\".",
+                "description": "What Orodell does with the event. A: the plan is built around it — preparation phases in the run-up, volume tapering into it, and a protected recovery window after. B and C move no volume, and the two behave identically. Any event, at any priority, makes its own date an event day, when nothing is prescribed, and an upcoming one tilts which sport a nearby day picks. Known values: A, B, C. Treat unknown values as \"other\".",
                 "type": "string"
               },
               "distanceM": {
@@ -7624,7 +7624,7 @@
     {
       "name": "get_weekly_review",
       "title": "How the week went",
-      "description": "A review of one finished week (Monday to Sunday on the athlete's calendar; only complete weeks). The sessions the athlete committed to (planned, exported or sent to a device) against what was done: as prescribed, differently (fewer intervals, less work at target, another sport), skipped, done without a recording, or no_data (nothing could reach Body Lab that day, so never a skip), judged in the metric each workout targeted, with any illness, injury or short day that explains it. Where the acute:chronic ratio and chronic load sat and moved; the strength floor with the count; what the athlete reported. For the most recent week, also what changes in the next seven days and why, as a projection, and what the training so far supports for an A event in the next eight weeks, from rules Body Lab already applies, not a prediction. Omit `week` for the most recent week. Use for 'how did my week go', 'did I do what was planned' or 'am I on track for my race'. Pass the sentences on as written; they cite their numbers.",
+      "description": "A review of one finished week (Monday to Sunday on the athlete's calendar; only complete weeks). The sessions the athlete committed to (planned, exported or sent to a device) against what was done: as prescribed, differently (fewer intervals, less work at target, another sport), skipped, done without a recording, or no_data (nothing could reach Orodell that day, so never a skip), judged in the metric each workout targeted, with any illness, injury or short day that explains it. Where the acute:chronic ratio and chronic load sat and moved; the strength floor with the count; what the athlete reported. For the most recent week, also what changes in the next seven days and why, as a projection, and what the training so far supports for an A event in the next eight weeks, from rules Orodell already applies, not a prediction. Omit `week` for the most recent week. Use for 'how did my week go', 'did I do what was planned' or 'am I on track for my race'. Pass the sentences on as written; they cite their numbers.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -7711,18 +7711,18 @@
                 "type": "integer"
               },
               "skipped": {
-                "description": "Planned sessions with nothing in their place, on days Body Lab could have seen.",
+                "description": "Planned sessions with nothing in their place, on days Orodell could have seen.",
                 "type": "integer"
               },
               "unmeasured": {
                 "type": "integer"
               },
               "noData": {
-                "description": "Planned sessions on days no data could have reached Body Lab. Not skips: nothing is known about them either way.",
+                "description": "Planned sessions on days no data could have reached Orodell. Not skips: nothing is known about them either way.",
                 "type": "integer"
               },
               "notRecorded": {
-                "description": "Commitments — sessions the athlete said were happening — that nothing was matched to. Not skips: Body Lab never prescribed them, and it holds nobody to an arrangement it had no part in.",
+                "description": "Commitments — sessions the athlete said were happening — that nothing was matched to. Not skips: Orodell never prescribed them, and it holds nobody to an arrangement it had no part in.",
                 "type": "integer"
               },
               "items": {
@@ -7750,7 +7750,7 @@
                       ]
                     },
                     "status": {
-                      "description": "as_prescribed: matched, with the work there. differently: matched but short of the work, or done as another sport. skipped: nothing in its place that day, on a day Body Lab could have seen. unmeasured: done in the same sport but not matched to the plan (usually no heart-rate or power recording), so not measured. no_data: nothing was matched to it and no data for that day could have reached Body Lab — no connected service or device was delivering and nothing was entered by hand — so there is no evidence either way. not_recorded: a session the athlete told Body Lab was happening (a commitment) that nothing was matched to; Body Lab never prescribed it, so it is reported without a verdict. Never read no_data or not_recorded as a session missed. Known values: as_prescribed, differently, skipped, unmeasured, no_data, not_recorded. Treat unknown values as \"other\".",
+                      "description": "as_prescribed: matched, with the work there. differently: matched but short of the work, or done as another sport. skipped: nothing in its place that day, on a day Orodell could have seen. unmeasured: done in the same sport but not matched to the plan (usually no heart-rate or power recording), so not measured. no_data: nothing was matched to it and no data for that day could have reached Orodell — no connected service or device was delivering and nothing was entered by hand — so there is no evidence either way. not_recorded: a session the athlete told Orodell was happening (a commitment) that nothing was matched to; Orodell never prescribed it, so it is reported without a verdict. Never read no_data or not_recorded as a session missed. Known values: as_prescribed, differently, skipped, unmeasured, no_data, not_recorded. Treat unknown values as \"other\".",
                       "type": "string"
                     },
                     "reason": {
@@ -7828,7 +7828,7 @@
                     "type": "number"
                   },
                   "strengthSessions": {
-                    "description": "Strength sessions: those logged in Body Lab, plus at most one a day for a device-recorded strength workout of 20 minutes or more on a day with none logged. The count the strength floor reads.",
+                    "description": "Strength sessions: those logged in Orodell, plus at most one a day for a device-recorded strength workout of 20 minutes or more on a day with none logged. The count the strength floor reads.",
                     "type": "integer"
                   },
                   "restDays": {
@@ -8374,7 +8374,7 @@
     {
       "name": "get_progress",
       "title": "What got better",
-      "description": "What has improved lately and what has changed: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass, blood pressure, resting heart rate and HRV; blood markers only where this app may see lab results (labs:read), and body composition only where it may see scans (body:read). Lifts are weights lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so noise never reads as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where true, the athlete trained for that number to move and you may say so. Where false Body Lab asserts no better direction — body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate, blood markers — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.",
+      "description": "What has improved lately and what has changed: FTP, mean-maximal power, VO₂max, threshold speed, chronic load, every lift's heaviest set, longest and farthest session per sport, body mass, blood pressure, resting heart rate and HRV; blood markers only where this app may see lab results (labs:read), and body composition only where it may see scans (body:read). Lifts are weights lifted, never an estimated one-rep max. Each note had to clear a floor for its metric, so noise never reads as a result. Use for 'what's improved?', PRs or hours this year (`totals`). The `improvement` flag decides your tone: where true, the athlete trained for that number to move and you may say so. Where false Orodell asserts no better direction — body mass, body composition, blood pressure, resting heart rate, HRV, threshold heart rate, blood markers — so report the change and add no praise, no concern and no health reading. A smaller body mass or a lower blood marker is a change, not good news. Pass the sentences on as written.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -8432,7 +8432,7 @@
                   "$ref": "#/$defs/__schema0"
                 },
                 "improvement": {
-                  "description": "Whether Body Lab asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
+                  "description": "Whether Orodell asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
                   "type": "boolean"
                 },
                 "text": {
@@ -8775,7 +8775,7 @@
             "type": "object",
             "properties": {
               "band": {
-                "description": "With HRV scored (overnight HRV or its Apple Watch estimate): green from a score of 0.15, amber from -0.25, red below. Without it, one band lower and never red: green from -0.25, amber below. `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
+                "description": "Green from a score of -0.25. Below it, red with HRV scored (overnight HRV or its Apple Watch estimate) and amber without, so a morning scored without HRV is never red. With HRV the score alone never gives amber: `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -8829,7 +8829,7 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. Null when the signal isn't judged against a baseline at all, as a device's already-calibrated sleep or energy score isn't.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. A device's sleep score and energy are the latest reading against the 60 days before it. Null when the signal isn't judged against a baseline: sleep time, read in minutes against the athlete's median, and a sleep score or energy with fewer than 10 earlier readings, or none that differ, which is scored on the device's own scale instead.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -9186,7 +9186,7 @@
                         ]
                       },
                       "today": {
-                        "description": "Critical speed where the athlete is today: the sea-level figure brought to today's altitude, and never faster than at the lowest effort's altitude. Null when Body Lab doesn't know today's altitude; the sea-level figure is then the only one, and it is faster than the athlete would run at altitude.",
+                        "description": "Critical speed where the athlete is today: the sea-level figure brought to today's altitude, and never faster than at the lowest effort's altitude. Null when Orodell doesn't know today's altitude; the sea-level figure is then the only one, and it is faster than the athlete would run at altitude.",
                         "anyOf": [
                           {
                             "type": "object",
@@ -9298,7 +9298,7 @@
                 }
               },
               "deviceThreshold": {
-                "description": "The latest threshold speed a device or service reported, for comparison only: it is a lactate-threshold estimate by an undisclosed method at an unknown altitude, not interchangeable with critical speed, and Body Lab never sets a pace from it. Null when there is none.",
+                "description": "The latest threshold speed a device or service reported, for comparison only: it is a lactate-threshold estimate by an undisclosed method at an unknown altitude, not interchangeable with critical speed, and Orodell never sets a pace from it. Null when there is none.",
                 "anyOf": [
                   {
                     "type": "object",
@@ -9470,7 +9470,7 @@
                 "source": {
                   "anyOf": [
                     {
-                      "description": "Where the activity came from. manual (typed in) and file (uploaded) are Body Lab's own; any other value is the service the athlete synced it from.",
+                      "description": "Where the activity came from. manual (typed in) and file (uploaded) are Orodell's own; any other value is the service the athlete synced it from.",
                       "type": "string"
                     },
                     {
@@ -9499,7 +9499,7 @@
                   ]
                 },
                 "load": {
-                  "description": "Training load on Body Lab's calibrated scale.",
+                  "description": "Training load on Orodell's calibrated scale.",
                   "anyOf": [
                     {
                       "type": "number"
@@ -10066,6 +10066,17 @@
                           "items": {
                             "type": "number"
                           }
+                        },
+                        "scoredBy": {
+                          "anyOf": [
+                            {
+                              "description": "What this block was judged by when it wasn't the session's metric: speed for short reps held to the pace they were given, which heart rate can't reach a band in. Its targetLow and targetHigh stay in the session's metric (null here). Null when the block was judged by the session's metric, or not judged. Known values: speed. Treat unknown values as \"other\".",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -10077,7 +10088,8 @@
                         "deliveredSeconds",
                         "direction",
                         "repsCompleted",
-                        "repDurations"
+                        "repDurations",
+                        "scoredBy"
                       ]
                     }
                   },
@@ -10353,7 +10365,7 @@
                           "$ref": "#/$defs/__schema0"
                         },
                         "prescribedExerciseId": {
-                          "description": "The lift Body Lab wrote in this slot, when it was swapped or replaced; null when it's `exerciseId`, or was added.",
+                          "description": "The lift Orodell wrote in this slot, when it was swapped or replaced; null when it's `exerciseId`, or was added.",
                           "anyOf": [
                             {
                               "$ref": "#/$defs/__schema0"
@@ -10364,7 +10376,7 @@
                           ]
                         },
                         "prescribedSets": {
-                          "description": "How many sets Body Lab prescribed in this slot, 1–10, done or not. Null for a lift it didn't prescribe, such as one added.",
+                          "description": "How many sets Orodell prescribed in this slot, 1–10, done or not. Null for a lift it didn't prescribe, such as one added.",
                           "anyOf": [
                             {
                               "type": "integer",
@@ -10516,7 +10528,7 @@
                           ]
                         },
                         "prescribedReps": {
-                          "description": "The reps (1–100), or seconds (1–600) for a lift counted in seconds, Body Lab prescribed for this set. Null for a set Body Lab didn't prescribe, such as one added beyond the prescription.",
+                          "description": "The reps (1–100), or seconds (1–600) for a lift counted in seconds, Orodell prescribed for this set. Null for a set Orodell didn't prescribe, such as one added beyond the prescription.",
                           "anyOf": [
                             {
                               "$ref": "#/$defs/__schema12"
@@ -10527,7 +10539,7 @@
                           ]
                         },
                         "prescribedWeightKg": {
-                          "description": "The total load in kilograms Body Lab prescribed for this set, as the engine wrote it, never re-derived from a displayed weight. Negative is assistance. Null when it prescribed none.",
+                          "description": "The total load in kilograms Orodell prescribed for this set, as the engine wrote it, never re-derived from a displayed weight. Negative is assistance. Null when it prescribed none.",
                           "anyOf": [
                             {
                               "$ref": "#/$defs/__schema13"
@@ -10538,7 +10550,7 @@
                           ]
                         },
                         "prescribedRir": {
-                          "description": "The reps in reserve Body Lab prescribed for this set, 0–5, or null.",
+                          "description": "The reps in reserve Orodell prescribed for this set, 0–5, or null.",
                           "anyOf": [
                             {
                               "$ref": "#/$defs/__schema14"
@@ -10628,7 +10640,7 @@
             "maxLength": 64
           },
           "__schema1": {
-            "description": "Where the activity came from. manual (typed in) and file (uploaded) are Body Lab's own; any other value is the service the athlete synced it from.",
+            "description": "Where the activity came from. manual (typed in) and file (uploaded) are Orodell's own; any other value is the service the athlete synced it from.",
             "type": "string"
           },
           "__schema2": {
@@ -10733,7 +10745,7 @@
     {
       "name": "get_recovery",
       "title": "Recovery readings",
-      "description": "Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100), minutes asleep, and where the device measures it the night's average blood oxygen while asleep (sleepSpo2Pct, %). Days without readings are absent. Blood oxygen is the device's own estimate and Body Lab doesn't interpret it: report the number if asked, without calling it low, normal or a sign of anything. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.",
+      "description": "Morning recovery readings by day, newest first: resting heart rate (bpm), overnight HRV (ms, RMSSD), sleep score and a device energy score (both 0–100), minutes asleep, and where the device measures it the night's average blood oxygen while asleep (sleepSpo2Pct, %). Days without readings are absent. Blood oxygen is the device's own estimate and Orodell doesn't interpret it: report the number if asked, without calling it low, normal or a sign of anything. Use for sleep, HRV or 'how recovered am I' questions; get_today already includes today's readiness verdict. For these beside other series (weight, blood pressure, steps) or over a chosen range, use get_measurements.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -10837,7 +10849,7 @@
                   ]
                 },
                 "sleepSpo2Pct": {
-                  "description": "Average blood oxygen saturation (SpO2) while asleep on the night that ended this morning, whole percent, as the source device estimated it; each device measures it its own way. The night's average only, never its lowest. Body Lab doesn't interpret it: it isn't part of readiness or any recommendation, and it is not a medical reading. Null when the source of the day's readings reported none. Never typed in.",
+                  "description": "Average blood oxygen saturation (SpO2) while asleep on the night that ended this morning, whole percent, as the source device estimated it; each device measures it its own way. The night's average only, never its lowest. Orodell doesn't interpret it: it isn't part of readiness or any recommendation, and it is not a medical reading. Null when the source of the day's readings reported none. Never typed in.",
                   "anyOf": [
                     {
                       "type": "integer",
@@ -10850,7 +10862,7 @@
                   ]
                 },
                 "source": {
-                  "description": "Who recorded the day's readings. manual (typed in) is Body Lab's own; any other value is the service the athlete synced it from.",
+                  "description": "Who recorded the day's readings. manual (typed in) is Orodell's own; any other value is the service the athlete synced it from.",
                   "type": "string"
                 }
               },
@@ -10882,7 +10894,7 @@
     {
       "name": "get_daily_steps",
       "title": "Daily steps",
-      "description": "Steps counted each day, newest first, with the source each count came from, and the mean of the last seven complete days. Use for 'how much have I moved outside training lately?'. Each day is one source's count, never several devices added together; days without a count are absent, not zero. Today's count is marked partial and is only so far. A whoop count is a cycle, which runs from one sleep to the next, dated by the morning that sleep ended. Recorded sessions' steps are inside these totals, and nothing in Body Lab's prescription reads steps. For steps beside other series, or a chosen range, use get_measurements.",
+      "description": "Steps counted each day, newest first, with the source each count came from, and the mean of the last seven complete days. Use for 'how much have I moved outside training lately?'. Each day is one source's count, never several devices added together; days without a count are absent, not zero. Today's count is marked partial and is only so far. A whoop count is a cycle, which runs from one sleep to the next, dated by the morning that sleep ended. Recorded sessions' steps are inside these totals, and nothing in Orodell's prescription reads steps. For steps beside other series, or a chosen range, use get_measurements.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -10919,7 +10931,7 @@
             ]
           },
           "chosenSource": {
-            "description": "The source the athlete chose for steps (PUT /wellness/steps/source), or null while Body Lab picks the one with the most counts.",
+            "description": "The source the athlete chose for steps (PUT /wellness/steps/source), or null while Orodell picks the one with the most counts.",
             "anyOf": [
               {
                 "type": "string"
@@ -11027,7 +11039,7 @@
     {
       "name": "get_measurements",
       "title": "Measurements over time",
-      "description": "Any of the athlete's measurement series over a range, several at once, as recorded: morning readings (resting HR, HRV, sleep, energy), daily steps, dated values (weight, VO2max, FTP, threshold HR and speed), and every blood pressure reading, grouped into sittings with each reading kept. Use for 'how has my weight moved since June', 'show my blood pressure this month', or one series against another; for today's readiness verdict use get_today, and for a steps average get_daily_steps. Each requested series is newest first, days without a value left out; series not asked for are null. A dated value measured before the range is included as the series' oldest entry, marked carriedForward: the value in effect when the range begins. Blood pressure is systolic over diastolic: read it back as measurements and nothing else — no category, threshold, 'high' or 'normal', no comparison with anyone — since Body Lab diagnoses nothing and never trains from them; questions about them go to a clinician.",
+      "description": "Any of the athlete's measurement series over a range, several at once, as recorded: morning readings (resting HR, HRV, sleep, energy), daily steps, dated values (weight, VO2max, FTP, threshold HR and speed), and every blood pressure reading, grouped into sittings with each reading kept. Use for 'how has my weight moved since June', 'show my blood pressure this month', or one series against another; for today's readiness verdict use get_today, and for a steps average get_daily_steps. Each requested series is newest first, days without a value left out; series not asked for are null. A dated value measured before the range is included as the series' oldest entry, marked carriedForward: the value in effect when the range begins. Blood pressure is systolic over diastolic: read it back as measurements and nothing else — no category, threshold, 'high' or 'normal', no comparison with anyone — since Orodell diagnoses nothing and never trains from them; questions about them go to a clinician.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -11041,7 +11053,7 @@
         "type": "object",
         "properties": {
           "types": {
-            "description": "The series to return. restingHrBpm, hrvMs (overnight RMSSD), sleepScore and energyScore (each device's own 0–100 scale), sleepMinutes, sleepSpo2Pct (the night's average blood oxygen while asleep, a device estimate Body Lab doesn't interpret): one value per morning. steps: one count per day. weightKg, vo2maxMlKgMin, vo2maxCyclingMlKgMin, ftpW, lthrBpm, lthrCyclingBpm, thresholdSpeedMs (m/s): dated values, measured when they were. bloodPressure: every reading, grouped into sittings.",
+            "description": "The series to return. restingHrBpm, hrvMs (overnight RMSSD), sleepScore and energyScore (each device's own 0–100 scale), sleepMinutes, sleepSpo2Pct (the night's average blood oxygen while asleep, a device estimate Orodell doesn't interpret): one value per morning. steps: one count per day. weightKg, vo2maxMlKgMin, vo2maxCyclingMlKgMin, ftpW, lthrBpm, lthrCyclingBpm, thresholdSpeedMs (m/s): dated values, measured when they were. bloodPressure: every reading, grouped into sittings.",
             "minItems": 1,
             "maxItems": 16,
             "type": "array",
@@ -11336,7 +11348,7 @@
             ]
           },
           "bloodPressure": {
-            "description": "Every blood pressure the athlete measured, grouped into sittings (readings from one source within 15 minutes of each other), newest first, each with its readings. Measurements and nothing more: Body Lab attaches no category, threshold or judgement to them, and nothing it prescribes reads them. Null when not requested.",
+            "description": "Every blood pressure the athlete measured, grouped into sittings (readings from one source within 15 minutes of each other), newest first, each with its readings. Measurements and nothing more: Orodell attaches no category, threshold or judgement to them, and nothing it prescribes reads them. Null when not requested.",
             "anyOf": [
               {
                 "type": "array",
@@ -11371,7 +11383,7 @@
                       ]
                     },
                     "source": {
-                      "description": "Where the readings came from. A sitting never mixes sources. manual (typed in) is Body Lab's own; any other value is the service the athlete synced it from.",
+                      "description": "Where the readings came from. A sitting never mixes sources. manual (typed in) is Orodell's own; any other value is the service the athlete synced it from.",
                       "type": "string"
                     },
                     "readings": {
@@ -11471,13 +11483,13 @@
                 "$ref": "#/$defs/__schema0"
               },
               "value": {
-                "description": "The value Body Lab resolved for the day, in the unit the series' name carries.",
+                "description": "The value Orodell resolved for the day, in the unit the series' name carries.",
                 "type": "number"
               },
               "source": {
                 "anyOf": [
                   {
-                    "description": "Where this value came from; null where Body Lab didn't record which, for older values. manual (typed in) is Body Lab's own; any other value is the service the athlete synced it from.",
+                    "description": "Where this value came from; null where Orodell didn't record which, for older values. manual (typed in) is Orodell's own; any other value is the service the athlete synced it from.",
                     "type": "string"
                   },
                   {
@@ -11508,7 +11520,7 @@
     {
       "name": "get_strength",
       "title": "Strength training",
-      "description": "The strength session Body Lab would prescribe now (exercises, sets, reps, weights in kg, reps in reserve, and why each weight moved or held); the most recent logged sessions, exercise by exercise in `exercises` (`sets` is the same sets flat, and can be ignored); and `trend`, the heaviest working set of each session per lift over the past year with the heaviest ever recorded. Every number in `trend` is a weight the athlete actually lifted: nothing is estimated there, and it must not be presented as a one-rep max. The template's `oneRepMaxes` are the opposite — estimates, which account for reps left in reserve and are usually higher than anything the athlete has lifted — so quote `trend` for 'what's my best squat' and never the estimate. Give `lift` to ask about one exercise. Use for 'how's my lifting going', 'is my deadlift moving', or what today's session would be.",
+      "description": "The strength session Orodell would prescribe now (exercises, sets, reps, weights in kg, reps in reserve, and why each weight moved or held); the most recent logged sessions, exercise by exercise in `exercises` (`sets` is the same sets flat, and can be ignored); and `trend`, the heaviest working set of each session per lift over the past year with the heaviest ever recorded. Every number in `trend` is a weight the athlete actually lifted: nothing is estimated there, and it must not be presented as a one-rep max. The template's `oneRepMaxes` are the opposite — estimates, which account for reps left in reserve and are usually higher than anything the athlete has lifted — so quote `trend` for 'what's my best squat' and never the estimate. Give `lift` to ask about one exercise. Use for 'how's my lifting going', 'is my deadlift moving', or what today's session would be.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -11692,7 +11704,7 @@
                           "type": "string"
                         },
                         "cue": {
-                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Body Lab's words, and apart from `note`, which is Body Lab's. Absent when there is none.",
+                          "description": "The routine's own cue for this exercise, as whoever scheduled it wrote it (`routine.scheduledBy`). Show it attributed to them, never as Orodell's words, and apart from `note`, which is Orodell's. Absent when there is none.",
                           "type": "string"
                         },
                         "supersetGroup": {
@@ -11733,7 +11745,7 @@
                           ]
                         },
                         "caution": {
-                          "description": "Amber note on a lift Body Lab didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
+                          "description": "Amber note on a lift Orodell didn't cut although it loads a region the athlete reported. What was reported, and nothing more. Absent otherwise.",
                           "type": "string"
                         }
                       },
@@ -11769,7 +11781,7 @@
                     ]
                   },
                   "routine": {
-                    "description": "The routine this session is. Absent or null for one of Body Lab's own; `template` is \"routine\" when it's set.",
+                    "description": "The routine this session is. Absent or null for one of Orodell's own; `template` is \"routine\" when it's set.",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/__schema1"
@@ -11780,11 +11792,11 @@
                     ]
                   },
                   "title": {
-                    "description": "What to call the session: \"Full Body A\" for one of Body Lab's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
+                    "description": "What to call the session: \"Full Body A\" for one of Orodell's own, or a routine's own name as written. Absent from a server that predates it; a client then falls back to its own wording.",
                     "type": "string"
                   },
                   "official": {
-                    "description": "A Body Lab Official routine: Body Lab's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
+                    "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
                   }
                 },
@@ -11798,7 +11810,7 @@
                 ]
               },
               "routine": {
-                "description": "The routine on the calendar for today that this session is, or null when it is Body Lab's own. A runner names it in its header and sends its id as `routineId` when the session is logged.",
+                "description": "The routine on the calendar for today that this session is, or null when it is Orodell's own. A runner names it in its header and sends its id as `routineId` when the session is logged.",
                 "anyOf": [
                   {
                     "$ref": "#/$defs/__schema1"
@@ -11845,13 +11857,13 @@
                 "type": "number"
               },
               "adjustments": {
-                "description": "Every cut in today's session, in the order Body Lab made them. One kind may appear more than once (two lifts that hurt to load). Empty when nothing was cut; absent from a server that predates it.",
+                "description": "Every cut in today's session, in the order Orodell made them. One kind may appear more than once (two lifts that hurt to load). Empty when nothing was cut; absent from a server that predates it.",
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
                     "kind": {
-                      "description": "What Body Lab cut for. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
+                      "description": "What Orodell cut for. Known values: recovery_week, taper, event_recovery, hurts_to_load, sore, returning, illness, illness_return, time_available. Treat unknown values as \"other\".",
                       "type": "string"
                     },
                     "changed": {
@@ -12210,7 +12222,7 @@
     {
       "name": "get_profile",
       "title": "Athlete profile",
-      "description": "The athlete's profile: sports, strength equipment (which decides the exercises a strength session names), training focus (endurance first, strength and endurance equally, or strength first: strength floor, lift placement, endurance volume), whether the athlete has left jumps out of strength sessions, time zone, display units, heart-rate anchors (max, resting, threshold — each saying whether it was entered, estimated or observed), FTP, weight, and the athlete's most recent blood pressure in millimetres of mercury; dated test results (FTP, VO2max, threshold HR); and the power curve, recent and all-time. Blood pressure is two numbers from one reading, systolic over diastolic. Read them back as measurements and nothing else: don't call a value healthy, ideal, high or low, don't name a category or a threshold, and don't compare the athlete with anyone. Body Lab can't diagnose anything, a blood pressure never changes the training it prescribes, and questions about it go to a clinician. History: get_measurements.",
+      "description": "The athlete's profile: sports, strength equipment (which decides the exercises a strength session names), training focus (endurance first, strength and endurance equally, or strength first: strength floor, lift placement, endurance volume), whether the athlete has left jumps out of strength sessions, time zone, display units, heart-rate anchors (max, resting, threshold — each saying whether it was entered, estimated or observed), FTP, weight, and the athlete's most recent blood pressure in millimetres of mercury; dated test results (FTP, VO2max, threshold HR); and the power curve, recent and all-time. Blood pressure is two numbers from one reading, systolic over diastolic. Read them back as measurements and nothing else: don't call a value healthy, ideal, high or low, don't name a category or a threshold, and don't compare the athlete with anyone. Orodell can't diagnose anything, a blood pressure never changes the training it prescribes, and questions about it go to a clinician. History: get_measurements.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -12297,7 +12309,7 @@
                 ]
               },
               "bloodPressureSystolicMmHg": {
-                "description": "The athlete's most recent blood pressure, upper number, in millimetres of mercury: the newest reading they have, whether their cuff synced it or they typed it in. Always set together with bloodPressureDiastolicMmHg, and always the two numbers of that one reading — they are stored in one row and a pair can't be assembled from two readings. Every reading is kept, not just this one. A measurement and nothing more: Body Lab attaches no category, threshold or judgement to it, and nothing it prescribes reads it.",
+                "description": "The athlete's most recent blood pressure, upper number, in millimetres of mercury: the newest reading they have, whether their cuff synced it or they typed it in. Always set together with bloodPressureDiastolicMmHg, and always the two numbers of that one reading — they are stored in one row and a pair can't be assembled from two readings. Every reading is kept, not just this one. A measurement and nothing more: Orodell attaches no category, threshold or judgement to it, and nothing it prescribes reads it.",
                 "anyOf": [
                   {
                     "type": "integer"
@@ -12445,7 +12457,7 @@
                 }
               },
               "windDownFromHour": {
-                "description": "The hour on the athlete's own clock they chose to be off screens by, 18-23 or 0-2, or null for not set. A convention the athlete picked, never a target Body Lab derived: no published study supports a particular cutoff, and the one popularly quoted was tested as a behaviour and did not hold up. Nothing is measured against it but what the athlete reports, and nothing about it reaches a prescription.",
+                "description": "The hour on the athlete's own clock they chose to be off screens by, 18-23 or 0-2, or null for not set. A convention the athlete picked, never a target Orodell derived: no published study supports a particular cutoff, and the one popularly quoted was tested as a behaviour and did not hold up. Nothing is measured against it but what the athlete reports, and nothing about it reaches a prescription.",
                 "anyOf": [
                   {
                     "type": "integer"
@@ -12464,7 +12476,7 @@
                 "type": "string"
               },
               "leaveOutJumps": {
-                "description": "True when the athlete has chosen to leave jumps out. When most of their training is supported (cycling, rowing, swimming), strength sessions open with a few minutes of jumps; this keeps them out of every session. False by default. Body Lab doesn't record why.",
+                "description": "True when the athlete has chosen to leave jumps out. When most of their training is supported (cycling, rowing, swimming), strength sessions open with a few minutes of jumps; this keeps them out of every session. False by default. Orodell doesn't record why.",
                 "type": "boolean"
               },
               "barKind": {
@@ -12634,10 +12646,107 @@
                 ]
               },
               "impliedFtpW": {
-                "description": "0.95 × the recent 20-minute best.",
+                "description": "0.88 × the recent 20-minute best: the bottom of impliedFtpRangeW. Once 0.95 × the best, which is the well-trained rider's factor and read a recreational rider's correct FTP as stale. Prefer ftpCheck, which uses a critical power fit when one qualifies.",
                 "anyOf": [
                   {
                     "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "impliedFtpRangeW": {
+                "description": "The range FTP usually takes of the recent 20-minute best, 0.88–0.95 (recreational to well-trained riders). Null without a 20-minute best.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "lowW": {
+                        "type": "number"
+                      },
+                      "highW": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "lowW",
+                      "highW"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "criticalPower": {
+                "description": "Fitted from separate hard rides of 3 to 20 minutes in the last windowDays days; null when they don't qualify (too few, no short or long effort, or inconsistent).",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "cpW": {
+                        "description": "Critical power: the boundary above which effort can't settle into a steady state.",
+                        "type": "number"
+                      },
+                      "wPrimeJ": {
+                        "description": "W′, the work in joules available above critical power.",
+                        "type": "number"
+                      },
+                      "seCpW": {
+                        "description": "CP's standard error, propagated from an assumed 3% error per ride.",
+                        "type": "number"
+                      },
+                      "rides": {
+                        "description": "Rides the fit used, one point each.",
+                        "type": "integer"
+                      },
+                      "windowDays": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "cpW",
+                      "wPrimeJ",
+                      "seCpW",
+                      "rides",
+                      "windowDays"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ftpCheck": {
+                "description": "Null without an FTP or without any evidence to check it against.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "basis": {
+                        "description": "What the floor comes from: `critical_power` when a fit qualifies, otherwise `best20`. An open vocabulary.",
+                        "type": "string"
+                      },
+                      "floorW": {
+                        "description": "The lowest FTP recent riding supports. An FTP under it is contradicted.",
+                        "type": "number"
+                      },
+                      "contradicted": {
+                        "description": "Whether ftpW is under floorW: the same test that raises the prescription's FTP flag.",
+                        "type": "boolean"
+                      },
+                      "windowDays": {
+                        "description": "Days of riding floorW is read from: the critical power fit's window, or for `best20` the 20-minute best over the window the prescription's flag reads, which needn't be the curve's `days`. A sentence that sets floorW beside impliedFtpRangeW should name it when the two differ.",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "basis",
+                      "floorW",
+                      "contradicted",
+                      "windowDays"
+                    ]
                   },
                   {
                     "type": "null"
@@ -12650,7 +12759,10 @@
               "allTime",
               "weightKg",
               "ftpW",
-              "impliedFtpW"
+              "impliedFtpW",
+              "impliedFtpRangeW",
+              "criticalPower",
+              "ftpCheck"
             ]
           }
         },
@@ -12716,7 +12828,7 @@
     {
       "name": "find_exercises",
       "title": "Exercise catalogue",
-      "description": "Body Lab's strength exercise catalogue: each exercise's id, name and other names (\"OHP\", \"RDL\"), movement pattern, the muscles it's chosen for, what equipment it needs and what can load it, whether reps are per side, and whether it's counted in reps or seconds. Filter by words matched against names and other names, by movement pattern (squat, hinge, lunge, horizontal_push, vertical_pull…) or by muscle. Use it before schedule_strength_routine: a routine names exercises by these ids, and nothing is created from a name.",
+      "description": "Orodell's strength exercise catalogue: each exercise's id, name and other names (\"OHP\", \"RDL\"), movement pattern, the muscles it's chosen for, what equipment it needs and what can load it, whether reps are per side, and whether it's counted in reps or seconds. Filter by words matched against names and other names, by movement pattern (squat, hinge, lunge, horizontal_push, vertical_pull…) or by muscle. Use it before schedule_strength_routine: a routine names exercises by these ids, and nothing is created from a name.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -12840,7 +12952,7 @@
                   }
                 },
                 "offered": {
-                  "description": "Whether Body Lab ever offers it, in a swap or a prescription. False for a movement whose equipment isn't on the list an athlete can say they own — parallel bars, a sled, an incline bench — so it may be scheduled and logged, but Body Lab won't hand it to someone who may not have the thing.",
+                  "description": "Whether Orodell ever offers it, in a swap or a prescription. False for a movement whose equipment isn't on the list an athlete can say they own — parallel bars, a sled, an incline bench — so it may be scheduled and logged, but Orodell won't hand it to someone who may not have the thing.",
                   "type": "boolean"
                 }
               },
@@ -12878,7 +12990,7 @@
     {
       "name": "log_strength_session",
       "title": "Log a strength workout",
-      "description": "Logs a strength workout the athlete did, exactly as if they'd logged it in Body Lab: it counts toward their strength floor, training load, Progress and lift trends. Use exercise ids from find_exercises; a name is used only if it names one exercise outright, otherwise the candidates come back to ask about. Sets take reps or seconds, a weight in the athlete's display units or `weightUnit`, and warm-up and assisted flags. Time is a date and HH:MM on their clock — now by default; an earlier day needs a time; never the future. Body Lab asks how hard the whole session was (1–10) whenever one is finished, and that rating times the duration is its training load: if the athlete hasn't said, ask before saving, and leave `sessionRpe` out only if they decline. Read the workout back — every exercise, set, rep and weight, and the rating — and get their yes before calling. Sending the identical session again logs nothing new.",
+      "description": "Logs a strength workout the athlete did, exactly as if they'd logged it in Orodell: it counts toward their strength floor, training load, Progress and lift trends. Use exercise ids from find_exercises; a name is used only if it names one exercise outright, otherwise the candidates come back to ask about. Sets take reps or seconds, a weight in the athlete's display units or `weightUnit`, and warm-up and assisted flags. Time is a date and HH:MM on their clock — now by default; an earlier day needs a time; never the future. Orodell asks how hard the whole session was (1–10) whenever one is finished, and that rating times the duration is its training load: if the athlete hasn't said, ask before saving, and leave `sessionRpe` out only if they decline. Read the workout back — every exercise, set, rep and weight, and the rating — and get their yes before calling. Sending the identical session again logs nothing new.",
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
@@ -12940,7 +13052,7 @@
                         "type": "boolean"
                       },
                       "warmup": {
-                        "description": "A warm-up set. Kept, and left out of volume, records and the weights Body Lab prescribes next.",
+                        "description": "A warm-up set. Kept, and left out of volume, records and the weights Orodell prescribes next.",
                         "default": false,
                         "type": "boolean"
                       },
@@ -12976,7 +13088,7 @@
             "maximum": 28800
           },
           "sessionRpe": {
-            "description": "How hard the athlete rates the whole session, 1–10. Times the duration, it is the session's training load; without it the session counts for none. Body Lab asks this whenever a session is finished, so if the athlete hasn't said, ask them before saving. Leave it out only if they'd rather not rate it.",
+            "description": "How hard the athlete rates the whole session, 1–10. Times the duration, it is the session's training load; without it the session counts for none. Orodell asks this whenever a session is finished, so if the athlete hasn't said, ask them before saving. Leave it out only if they'd rather not rate it.",
             "type": "number",
             "minimum": 1,
             "maximum": 10
@@ -12995,7 +13107,7 @@
             ]
           },
           "activityId": {
-            "description": "A recording of the same workout from list_activities, to count the two as one. Leave it out and Body Lab links a recording from the same time by itself when exactly one fits, now or when it arrives.",
+            "description": "A recording of the same workout from list_activities, to count the two as one. Leave it out and Orodell links a recording from the same time by itself when exactly one fits, now or when it arrives.",
             "$ref": "#/$defs/__schema1"
           },
           "routineId": {
@@ -13040,7 +13152,7 @@
             ]
           },
           "session": {
-            "description": "The session as Body Lab now holds it — read it back to the athlete, since it is what was saved rather than what was asked for.",
+            "description": "The session as Orodell now holds it — read it back to the athlete, since it is what was saved rather than what was asked for.",
             "type": "object",
             "properties": {
               "id": {
@@ -13267,7 +13379,7 @@
                   "$ref": "#/$defs/__schema0"
                 },
                 "improvement": {
-                  "description": "Whether Body Lab asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
+                  "description": "Whether Orodell asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
                   "type": "boolean"
                 },
                 "text": {
@@ -13325,7 +13437,7 @@
     {
       "name": "update_strength_session",
       "title": "Correct a logged strength workout",
-      "description": "Corrects a strength workout this app logged with log_strength_session — a wrong weight, a missed set, the wrong day. Only sessions this app logged: one the athlete logged in Body Lab, or another app did, is refused, and the athlete changes it there. Pass `exercises` to replace every set (send them all, as they should now read), `date` or `time` to move it, or any single field; everything left out stays as it was. Read the change back to the athlete and get their yes before calling. Returns the session as now saved, with any record it now sets.",
+      "description": "Corrects a strength workout this app logged with log_strength_session — a wrong weight, a missed set, the wrong day. Only sessions this app logged: one the athlete logged in Orodell, or another app did, is refused, and the athlete changes it there. Pass `exercises` to replace every set (send them all, as they should now read), `date` or `time` to move it, or any single field; everything left out stays as it was. Read the change back to the athlete and get their yes before calling. Returns the session as now saved, with any record it now sets.",
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
@@ -13391,7 +13503,7 @@
                         "type": "boolean"
                       },
                       "warmup": {
-                        "description": "A warm-up set. Kept, and left out of volume, records and the weights Body Lab prescribes next.",
+                        "description": "A warm-up set. Kept, and left out of volume, records and the weights Orodell prescribes next.",
                         "default": false,
                         "type": "boolean"
                       },
@@ -13519,7 +13631,7 @@
             ]
           },
           "session": {
-            "description": "The session as Body Lab now holds it — read it back to the athlete, since it is what was saved rather than what was asked for.",
+            "description": "The session as Orodell now holds it — read it back to the athlete, since it is what was saved rather than what was asked for.",
             "type": "object",
             "properties": {
               "id": {
@@ -13746,7 +13858,7 @@
                   "$ref": "#/$defs/__schema0"
                 },
                 "improvement": {
-                  "description": "Whether Body Lab asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
+                  "description": "Whether Orodell asserts this direction is an improvement. Say so only where this is true. Where it is false, report the change and stop: do not congratulate, do not call it progress, and do not say what it means for the athlete's health.",
                   "type": "boolean"
                 },
                 "text": {
@@ -13795,7 +13907,7 @@
     {
       "name": "delete_strength_session",
       "title": "Remove a logged strength workout",
-      "description": "Removes a strength workout this app logged with log_strength_session — logged twice, or not the athlete's after all. Only sessions this app logged: one the athlete logged in Body Lab, or another app did, is refused. Removing is permanent: the sets leave the strength floor, load, Progress and the lift trends, and a recording it was linked to counts on its own again. Read the session's day, time and exercises back to the athlete and get their yes before calling.",
+      "description": "Removes a strength workout this app logged with log_strength_session — logged twice, or not the athlete's after all. Only sessions this app logged: one the athlete logged in Orodell, or another app did, is refused. Removing is permanent: the sets leave the strength floor, load, Progress and the lift trends, and a recording it was linked to counts on its own again. Read the session's day, time and exercises back to the athlete and get their yes before calling.",
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
@@ -14066,7 +14178,7 @@
     {
       "name": "save_strength_routine",
       "title": "Save a strength routine to the library",
-      "description": "Saves a strength routine to the athlete's library, undated, to start in Body Lab whenever they choose — \"save this as a routine\", \"change my hotel routine\". Call find_exercises first and use its ids. Without `id` a new routine is saved: calling twice saves two, so check list_strength_routines' `library` first. With `id` it changes a routine this app saved: `name` or `exercises`, whichever is sent, replaces its own; one the athlete saved, or another app did, is refused. `copyOf` copies an Official routine or a saved one into the library first, then applies them to the copy. weightKg is kilograms of total load, both dumbbells included; leave it out and Body Lab fills it from the athlete's own lifting and moves it on as they progress. Read the routine back to the athlete — every exercise, set, rep and weight — and get their yes before calling. To put a routine on a day, use schedule_strength_routine.",
+      "description": "Saves a strength routine to the athlete's library, undated, to start in Orodell whenever they choose — \"save this as a routine\", \"change my hotel routine\". Call find_exercises first and use its ids. Without `id` a new routine is saved: calling twice saves two, so check list_strength_routines' `library` first. With `id` it changes a routine this app saved: `name` or `exercises`, whichever is sent, replaces its own; one the athlete saved, or another app did, is refused. `copyOf` copies an Official routine or a saved one into the library first, then applies them to the copy. weightKg is kilograms of total load, both dumbbells included; leave it out and Orodell fills it from the athlete's own lifting and moves it on as they progress. Read the routine back to the athlete — every exercise, set, rep and weight — and get their yes before calling. To put a routine on a day, use schedule_strength_routine.",
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
@@ -14085,7 +14197,7 @@
             "$ref": "#/$defs/__schema0"
           },
           "copyOf": {
-            "description": "Copy this one into the library first, then apply `name` and `exercises` to the copy: official_a, official_b, official_foundation, or the id of a routine in the library. A copy of an Official routine leaves every weight and rest to Body Lab. Not with `id`.",
+            "description": "Copy this one into the library first, then apply `name` and `exercises` to the copy: official_a, official_b, official_foundation, or the id of a routine in the library. A copy of an Official routine leaves every weight and rest to Orodell. Not with `id`.",
             "$ref": "#/$defs/__schema0"
           },
           "name": {
@@ -14095,7 +14207,7 @@
             "maxLength": 120
           },
           "exercises": {
-            "description": "In the order they're done, every one of them: they replace the routine's exercises whole. Each exerciseId comes from find_exercises. weightKg is kilograms of total load (the bar, or both dumbbells, included); leave it and percentOfMax out to let Body Lab fill the weight from the athlete's own lifting and move it on as they progress. At most 60 sets in a routine. Needed for a new routine.",
+            "description": "In the order they're done, every one of them: they replace the routine's exercises whole. Each exerciseId comes from find_exercises. weightKg is kilograms of total load (the bar, or both dumbbells, included); leave it and percentOfMax out to let Orodell fill the weight from the athlete's own lifting and move it on as they progress. At most 60 sets in a routine. Needed for a new routine.",
             "minItems": 1,
             "maxItems": 20,
             "type": "array",
@@ -14126,7 +14238,7 @@
                   ]
                 },
                 "weightKg": {
-                  "description": "A fixed total load in kilograms, including the bar or both dumbbells, never pounds. Negative is assistance, only for an exercise that allows it. Left out (with no `percentOfMax`), the weight is Auto: Body Lab fills it on the day from the athlete's own lifting and moves it on as they progress. Not with `percentOfMax`.",
+                  "description": "A fixed total load in kilograms, including the bar or both dumbbells, never pounds. Negative is assistance, only for an exercise that allows it. Left out (with no `percentOfMax`), the weight is Auto: Orodell fills it on the day from the athlete's own lifting and moves it on as they progress. Not with `percentOfMax`.",
                   "anyOf": [
                     {
                       "type": "number",
@@ -14151,7 +14263,7 @@
                   "maximum": 5
                 },
                 "restS": {
-                  "description": "Rest between this exercise's sets. Left out, Body Lab rests it as it rests its own sessions.",
+                  "description": "Rest between this exercise's sets. Left out, Orodell rests it as it rests its own sessions.",
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 600
@@ -14207,24 +14319,24 @@
             ]
           },
           "routine": {
-            "description": "The routine as Body Lab now holds it — read it back to the athlete, since it is what was saved rather than what was asked for. A weight left to Body Lab is null, filled on the day. Null only if it was removed again before it could be read.",
+            "description": "The routine as Orodell now holds it — read it back to the athlete, since it is what was saved rather than what was asked for. A weight left to Orodell is null, filled on the day. Null only if it was removed again before it could be read.",
             "anyOf": [
               {
                 "type": "object",
                 "properties": {
                   "id": {
-                    "description": "A saved routine's id, or official_a / official_b / official_foundation for Body Lab's own.",
+                    "description": "A saved routine's id, or official_a / official_b / official_foundation for Orodell's own.",
                     "$ref": "#/$defs/__schema1"
                   },
                   "name": {
                     "type": "string"
                   },
                   "official": {
-                    "description": "A Body Lab Official routine: read-only, may be duplicated.",
+                    "description": "An Orodell Official routine: read-only, may be duplicated.",
                     "type": "boolean"
                   },
                   "origin": {
-                    "description": "How it began: official for Body Lab's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
+                    "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
                     "type": "string"
                   },
                   "copiedFrom": {
@@ -14273,7 +14385,7 @@
                     }
                   },
                   "exercises": {
-                    "description": "In order. A weight left to Body Lab (Auto) is null, and filled when the routine is started.",
+                    "description": "In order. A weight left to Orodell (Auto) is null, and filled when the routine is started.",
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -14319,7 +14431,7 @@
                           ]
                         },
                         "weightKg": {
-                          "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Body Lab.",
+                          "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Orodell.",
                           "anyOf": [
                             {
                               "type": "number"
@@ -14350,7 +14462,7 @@
                           ]
                         },
                         "restS": {
-                          "description": "As stated, or null for Body Lab's own rest for that kind of exercise.",
+                          "description": "As stated, or null for Orodell's own rest for that kind of exercise.",
                           "anyOf": [
                             {
                               "type": "integer"
@@ -14486,7 +14598,7 @@
     {
       "name": "remove_strength_routine",
       "title": "Remove a routine from the library",
-      "description": "Removes a routine this app saved with save_strength_routine from the athlete's library — saved by mistake, or no longer wanted. Only routines this app saved: an Official routine, one the athlete saved in Body Lab, or one another app saved is refused, and the athlete removes their own there. Sessions logged from it are kept, still named as they were; a routine on the calendar isn't touched (withdraw_session takes one off). Read the routine's name and exercises back to the athlete and get their yes before calling.",
+      "description": "Removes a routine this app saved with save_strength_routine from the athlete's library — saved by mistake, or no longer wanted. Only routines this app saved: an Official routine, one the athlete saved in Orodell, or one another app saved is refused, and the athlete removes their own there. Sessions logged from it are kept, still named as they were; a routine on the calendar isn't touched (withdraw_session takes one off). Read the routine's name and exercises back to the athlete and get their yes before calling.",
       "scope": "strength:write",
       "readOnly": false,
       "replaces": true,
@@ -14523,18 +14635,18 @@
             "type": "object",
             "properties": {
               "id": {
-                "description": "A saved routine's id, or official_a / official_b / official_foundation for Body Lab's own.",
+                "description": "A saved routine's id, or official_a / official_b / official_foundation for Orodell's own.",
                 "$ref": "#/$defs/__schema1"
               },
               "name": {
                 "type": "string"
               },
               "official": {
-                "description": "A Body Lab Official routine: read-only, may be duplicated.",
+                "description": "An Orodell Official routine: read-only, may be duplicated.",
                 "type": "boolean"
               },
               "origin": {
-                "description": "How it began: official for Body Lab's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
+                "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
                 "type": "string"
               },
               "copiedFrom": {
@@ -14583,7 +14695,7 @@
                 }
               },
               "exercises": {
-                "description": "In order. A weight left to Body Lab (Auto) is null, and filled when the routine is started.",
+                "description": "In order. A weight left to Orodell (Auto) is null, and filled when the routine is started.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -14629,7 +14741,7 @@
                       ]
                     },
                     "weightKg": {
-                      "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Body Lab.",
+                      "description": "As stated: total load in kilograms, negative for assistance. Null when the routine left the weight to Orodell.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -14660,7 +14772,7 @@
                       ]
                     },
                     "restS": {
-                      "description": "As stated, or null for Body Lab's own rest for that kind of exercise.",
+                      "description": "As stated, or null for Orodell's own rest for that kind of exercise.",
                       "anyOf": [
                         {
                           "type": "integer"
@@ -14974,7 +15086,7 @@
     {
       "name": "get_lab_results",
       "title": "Lab results",
-      "description": "The athlete's blood test results as entered from lab reports. Each marker over time: every value, the latest against the lab's range and flag and any guideline limit (naming its source and population), whether the change since the last comparable draw is beyond the marker's normal variation, and how loudly to raise it (`tier`, `message`). Pass `message` on word for word, and never call a value safe, healthy or optimal. Lab results never change the training Body Lab prescribes, and this isn't a diagnosis. Use for 'how's my ferritin' or 'what did my last blood test show' — the markers answer both. The draws come too: the same values again as each report printed them, with the lab, the date and the conditions that decide whether two draws compare, which is what to check before recording more. Pass include: markers to leave them out when the markers are all you need.",
+      "description": "The athlete's blood test results as entered from lab reports. Each marker over time: every value, the latest against the lab's range and flag and any guideline limit (naming its source and population), whether the change since the last comparable draw is beyond the marker's normal variation, and how loudly to raise it (`tier`, `message`). Pass `message` on word for word, and never call a value safe, healthy or optimal. Lab results never change the training Orodell prescribes, and this isn't a diagnosis. Use for 'how's my ferritin' or 'what did my last blood test show' — the markers answer both. The draws come too: the same values again as each report printed them, with the lab, the date and the conditions that decide whether two draws compare, which is what to check before recording more. Pass include: markers to leave them out when the markers are all you need.",
       "scope": "labs:read",
       "readOnly": true,
       "annotations": {
@@ -15765,7 +15877,7 @@
     {
       "name": "record_lab_results",
       "title": "Record lab results",
-      "description": "Records one blood draw and its results from a lab report the athlete gives you (a PDF, a photo, or values they type), exactly as printed. Before calling, read every marker, value, unit and range back to the athlete and get their yes: this can't edit or delete anything afterwards; only the athlete can, in Body Lab on the web. One call per draw date. Use `marker` keys from the list in its description; for a marker not listed, leave `marker` out and give `name` as printed. It's all or nothing: if any result is refused (an unknown key, a unit Body Lab doesn't recognise for that marker, a marker already recorded for a draw on that date, a range whose ends are reversed) nothing is saved, and the error lists each problem so you can fix it and call again. Returns the draw as saved.",
+      "description": "Records one blood draw and its results from a lab report the athlete gives you (a PDF, a photo, or values they type), exactly as printed. Before calling, read every marker, value, unit and range back to the athlete and get their yes: this can't edit or delete anything afterwards; only the athlete can, in Orodell on the web. One call per draw date. Use `marker` keys from the list in its description; for a marker not listed, leave `marker` out and give `name` as printed. It's all or nothing: if any result is refused (an unknown key, a unit Orodell doesn't recognise for that marker, a marker already recorded for a draw on that date, a range whose ends are reversed) nothing is saved, and the error lists each problem so you can fix it and call again. Returns the draw as saved.",
       "scope": "labs:write",
       "readOnly": false,
       "annotations": {
@@ -15932,7 +16044,7 @@
               "type": "object",
               "properties": {
                 "marker": {
-                  "description": "Body Lab's key for the marker. Known keys, each with the units Body Lab recognises for it (µ may be written u, and µg mcg): ferritin (Ferritin): ng/mL, µg/L; iron (Iron (serum)): µg/dL, µmol/L; transferrin (Transferrin): mg/dL, g/L; tibc (Total iron-binding capacity (TIBC)): µg/dL, µmol/L; transferrin_saturation (Transferrin saturation): %; haemoglobin (Haemoglobin): g/dL, g/L; haematocrit (Haematocrit): %, L/L; red_cells (Red blood cells): 10^6/µL, 10^12/L; mcv (Mean cell volume (MCV)): fL; mch (Mean cell haemoglobin (MCH)): pg; mchc (Mean cell haemoglobin concentration (MCHC)): g/dL, g/L; white_cells (White blood cells): 10^3/µL, 10^9/L; platelets (Platelets): 10^3/µL, 10^9/L; rdw (Red cell distribution width (RDW)): %; mpv (Mean platelet volume (MPV)): fL; neutrophils_pct (Neutrophils (%)): %; neutrophils_abs (Neutrophils (absolute)): 10^3/µL, 10^9/L, cells/µL; lymphocytes_pct (Lymphocytes (%)): %; lymphocytes_abs (Lymphocytes (absolute)): 10^3/µL, 10^9/L, cells/µL; monocytes_pct (Monocytes (%)): %; monocytes_abs (Monocytes (absolute)): 10^3/µL, 10^9/L, cells/µL; eosinophils_pct (Eosinophils (%)): %; eosinophils_abs (Eosinophils (absolute)): 10^3/µL, 10^9/L, cells/µL; basophils_pct (Basophils (%)): %; basophils_abs (Basophils (absolute)): 10^3/µL, 10^9/L, cells/µL; immature_granulocytes_pct (Immature granulocytes (%)): %; immature_granulocytes_abs (Immature granulocytes (absolute)): 10^3/µL, 10^9/L, cells/µL; nrbc_pct (Nucleated red blood cells (%)): %, /100 WBC; nrbc_abs (Nucleated red blood cells (absolute)): 10^3/µL, 10^9/L, cells/µL; total_cholesterol (Total cholesterol): mg/dL, mmol/L; ldl_c (LDL cholesterol): mg/dL, mmol/L; hdl_c (HDL cholesterol): mg/dL, mmol/L; non_hdl_c (Non-HDL cholesterol): mg/dL, mmol/L; triglycerides (Triglycerides): mg/dL, mmol/L; vldl_c (VLDL cholesterol): mg/dL, mmol/L; chol_hdl_ratio (Cholesterol/HDL ratio): ratio; ldl_hdl_ratio (LDL/HDL ratio): ratio; chol_hdl_risk (Cholesterol/HDL risk): ratio; ldl_hdl_risk (LDL/HDL risk): ratio; apob (Apolipoprotein B (ApoB)): mg/dL, g/L; lpa (Lipoprotein(a)): mg/dL, nmol/L; hba1c (HbA1c): %, mmol/mol; glucose (Glucose): mg/dL, mmol/L; tsh (TSH): mIU/L, µIU/mL; free_t4 (Free T4): ng/dL, pmol/L; free_t3 (Free T3): pg/mL, pmol/L; testosterone (Testosterone (total)): ng/dL, nmol/L; free_testosterone (Free testosterone): pg/mL, pmol/L; shbg (SHBG): nmol/L; oestradiol (Oestradiol): pg/mL, pmol/L; cortisol (Cortisol): µg/dL, nmol/L; insulin (Insulin): µIU/mL, pmol/L; creatinine (Creatinine): mg/dL, µmol/L; egfr (eGFR): mL/min/1.73m²; urea_nitrogen (Urea nitrogen (BUN)): mg/dL, mmol/L; cystatin_c (Cystatin C): mg/L; alt (ALT): U/L; ast (AST): U/L; ggt (GGT): U/L; ck (Creatine kinase (CK)): U/L; alp (Alkaline phosphatase (ALP)): U/L, IU/L; total_bilirubin (Total bilirubin): mg/dL, µmol/L; total_protein (Total protein): g/dL, g/L; albumin (Albumin): g/dL, g/L; sodium (Sodium): mmol/L, mEq/L; potassium (Potassium): mmol/L, mEq/L; chloride (Chloride): mmol/L, mEq/L; total_co2 (Carbon dioxide, total (CO2)): mmol/L, mEq/L; anion_gap (Anion gap): mmol/L, mEq/L; calcium (Calcium): mg/dL, mmol/L; hs_crp (hs-CRP): mg/L, mg/dL; crp (CRP): mg/L, mg/dL; vitamin_d (Vitamin D (25-OH)): ng/mL, nmol/L; vitamin_b12 (Vitamin B12): pg/mL, pmol/L; folate (Folate): ng/mL, nmol/L; magnesium (Magnesium (serum)): mg/dL, mmol/L; omega3_index (Omega-3 index): %. A ratio and the \"risk\" line a report prints beside it are separate markers, each recorded as printed. For a marker not on this list, leave marker out and give `name`.",
+                  "description": "Orodell's key for the marker. Known keys, each with the units Orodell recognises for it (µ may be written u, and µg mcg): ferritin (Ferritin): ng/mL, µg/L; iron (Iron (serum)): µg/dL, µmol/L; transferrin (Transferrin): mg/dL, g/L; tibc (Total iron-binding capacity (TIBC)): µg/dL, µmol/L; transferrin_saturation (Transferrin saturation): %; haemoglobin (Haemoglobin): g/dL, g/L; haematocrit (Haematocrit): %, L/L; red_cells (Red blood cells): 10^6/µL, 10^12/L; mcv (Mean cell volume (MCV)): fL; mch (Mean cell haemoglobin (MCH)): pg; mchc (Mean cell haemoglobin concentration (MCHC)): g/dL, g/L; white_cells (White blood cells): 10^3/µL, 10^9/L; platelets (Platelets): 10^3/µL, 10^9/L; rdw (Red cell distribution width (RDW)): %; mpv (Mean platelet volume (MPV)): fL; neutrophils_pct (Neutrophils (%)): %; neutrophils_abs (Neutrophils (absolute)): 10^3/µL, 10^9/L, cells/µL; lymphocytes_pct (Lymphocytes (%)): %; lymphocytes_abs (Lymphocytes (absolute)): 10^3/µL, 10^9/L, cells/µL; monocytes_pct (Monocytes (%)): %; monocytes_abs (Monocytes (absolute)): 10^3/µL, 10^9/L, cells/µL; eosinophils_pct (Eosinophils (%)): %; eosinophils_abs (Eosinophils (absolute)): 10^3/µL, 10^9/L, cells/µL; basophils_pct (Basophils (%)): %; basophils_abs (Basophils (absolute)): 10^3/µL, 10^9/L, cells/µL; immature_granulocytes_pct (Immature granulocytes (%)): %; immature_granulocytes_abs (Immature granulocytes (absolute)): 10^3/µL, 10^9/L, cells/µL; nrbc_pct (Nucleated red blood cells (%)): %, /100 WBC; nrbc_abs (Nucleated red blood cells (absolute)): 10^3/µL, 10^9/L, cells/µL; total_cholesterol (Total cholesterol): mg/dL, mmol/L; ldl_c (LDL cholesterol): mg/dL, mmol/L; hdl_c (HDL cholesterol): mg/dL, mmol/L; non_hdl_c (Non-HDL cholesterol): mg/dL, mmol/L; triglycerides (Triglycerides): mg/dL, mmol/L; vldl_c (VLDL cholesterol): mg/dL, mmol/L; chol_hdl_ratio (Cholesterol/HDL ratio): ratio; ldl_hdl_ratio (LDL/HDL ratio): ratio; chol_hdl_risk (Cholesterol/HDL risk): ratio; ldl_hdl_risk (LDL/HDL risk): ratio; apob (Apolipoprotein B (ApoB)): mg/dL, g/L; lpa (Lipoprotein(a)): mg/dL, nmol/L; hba1c (HbA1c): %, mmol/mol; glucose (Glucose): mg/dL, mmol/L; tsh (TSH): mIU/L, µIU/mL; free_t4 (Free T4): ng/dL, pmol/L; free_t3 (Free T3): pg/mL, pmol/L; testosterone (Testosterone (total)): ng/dL, nmol/L; free_testosterone (Free testosterone): pg/mL, pmol/L; shbg (SHBG): nmol/L; oestradiol (Oestradiol): pg/mL, pmol/L; cortisol (Cortisol): µg/dL, nmol/L; insulin (Insulin): µIU/mL, pmol/L; creatinine (Creatinine): mg/dL, µmol/L; egfr (eGFR): mL/min/1.73m²; urea_nitrogen (Urea nitrogen (BUN)): mg/dL, mmol/L; cystatin_c (Cystatin C): mg/L; alt (ALT): U/L; ast (AST): U/L; ggt (GGT): U/L; ck (Creatine kinase (CK)): U/L; alp (Alkaline phosphatase (ALP)): U/L, IU/L; total_bilirubin (Total bilirubin): mg/dL, µmol/L; total_protein (Total protein): g/dL, g/L; albumin (Albumin): g/dL, g/L; sodium (Sodium): mmol/L, mEq/L; potassium (Potassium): mmol/L, mEq/L; chloride (Chloride): mmol/L, mEq/L; total_co2 (Carbon dioxide, total (CO2)): mmol/L, mEq/L; anion_gap (Anion gap): mmol/L, mEq/L; calcium (Calcium): mg/dL, mmol/L; hs_crp (hs-CRP): mg/L, mg/dL; crp (CRP): mg/L, mg/dL; vitamin_d (Vitamin D (25-OH)): ng/mL, nmol/L; vitamin_b12 (Vitamin B12): pg/mL, pmol/L; folate (Folate): ng/mL, nmol/L; magnesium (Magnesium (serum)): mg/dL, mmol/L; omega3_index (Omega-3 index): %. A ratio and the \"risk\" line a report prints beside it are separate markers, each recorded as printed. For a marker not on this list, leave marker out and give `name`.",
                   "type": "string",
                   "maxLength": 64
                 },
@@ -16061,7 +16173,7 @@
         "type": "object",
         "properties": {
           "draw": {
-            "description": "The draw as Body Lab saved it, with each result's catalog name.",
+            "description": "The draw as Orodell saved it, with each result's catalog name.",
             "type": "object",
             "properties": {
               "id": {
@@ -16414,7 +16526,7 @@
     {
       "name": "get_body_composition",
       "title": "Body composition scans",
-      "description": "The athlete's body composition scans (DEXA) as recorded from their reports: total and regional fat, lean and bone mass, body fat percent, visceral fat, and whole-body bone density with the report's own percentiles. Values are as the report gave them, in the unit each field names. Read them back as measurements and nothing else: don't call a value healthy, ideal, high or low, don't suggest a body fat, weight or diet goal, and don't compare the athlete with anyone. Whole-body bone density is a measurement, not a diagnosis, and not a diagnostic bone density exam (those read the hip or spine and give T- or Z-scores); questions about it go to a clinician. Body Lab can't diagnose anything, and a scan never changes the training it prescribes. `comparableToPrevious` is false when the previous scan was done by another company or on another scanner model, which means a change may be the machine — it never means a change is real.",
+      "description": "The athlete's body composition scans (DEXA) as recorded from their reports: total and regional fat, lean and bone mass, body fat percent, visceral fat, and whole-body bone density with the report's own percentiles. Values are as the report gave them, in the unit each field names. Read them back as measurements and nothing else: don't call a value healthy, ideal, high or low, don't suggest a body fat, weight or diet goal, and don't compare the athlete with anyone. Whole-body bone density is a measurement, not a diagnosis, and not a diagnostic bone density exam (those read the hip or spine and give T- or Z-scores); questions about it go to a clinician. Orodell can't diagnose anything, and a scan never changes the training it prescribes. `comparableToPrevious` is false when the previous scan was done by another company or on another scanner model, which means a change may be the machine — it never means a change is real.",
       "scope": "body:read",
       "readOnly": true,
       "annotations": {
@@ -16787,7 +16899,7 @@
     {
       "name": "record_body_composition",
       "title": "Record a body composition scan",
-      "description": "Records one body composition scan (DEXA) from a report the athlete gives you — structured data from their scanning service, a PDF, a photo, or values they read out — exactly as printed. Before calling, read every value back to the athlete with its unit and get their yes: this can't edit or delete anything afterwards, and nothing else can edit a scan either; only the athlete can remove one, in Body Lab on the web. Masses are kilograms, density g/cm², volume cm³: convert from pounds yourself and say so in the read-back. Call get_body_composition first to see what's already recorded; one call per scan. It's all or nothing — if anything is refused (a scan already recorded for that date and provider, a region Body Lab doesn't know, fat plus lean plus bone not adding up to the total) nothing is saved, and the error lists each problem. Body Lab can't diagnose anything, and a scan never changes the training it prescribes.",
+      "description": "Records one body composition scan (DEXA) from a report the athlete gives you — structured data from their scanning service, a PDF, a photo, or values they read out — exactly as printed. Before calling, read every value back to the athlete with its unit and get their yes: this can't edit or delete anything afterwards, and nothing else can edit a scan either; only the athlete can remove one, in Orodell on the web. Masses are kilograms, density g/cm², volume cm³: convert from pounds yourself and say so in the read-back. Call get_body_composition first to see what's already recorded; one call per scan. It's all or nothing — if anything is refused (a scan already recorded for that date and provider, a region Orodell doesn't know, fat plus lean plus bone not adding up to the total) nothing is saved, and the error lists each problem. Orodell can't diagnose anything, and a scan never changes the training it prescribes.",
       "scope": "body:write",
       "readOnly": false,
       "annotations": {
@@ -16815,7 +16927,7 @@
             "maxLength": 120
           },
           "scannerModel": {
-            "description": "The scanner as the report prints it, e.g. \"GE Lunar iDXA\". Worth asking for: Body Lab only reads two scans as one line when the machine is the same.",
+            "description": "The scanner as the report prints it, e.g. \"GE Lunar iDXA\". Worth asking for: Orodell only reads two scans as one line when the machine is the same.",
             "type": "string",
             "maxLength": 120
           },
@@ -16984,7 +17096,7 @@
         "type": "object",
         "properties": {
           "scan": {
-            "description": "The scan as Body Lab saved it.",
+            "description": "The scan as Orodell saved it.",
             "type": "object",
             "properties": {
               "id": {
@@ -17687,7 +17799,7 @@
     {
       "name": "record_daily_update",
       "title": "Record today's daily update",
-      "description": "Records what the athlete tells you about this morning and last night: how they feel (1–5), what happened (drinks with an amount, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom, late screens, travel, being woken), or that it was an ordinary night. Ask; never infer an answer from readings. Today only. Anything the athlete already noted in Body Lab today is read first and kept, and an ordinary night is never recorded over something they noted. It can't record an illness, an injury or a period start and refuses to try; they do that in the app. It explains readings over time and never changes today's session. Check with the athlete before calling, then read `recorded` back.",
+      "description": "Records what the athlete tells you about this morning and last night: how they feel (1–5), what happened (drinks with an amount, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom, late screens, travel, being woken), or that it was an ordinary night. Ask; never infer an answer from readings. Today only. Anything the athlete already noted in Orodell today is read first and kept, and an ordinary night is never recorded over something they noted. It can't record an illness, an injury or a period start and refuses to try; they do that in the app. It explains readings over time and never changes today's session. Check with the athlete before calling, then read `recorded` back.",
       "scope": "checkins:write",
       "readOnly": false,
       "replaces": true,
@@ -17838,7 +17950,7 @@
     {
       "name": "todays-session",
       "title": "What should I do today?",
-      "description": "Today's prescribed session, why Body Lab chose it, and the alternatives.",
+      "description": "Today's prescribed session, why Orodell chose it, and the alternatives.",
       "scope": "training:read"
     },
     {
@@ -17850,13 +17962,13 @@
     {
       "name": "record-a-lab-report",
       "title": "Record a lab report",
-      "description": "Transcribe a blood test report into Body Lab, read back for my yes before anything is saved.",
+      "description": "Transcribe a blood test report into Orodell, read back for my yes before anything is saved.",
       "scope": "labs:write"
     },
     {
       "name": "record-a-body-scan",
       "title": "Record a body composition scan",
-      "description": "Transcribe a body composition (DEXA) report into Body Lab, read back for my yes before anything is saved.",
+      "description": "Transcribe a body composition (DEXA) report into Orodell, read back for my yes before anything is saved.",
       "scope": "body:write"
     }
   ]

@@ -1,10 +1,10 @@
 ---
-description: Use when answering questions about the user's training, recovery, activities, strength or fitness from Body Lab — which Body Lab tool to call, and how to read and present its numbers.
+description: Use when answering questions about the user's training, recovery, activities, strength or fitness from Orodell — which Orodell tool to call, and how to read and present its numbers.
 ---
 
-# Reading Body Lab
+# Reading Orodell
 
-Body Lab prescribes one session a day from the athlete's training load and
+Orodell prescribes one session a day from the athlete's training load and
 morning recovery signals, and cites the metric behind each call. Its tools
 are read-only, except that, where the athlete allowed it, an assistant can add
 lab results (`record_lab_results`); nothing can be changed or deleted.
@@ -36,7 +36,7 @@ returns the athlete's local `date`, `timezone` and `units`.
 
 ## Today's notes
 
-`get_today`'s `notes` are what Body Lab's timeline calls out, exactly as the
+`get_today`'s `notes` are what Orodell's timeline calls out, exactly as the
 athlete sees them in the app, less any they've hidden. Most days there are
 none.
 
@@ -74,7 +74,7 @@ the answers themselves need `checkins:read`.
   "45 minutes", not "2700 seconds".
 - Dates like `2026-09-13` are days on the athlete's own calendar. Instants
   are UTC. Show times in their `timezone`.
-- Training load is on Body Lab's own calibrated scale. It's comparable across
+- Training load is on Orodell's own calibrated scale. It's comparable across
   the athlete's activities, not with other apps' numbers.
 - `ctl` is fitness (42-day weighted load), `atl` fatigue (7-day), `form` =
   ctl − atl, `acwr` the acute:chronic ratio (null until there's enough
@@ -131,7 +131,7 @@ the answers themselves need `checkins:read`.
 ## Presenting it
 
 - Lead with the answer, then the numbers that support it.
-- Use Body Lab's `rationale` for the "why". Don't invent reasons it didn't
+- Use Orodell's `rationale` for the "why". Don't invent reasons it didn't
   give. If you disagree with its call, say it's your view and why.
 - This is training guidance, not medical advice. For pain, illness or
   anything that sounds like injury, suggest a professional.

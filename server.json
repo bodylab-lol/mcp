@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "lol.bodylab/body-lab",
-  "title": "Body Lab",
-  "description": "Body Lab training: today's prescribed session and why, load, recovery, activities and strength.",
-  "version": "1.2.0",
-  "websiteUrl": "https://bodylab.lol",
+  "name": "com.orodell/body-lab",
+  "title": "Orodell",
+  "description": "Orodell training: today's prescribed session and why, load, recovery, activities and strength.",
+  "version": "1.3.0",
+  "websiteUrl": "https://orodell.com",
   "repository": {
     "url": "https://github.com/bodylab-lol/mcp",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://bodylab.lol/mcp"
+      "url": "https://orodell.com/mcp"
     }
   ]
 }

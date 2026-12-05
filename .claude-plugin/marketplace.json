@@ -1,15 +1,15 @@
 {
   "name": "bodylab-lol",
-  "description": "Body Lab's official Claude Code plugins.",
+  "description": "Orodell's official Claude Code plugins.",
   "owner": {
-    "name": "Boulder Creek Body Lab",
-    "url": "https://bodylab.lol"
+    "name": "Orodell Labs LLC",
+    "url": "https://orodell.com"
   },
   "plugins": [
     {
       "name": "body-lab",
       "source": "./plugins/body-lab",
-      "description": "Your Body Lab training in Claude Code: today's session and why, load and recovery, activities and strength."
+      "description": "Your Orodell training in Claude Code: today's session and why, load and recovery, activities and strength."
     }
   ]
 }
