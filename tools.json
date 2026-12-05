@@ -370,6 +370,45 @@
                 },
                 "daysUntil": {
                   "type": "integer"
+                },
+                "race": {
+                  "description": "The catalogue race this event follows, or null for one the athlete entered themselves. While it follows the race, a date change by the organiser moves the event (the athlete is told), and a cancelled race reads `cancelled` here; the athlete decides what happens next, in Orodell.",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "raceName": {
+                          "type": "string"
+                        },
+                        "distanceLabel": {
+                          "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+                          "type": "string"
+                        },
+                        "editionDate": {
+                          "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                          "$ref": "#/$defs/__schema17"
+                        },
+                        "state": {
+                          "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+                          "type": "string"
+                        },
+                        "pageUrl": {
+                          "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "raceName",
+                        "distanceLabel",
+                        "editionDate",
+                        "state",
+                        "pageUrl"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -378,7 +417,8 @@
                 "sport",
                 "priority",
                 "eventDate",
-                "daysUntil"
+                "daysUntil",
+                "race"
               ]
             }
           },
@@ -4739,12 +4779,52 @@
                           "B",
                           "C"
                         ]
+                      },
+                      "race": {
+                        "description": "The catalogue race this event follows, or null for one the athlete entered themselves. While it follows the race, a date change by the organiser moves the event (the athlete is told), and a cancelled race reads `cancelled` here; the athlete decides what happens next, in Orodell.",
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "raceName": {
+                                "type": "string"
+                              },
+                              "distanceLabel": {
+                                "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+                                "type": "string"
+                              },
+                              "editionDate": {
+                                "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                "$ref": "#/$defs/__schema0"
+                              },
+                              "state": {
+                                "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+                                "type": "string"
+                              },
+                              "pageUrl": {
+                                "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "raceName",
+                              "distanceLabel",
+                              "editionDate",
+                              "state",
+                              "pageUrl"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       }
                     },
                     "required": [
                       "id",
                       "name",
-                      "priority"
+                      "priority",
+                      "race"
                     ]
                   }
                 },
@@ -5449,12 +5529,52 @@
                           "B",
                           "C"
                         ]
+                      },
+                      "race": {
+                        "description": "The catalogue race this event follows, or null for one the athlete entered themselves. While it follows the race, a date change by the organiser moves the event (the athlete is told), and a cancelled race reads `cancelled` here; the athlete decides what happens next, in Orodell.",
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "raceName": {
+                                "type": "string"
+                              },
+                              "distanceLabel": {
+                                "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+                                "type": "string"
+                              },
+                              "editionDate": {
+                                "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                "$ref": "#/$defs/__schema0"
+                              },
+                              "state": {
+                                "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+                                "type": "string"
+                              },
+                              "pageUrl": {
+                                "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "raceName",
+                              "distanceLabel",
+                              "editionDate",
+                              "state",
+                              "pageUrl"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       }
                     },
                     "required": [
                       "id",
                       "name",
-                      "priority"
+                      "priority",
+                      "race"
                     ]
                   }
                 },
@@ -5929,12 +6049,52 @@
                             "B",
                             "C"
                           ]
+                        },
+                        "race": {
+                          "description": "The catalogue race this event follows, or null for one the athlete entered themselves. While it follows the race, a date change by the organiser moves the event (the athlete is told), and a cancelled race reads `cancelled` here; the athlete decides what happens next, in Orodell.",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "raceName": {
+                                  "type": "string"
+                                },
+                                "distanceLabel": {
+                                  "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+                                  "type": "string"
+                                },
+                                "editionDate": {
+                                  "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                  "$ref": "#/$defs/__schema0"
+                                },
+                                "state": {
+                                  "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+                                  "type": "string"
+                                },
+                                "pageUrl": {
+                                  "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "raceName",
+                                "distanceLabel",
+                                "editionDate",
+                                "state",
+                                "pageUrl"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
                         "id",
                         "name",
-                        "priority"
+                        "priority",
+                        "race"
                       ]
                     }
                   },
@@ -6735,12 +6895,52 @@
                           "B",
                           "C"
                         ]
+                      },
+                      "race": {
+                        "description": "The catalogue race this event follows, or null for one the athlete entered themselves. While it follows the race, a date change by the organiser moves the event (the athlete is told), and a cancelled race reads `cancelled` here; the athlete decides what happens next, in Orodell.",
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "raceName": {
+                                "type": "string"
+                              },
+                              "distanceLabel": {
+                                "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+                                "type": "string"
+                              },
+                              "editionDate": {
+                                "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                "$ref": "#/$defs/__schema0"
+                              },
+                              "state": {
+                                "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+                                "type": "string"
+                              },
+                              "pageUrl": {
+                                "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "raceName",
+                              "distanceLabel",
+                              "editionDate",
+                              "state",
+                              "pageUrl"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       }
                     },
                     "required": [
                       "id",
                       "name",
-                      "priority"
+                      "priority",
+                      "race"
                     ]
                   }
                 },
@@ -7754,11 +7954,64 @@
                   }
                 ]
               },
+              "race": {
+                "description": "The catalogue race this event follows, or null for an event the athlete entered themselves. While it stands, the race's date changes move the event (with an email, and a push where that's turned on), and a cancellation flags it.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raceSlug": {
+                        "description": "The race's URL segment: its page is /races/{raceSlug}/{distanceSlug}.",
+                        "type": "string"
+                      },
+                      "distanceSlug": {
+                        "description": "The distance's URL segment, in the organiser's own unit (100-mi, 50k).",
+                        "type": "string"
+                      },
+                      "raceName": {
+                        "type": "string"
+                      },
+                      "distanceLabel": {
+                        "$ref": "#/$defs/__schema3"
+                      },
+                      "editionDate": {
+                        "$ref": "#/$defs/__schema4"
+                      },
+                      "state": {
+                        "$ref": "#/$defs/__schema5"
+                      },
+                      "nextEditionDate": {
+                        "description": "The race's next announced or confirmed edition on or after today, when that's a different edition from the one followed; null otherwise. What `events.followNextEdition` would move the event to.",
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema0"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "raceSlug",
+                      "distanceSlug",
+                      "raceName",
+                      "distanceLabel",
+                      "editionDate",
+                      "state",
+                      "nextEditionDate"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "createdAt": {
-                "$ref": "#/$defs/__schema3"
+                "$ref": "#/$defs/__schema6"
               },
               "updatedAt": {
-                "$ref": "#/$defs/__schema3"
+                "$ref": "#/$defs/__schema6"
               }
             },
             "required": [
@@ -7772,6 +8025,7 @@
               "notes",
               "daysUntil",
               "scheduledBy",
+              "race",
               "createdAt",
               "updatedAt"
             ]
@@ -7959,12 +8213,49 @@
                             "B",
                             "C"
                           ]
+                        },
+                        "race": {
+                          "description": "The catalogue race this event follows, or null for one the athlete entered themselves. While it follows the race, a date change by the organiser moves the event (the athlete is told), and a cancelled race reads `cancelled` here; the athlete decides what happens next, in Orodell.",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "raceName": {
+                                  "type": "string"
+                                },
+                                "distanceLabel": {
+                                  "$ref": "#/$defs/__schema3"
+                                },
+                                "editionDate": {
+                                  "$ref": "#/$defs/__schema4"
+                                },
+                                "state": {
+                                  "$ref": "#/$defs/__schema5"
+                                },
+                                "pageUrl": {
+                                  "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "raceName",
+                                "distanceLabel",
+                                "editionDate",
+                                "state",
+                                "pageUrl"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
                         }
                       },
                       "required": [
                         "id",
                         "name",
-                        "priority"
+                        "priority",
+                        "race"
                       ]
                     }
                   },
@@ -8128,6 +8419,18 @@
             "type": "string"
           },
           "__schema3": {
+            "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+            "type": "string"
+          },
+          "__schema4": {
+            "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "__schema5": {
+            "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+            "type": "string"
+          },
+          "__schema6": {
             "description": "An instant: ISO-8601 with offset, e.g. 2026-09-13T06:30:00Z.",
             "type": "string",
             "format": "date-time"
@@ -8230,6 +8533,62 @@
                   }
                 ]
               },
+              "race": {
+                "description": "The catalogue race this event follows, or null for an event the athlete entered themselves. While it stands, the race's date changes move the event (with an email, and a push where that's turned on), and a cancellation flags it.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raceSlug": {
+                        "description": "The race's URL segment: its page is /races/{raceSlug}/{distanceSlug}.",
+                        "type": "string"
+                      },
+                      "distanceSlug": {
+                        "description": "The distance's URL segment, in the organiser's own unit (100-mi, 50k).",
+                        "type": "string"
+                      },
+                      "raceName": {
+                        "type": "string"
+                      },
+                      "distanceLabel": {
+                        "description": "The organiser's name for the distance, e.g. \"100 mi\".",
+                        "type": "string"
+                      },
+                      "editionDate": {
+                        "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                        "$ref": "#/$defs/__schema0"
+                      },
+                      "state": {
+                        "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
+                        "type": "string"
+                      },
+                      "nextEditionDate": {
+                        "description": "The race's next announced or confirmed edition on or after today, when that's a different edition from the one followed; null otherwise. What `events.followNextEdition` would move the event to.",
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema0"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "raceSlug",
+                      "distanceSlug",
+                      "raceName",
+                      "distanceLabel",
+                      "editionDate",
+                      "state",
+                      "nextEditionDate"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "createdAt": {
                 "$ref": "#/$defs/__schema1"
               },
@@ -8248,6 +8607,7 @@
               "notes",
               "daysUntil",
               "scheduledBy",
+              "race",
               "createdAt",
               "updatedAt"
             ]

@@ -166,7 +166,8 @@ shown to you in the strength runner before you lift, with a note when it's
 well above what you've logged. `events:write` adds races and goals at B or C
 only; making one your A race, editing it, or removing it stays in Orodell, so
 an assistant can't restructure months of your plan or delete a race by
-mistake. Every session or event an assistant adds is recorded as that
+mistake. An event you linked to a race on orodell.com follows the race's
+date. Every session or event an assistant adds is recorded as that
 assistant's, and each assistant is held to a rolling limit on how much it can
 schedule.
 
