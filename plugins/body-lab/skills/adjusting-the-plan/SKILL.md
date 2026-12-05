@@ -34,6 +34,7 @@ than starting over.
 4. Check `tomorrow`: moving today's hard session often changes what tomorrow
    should be.
 
-Orodell's training tools are read-only. Once the athlete has picked, they record it
-in the Orodell app ("Plan it" or the session runner); the next recommendation
-accounts for what they actually did.
+Once the athlete has picked, commit it with `schedule_session` if they
+allowed scheduling, or they can do it in the Orodell app ("Plan it" or the
+session runner). Either way the next recommendation accounts for what they
+actually did.

@@ -5,9 +5,11 @@ description: Use when answering questions about the user's training, recovery, a
 # Reading Orodell
 
 Orodell prescribes one session a day from the athlete's training load and
-morning recovery signals, and cites the metric behind each call. Its tools
-are read-only, except that, where the athlete allowed it, an assistant can add
-lab results (`record_lab_results`); nothing can be changed or deleted.
+morning recovery signals, and cites the metric behind each call. Most of its
+tools read. The ones that write (scheduling a session or an event, telling
+Orodell about today, logging a strength session, recording lab results or a
+body scan) each need a permission the athlete granted when connecting, and an
+assistant uses them only when the athlete asks.
 
 ## Which tool
 
