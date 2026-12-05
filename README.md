@@ -266,7 +266,7 @@ The server follows the MCP authorization spec (2026-07-28):
 - **Transport:** Streamable HTTP, stateless, on protocol 2026-07-28 and the 2025
   `initialize` handshake.
 
-Registry name: `com.orodell/body-lab` (formerly `lol.bodylab/body-lab`).
+Registry name: `com.orodell/orodell` (formerly `lol.bodylab/body-lab`).
 
 ## Issues
 

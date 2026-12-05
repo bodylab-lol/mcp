@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.orodell/body-lab",
+  "name": "com.orodell/orodell",
   "title": "Orodell",
   "description": "Orodell training: today's prescribed session and why, load, recovery, activities and strength.",
   "version": "1.3.0",
