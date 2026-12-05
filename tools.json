@@ -385,7 +385,11 @@
                           "type": "string"
                         },
                         "editionDate": {
-                          "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                          "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
+                          "$ref": "#/$defs/__schema17"
+                        },
+                        "raceDate": {
+                          "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
                           "$ref": "#/$defs/__schema17"
                         },
                         "state": {
@@ -401,6 +405,7 @@
                         "raceName",
                         "distanceLabel",
                         "editionDate",
+                        "raceDate",
                         "state",
                         "pageUrl"
                       ]
@@ -4794,7 +4799,11 @@
                                 "type": "string"
                               },
                               "editionDate": {
-                                "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
+                                "$ref": "#/$defs/__schema0"
+                              },
+                              "raceDate": {
+                                "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
                                 "$ref": "#/$defs/__schema0"
                               },
                               "state": {
@@ -4810,6 +4819,7 @@
                               "raceName",
                               "distanceLabel",
                               "editionDate",
+                              "raceDate",
                               "state",
                               "pageUrl"
                             ]
@@ -5544,7 +5554,11 @@
                                 "type": "string"
                               },
                               "editionDate": {
-                                "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
+                                "$ref": "#/$defs/__schema0"
+                              },
+                              "raceDate": {
+                                "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
                                 "$ref": "#/$defs/__schema0"
                               },
                               "state": {
@@ -5560,6 +5574,7 @@
                               "raceName",
                               "distanceLabel",
                               "editionDate",
+                              "raceDate",
                               "state",
                               "pageUrl"
                             ]
@@ -6064,7 +6079,11 @@
                                   "type": "string"
                                 },
                                 "editionDate": {
-                                  "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                  "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
+                                  "$ref": "#/$defs/__schema0"
+                                },
+                                "raceDate": {
+                                  "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
                                   "$ref": "#/$defs/__schema0"
                                 },
                                 "state": {
@@ -6080,6 +6099,7 @@
                                 "raceName",
                                 "distanceLabel",
                                 "editionDate",
+                                "raceDate",
                                 "state",
                                 "pageUrl"
                               ]
@@ -6910,7 +6930,11 @@
                                 "type": "string"
                               },
                               "editionDate": {
-                                "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                                "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
+                                "$ref": "#/$defs/__schema0"
+                              },
+                              "raceDate": {
+                                "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
                                 "$ref": "#/$defs/__schema0"
                               },
                               "state": {
@@ -6926,6 +6950,7 @@
                               "raceName",
                               "distanceLabel",
                               "editionDate",
+                              "raceDate",
                               "state",
                               "pageUrl"
                             ]
@@ -7977,11 +8002,14 @@
                       "editionDate": {
                         "$ref": "#/$defs/__schema4"
                       },
-                      "state": {
+                      "raceDate": {
                         "$ref": "#/$defs/__schema5"
                       },
+                      "state": {
+                        "$ref": "#/$defs/__schema6"
+                      },
                       "nextEditionDate": {
-                        "description": "The race's next announced or confirmed edition on or after today, when that's a different edition from the one followed; null otherwise. What `events.followNextEdition` would move the event to.",
+                        "description": "The day this distance is raced in the race's next announced or confirmed edition on or after today (that edition's date for a one-day race, a later day for a distance raced later in a race weekend), when that's a different edition from the one followed; null otherwise. The date `events.followNextEdition` would move the event to.",
                         "anyOf": [
                           {
                             "$ref": "#/$defs/__schema0"
@@ -7998,6 +8026,7 @@
                       "raceName",
                       "distanceLabel",
                       "editionDate",
+                      "raceDate",
                       "state",
                       "nextEditionDate"
                     ]
@@ -8008,10 +8037,10 @@
                 ]
               },
               "createdAt": {
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               },
               "updatedAt": {
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -8229,8 +8258,11 @@
                                 "editionDate": {
                                   "$ref": "#/$defs/__schema4"
                                 },
-                                "state": {
+                                "raceDate": {
                                   "$ref": "#/$defs/__schema5"
+                                },
+                                "state": {
+                                  "$ref": "#/$defs/__schema6"
                                 },
                                 "pageUrl": {
                                   "description": "The race's public page on Orodell: its course, the run-up's phases and dates. Give it to the athlete when they ask about the race itself.",
@@ -8241,6 +8273,7 @@
                                 "raceName",
                                 "distanceLabel",
                                 "editionDate",
+                                "raceDate",
                                 "state",
                                 "pageUrl"
                               ]
@@ -8423,14 +8456,18 @@
             "type": "string"
           },
           "__schema4": {
-            "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+            "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
             "$ref": "#/$defs/__schema0"
           },
           "__schema5": {
+            "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "__schema6": {
             "description": "The followed edition's own state: announced or confirmed by the organiser, cancelled, or held. A cancelled edition keeps the event and its date; the athlete decides what happens next. Known values: announced, confirmed, cancelled, held. Treat unknown values as \"other\".",
             "type": "string"
           },
-          "__schema6": {
+          "__schema7": {
             "description": "An instant: ISO-8601 with offset, e.g. 2026-09-13T06:30:00Z.",
             "type": "string",
             "format": "date-time"
@@ -8555,7 +8592,11 @@
                         "type": "string"
                       },
                       "editionDate": {
-                        "description": "The followed edition's date, on the race's own calendar. The event's own date follows it while the link stands.",
+                        "description": "The followed edition's date, on the race's own calendar: its first day, when the race's distances are spread over several days. See `raceDate` for the day this distance is raced.",
+                        "$ref": "#/$defs/__schema0"
+                      },
+                      "raceDate": {
+                        "description": "The day this distance is raced in the followed edition, on the race's own calendar: `editionDate` for a one-day race, a later day for a distance raced later in a race weekend. The event's own date follows it while the link stands.",
                         "$ref": "#/$defs/__schema0"
                       },
                       "state": {
@@ -8563,7 +8604,7 @@
                         "type": "string"
                       },
                       "nextEditionDate": {
-                        "description": "The race's next announced or confirmed edition on or after today, when that's a different edition from the one followed; null otherwise. What `events.followNextEdition` would move the event to.",
+                        "description": "The day this distance is raced in the race's next announced or confirmed edition on or after today (that edition's date for a one-day race, a later day for a distance raced later in a race weekend), when that's a different edition from the one followed; null otherwise. The date `events.followNextEdition` would move the event to.",
                         "anyOf": [
                           {
                             "$ref": "#/$defs/__schema0"
@@ -8580,6 +8621,7 @@
                       "raceName",
                       "distanceLabel",
                       "editionDate",
+                      "raceDate",
                       "state",
                       "nextEditionDate"
                     ]
