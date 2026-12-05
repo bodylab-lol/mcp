@@ -93,7 +93,7 @@ yours to do in Orodell.
 
 | Tool | For |
 | --- | --- |
-| `get_today` | Today's (and tomorrow's) prescribed session, with heart-rate and power targets and, on runs once your critical speed is known, a pace; the reasons behind it, alternatives, readiness, and what Orodell is calling out today: a pattern in sleep or recovery readings, a new best, a note about the plan, or missing data |
+| `get_today` | Today's (and tomorrow's) prescribed session, with heart-rate and power targets and, on runs once your critical speed is known, a pace; the reasons behind it, alternatives, readiness, and what Orodell is calling out today: a pattern in sleep or recovery readings, a new best, a note about the plan, or missing data; and, when the athlete has picked another way to do today in the app, that choice beside Orodell's pick |
 | `set_today_context` | Tells Orodell how long you have today, what equipment is to hand and which sports are out, and returns the re-prescribed session. Today only. Needs `today:write` |
 | `set_equipment_place` | Says where you're training — one of the places you named in Orodell, such as your garage or a hotel gym, or what's to hand just for today — and returns the session Orodell writes for it. Needs `equipment:write` |
 | `get_week` | The next seven days as the engine projects them: detailed through tomorrow, summarised after, and shifting each morning |

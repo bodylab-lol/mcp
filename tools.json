@@ -23,7 +23,7 @@
     {
       "name": "get_today",
       "title": "Today's session",
-      "description": "The session Orodell prescribes for today and tomorrow, with the reasons behind each (citing the metric that drove it) and alternatives in other sports; what's already been done today, sessions the athlete committed to, this morning's readiness; the races and goals still to come, the event the plan is built around or today's event at any priority, and the preparation phase the run-up is in — Base, Build, Specific (often called Peak) or Taper, an emphasis recomputed each morning, not a plan; and anything the athlete told Orodell about today — being ill, sore or injured, short on time, away from their equipment or sports, or today's altitude — which the session already respects, plus any return window after a cleared one. Start here when the athlete asks what to do, whether to train or rest, why the plan says what it does, or how a race affects it. Endurance targets are heart-rate (bpm), power (W) and, on runs, pace (m/s) ranges; strength lists sets, reps, weight (kg) and reps in reserve.",
+      "description": "The session Orodell prescribes for today and tomorrow, with the reasons behind each (citing the metric behind it) and alternatives in other sports, and the athlete's choice when it isn't Orodell's pick; what's been done today, sessions they committed to, this morning's readiness; races and goals to come, the event the plan is built around or today's event at any priority, and the preparation phase the run-up is in — Base, Build, Specific (often called Peak) or Taper, an emphasis recomputed each morning, not a plan; and anything the athlete told Orodell about today — being ill, sore or injured, short on time, away from their equipment or sports, or today's altitude — which the session already respects, plus any return window after one clears. Start here when the athlete asks what to do, whether to train or rest, why the plan says what it does or how a race affects it. Endurance targets are heart-rate (bpm), power (W) and, on runs, pace (m/s) ranges; strength lists sets, reps, weight (kg) and reps in reserve.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -52,10 +52,158 @@
             "type": "boolean"
           },
           "today": {
-            "$ref": "#/$defs/__schema0"
+            "type": "object",
+            "properties": {
+              "additional": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "deload": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sessionClass": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "primary": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "alternates": {
+                "$ref": "#/$defs/__schema10"
+              },
+              "variants": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "unavailable": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "flags": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "flagItems": {
+                "$ref": "#/$defs/__schema14"
+              },
+              "rationale": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "environment": {
+                "$ref": "#/$defs/__schema16"
+              },
+              "equipmentNote": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "alsoCommitted": {
+                "$ref": "#/$defs/__schema19"
+              },
+              "alternateSports": {
+                "$ref": "#/$defs/__schema20"
+              },
+              "choice": {
+                "description": "How the athlete chose to do today, when that isn't Orodell's pick: the session they'll do instead (an alternate, another sport, a routine). Orodell's pick is still `primary`, and its reasons still apply to it; null when they haven't chosen.",
+                "default": null,
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "$ref": "#/$defs/__schema8"
+                      },
+                      "session": {
+                        "$ref": "#/$defs/__schema3"
+                      },
+                      "chosenAt": {
+                        "description": "When it was chosen. A session planned or sent today before any choice was made here counts as the choice, and carries the start of the day.",
+                        "$ref": "#/$defs/__schema21"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "session",
+                      "chosenAt"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "additional",
+              "deload",
+              "sessionClass",
+              "primary",
+              "alternates",
+              "variants",
+              "unavailable",
+              "flags",
+              "flagItems",
+              "rationale",
+              "environment",
+              "equipmentNote",
+              "alternateSports",
+              "choice"
+            ]
           },
           "tomorrow": {
-            "$ref": "#/$defs/__schema0"
+            "type": "object",
+            "properties": {
+              "additional": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "deload": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sessionClass": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "primary": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "alternates": {
+                "$ref": "#/$defs/__schema10"
+              },
+              "variants": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "unavailable": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "flags": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "flagItems": {
+                "$ref": "#/$defs/__schema14"
+              },
+              "rationale": {
+                "$ref": "#/$defs/__schema15"
+              },
+              "environment": {
+                "$ref": "#/$defs/__schema16"
+              },
+              "equipmentNote": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "alsoCommitted": {
+                "$ref": "#/$defs/__schema19"
+              },
+              "alternateSports": {
+                "$ref": "#/$defs/__schema20"
+              }
+            },
+            "required": [
+              "additional",
+              "deload",
+              "sessionClass",
+              "primary",
+              "alternates",
+              "variants",
+              "unavailable",
+              "flags",
+              "flagItems",
+              "rationale",
+              "environment",
+              "equipmentNote",
+              "alternateSports"
+            ]
           },
           "completed": {
             "type": "object",
@@ -66,7 +214,7 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "$ref": "#/$defs/__schema5"
+                      "$ref": "#/$defs/__schema9"
                     },
                     "durationS": {
                       "anyOf": [
@@ -91,7 +239,7 @@
                     "activityType": {
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema2"
+                          "$ref": "#/$defs/__schema4"
                         },
                         {
                           "type": "null"
@@ -99,7 +247,7 @@
                       ]
                     },
                     "startTime": {
-                      "$ref": "#/$defs/__schema7"
+                      "$ref": "#/$defs/__schema21"
                     }
                   },
                   "required": [
@@ -117,12 +265,12 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "$ref": "#/$defs/__schema5"
+                      "$ref": "#/$defs/__schema9"
                     },
                     "activityId": {
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema5"
+                          "$ref": "#/$defs/__schema9"
                         },
                         {
                           "type": "null"
@@ -136,7 +284,7 @@
                       }
                     },
                     "performedAt": {
-                      "$ref": "#/$defs/__schema7"
+                      "$ref": "#/$defs/__schema21"
                     },
                     "durationS": {
                       "anyOf": [
@@ -201,13 +349,13 @@
               "type": "object",
               "properties": {
                 "id": {
-                  "$ref": "#/$defs/__schema5"
+                  "$ref": "#/$defs/__schema9"
                 },
                 "name": {
                   "type": "string"
                 },
                 "sport": {
-                  "$ref": "#/$defs/__schema2"
+                  "$ref": "#/$defs/__schema4"
                 },
                 "priority": {
                   "type": "string",
@@ -218,7 +366,7 @@
                   ]
                 },
                 "eventDate": {
-                  "$ref": "#/$defs/__schema6"
+                  "$ref": "#/$defs/__schema17"
                 },
                 "daysUntil": {
                   "type": "integer"
@@ -288,13 +436,13 @@
                 "type": "object",
                 "properties": {
                   "eventId": {
-                    "$ref": "#/$defs/__schema5"
+                    "$ref": "#/$defs/__schema9"
                   },
                   "eventName": {
                     "type": "string"
                   },
                   "phase": {
-                    "$ref": "#/$defs/__schema8"
+                    "$ref": "#/$defs/__schema22"
                   },
                   "week": {
                     "description": "Which week of this phase today is in, from 1.",
@@ -305,17 +453,17 @@
                     "type": "integer"
                   },
                   "startsOn": {
-                    "$ref": "#/$defs/__schema6"
+                    "$ref": "#/$defs/__schema17"
                   },
                   "endsOn": {
                     "description": "Inclusive: the last day of this phase.",
-                    "$ref": "#/$defs/__schema6"
+                    "$ref": "#/$defs/__schema17"
                   },
                   "nextPhase": {
                     "description": "The phase after this one; null in the taper, whose successor is the event itself.",
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/__schema8"
+                        "$ref": "#/$defs/__schema22"
                       },
                       {
                         "type": "null"
@@ -325,7 +473,7 @@
                   "nextStartsOn": {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/__schema6"
+                        "$ref": "#/$defs/__schema17"
                       },
                       {
                         "type": "null"
@@ -358,7 +506,7 @@
                 "type": "object",
                 "properties": {
                   "date": {
-                    "$ref": "#/$defs/__schema6"
+                    "$ref": "#/$defs/__schema17"
                   },
                   "timeAvailableMin": {
                     "description": "Minutes available today; the prescription is shortened to fit.",
@@ -386,7 +534,7 @@
                     "description": "Sports the athlete can't do today.",
                     "type": "array",
                     "items": {
-                      "$ref": "#/$defs/__schema2"
+                      "$ref": "#/$defs/__schema4"
                     }
                   },
                   "expectedAltitude": {
@@ -442,7 +590,7 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "$ref": "#/$defs/__schema5"
+                      "$ref": "#/$defs/__schema9"
                     },
                     "kind": {
                       "description": "What was reported. Known values: illness, injury. Treat unknown values as \"other\".",
@@ -452,7 +600,7 @@
                       "description": "Illness only.",
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema9"
+                          "$ref": "#/$defs/__schema23"
                         },
                         {
                           "type": "null"
@@ -463,7 +611,7 @@
                       "description": "Injury only.",
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema10"
+                          "$ref": "#/$defs/__schema24"
                         },
                         {
                           "type": "null"
@@ -482,17 +630,17 @@
                       ]
                     },
                     "startedOn": {
-                      "$ref": "#/$defs/__schema6"
+                      "$ref": "#/$defs/__schema17"
                     },
                     "confirmedOn": {
                       "description": "The last day the athlete said it was still going.",
-                      "$ref": "#/$defs/__schema6"
+                      "$ref": "#/$defs/__schema17"
                     },
                     "clearedOn": {
                       "description": "Null while it's still going.",
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema6"
+                          "$ref": "#/$defs/__schema17"
                         },
                         {
                           "type": "null"
@@ -524,7 +672,7 @@
                   "type": "object",
                   "properties": {
                     "reportId": {
-                      "$ref": "#/$defs/__schema5"
+                      "$ref": "#/$defs/__schema9"
                     },
                     "kind": {
                       "description": "What is being returned from. Known values: illness, injury. Treat unknown values as \"other\".",
@@ -533,7 +681,7 @@
                     "severity": {
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema9"
+                          "$ref": "#/$defs/__schema23"
                         },
                         {
                           "type": "null"
@@ -543,7 +691,7 @@
                     "region": {
                       "anyOf": [
                         {
-                          "$ref": "#/$defs/__schema10"
+                          "$ref": "#/$defs/__schema24"
                         },
                         {
                           "type": "null"
@@ -583,7 +731,7 @@
           },
           "date": {
             "description": "Today on the athlete's calendar.",
-            "$ref": "#/$defs/__schema6"
+            "$ref": "#/$defs/__schema17"
           },
           "timezone": {
             "description": "The athlete's IANA time zone.",
@@ -748,10 +896,10 @@
               "type": "object",
               "properties": {
                 "id": {
-                  "$ref": "#/$defs/__schema5"
+                  "$ref": "#/$defs/__schema9"
                 },
                 "modality": {
-                  "$ref": "#/$defs/__schema2"
+                  "$ref": "#/$defs/__schema4"
                 },
                 "workoutType": {
                   "anyOf": [
@@ -917,341 +1065,25 @@
         ],
         "$defs": {
           "__schema0": {
-            "type": "object",
-            "properties": {
-              "additional": {
-                "description": "Today's main session is done; this is an optional extra.",
-                "type": "boolean"
-              },
-              "deload": {
-                "type": "boolean"
-              },
-              "sessionClass": {
-                "type": "string",
-                "enum": [
-                  "rest",
-                  "recovery",
-                  "easy",
-                  "build",
-                  "quality",
-                  "strength",
-                  "complete"
-                ]
-              },
-              "primary": {
-                "$ref": "#/$defs/__schema1"
-              },
-              "alternates": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/__schema1"
-                }
-              },
-              "variants": {
-                "description": "The same session on every other sport that could carry it today, best first.",
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/__schema1"
-                }
-              },
-              "unavailable": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "modality": {
-                      "$ref": "#/$defs/__schema2"
-                    },
-                    "reason": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "modality",
-                    "reason"
-                  ]
-                }
-              },
-              "flags": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "flagItems": {
-                "default": [],
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "key": {
-                      "description": "Stable for the condition, e.g. `strength.floor`, `load.ramp`, `plan.recovery_week_next`.",
-                      "type": "string"
-                    },
-                    "urgency": {
-                      "description": "timely: changes today. ahead: about a coming day or next week. standing: a slow structural note.",
-                      "type": "string",
-                      "enum": [
-                        "timely",
-                        "ahead",
-                        "standing"
-                      ]
-                    },
-                    "text": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "key",
-                    "urgency",
-                    "text"
-                  ]
-                }
-              },
-              "rationale": {
-                "description": "Why, citing the metric behind each call — the deciding reason first.",
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "role": {
-                      "description": "What this reason is doing. Known values: decision, phase, context. Treat unknown values as \"other\".",
-                      "type": "string"
-                    },
-                    "headline": {
-                      "description": "The claim: metric, value, threshold. One line.",
-                      "type": "string"
-                    },
-                    "detail": {
-                      "description": "The mechanism, and any citation. Null when the headline is all of it.",
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "role",
-                    "headline",
-                    "detail"
-                  ]
-                }
-              },
-              "environment": {
-                "description": "Altitude and recent heat, where either applies today; null otherwise.",
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "altitude": {
-                        "description": "Set when watt targets were lowered for altitude. Heart-rate targets never are.",
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "todayAltitudeM": {
-                                "description": "The altitude today's session is expected at, metres.",
-                                "type": "number"
-                              },
-                              "basis": {
-                                "description": "Where that came from, most trustworthy first: confirmed means the athlete confirmed it for today; recent_recordings means the last two days' recordings both started there; home is the profile's home altitude. Known values: confirmed, recent_recordings, home. Treat unknown values as \"other\".",
-                                "type": "string"
-                              },
-                              "ftpAltitudeM": {
-                                "description": "The altitude the FTP behind the watt targets was set at, metres: from rides around its date, or home.",
-                                "type": "number"
-                              },
-                              "powerFactor": {
-                                "description": "What every watt target was multiplied by: below 1, never above.",
-                                "type": "number"
-                              }
-                            },
-                            "required": [
-                              "todayAltitudeM",
-                              "basis",
-                              "ftpAltitudeM",
-                              "powerFactor"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "heat": {
-                        "description": "Set when a recent session was recorded in hot air. Nothing is known about today's weather; sessions and targets are unchanged.",
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "temperatureC": {
-                                "description": "Air temperature of the hottest session in the last few days, °C. Never a wrist reading.",
-                                "type": "number"
-                              },
-                              "recordedOn": {
-                                "$ref": "#/$defs/__schema6"
-                              },
-                              "daysAgo": {
-                                "type": "integer"
-                              },
-                              "hotDaysLast14": {
-                                "description": "Days in the last two weeks with a hot session of an hour or more.",
-                                "type": "integer"
-                              },
-                              "acclimatised": {
-                                "description": "Whether that is enough hot days for heat adaptation to be under way.",
-                                "type": "boolean"
-                              }
-                            },
-                            "required": [
-                              "temperatureC",
-                              "recordedOn",
-                              "daysAgo",
-                              "hotDaysLast14",
-                              "acclimatised"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "pace": {
-                        "description": "Set when today's pace targets differ for altitude from what the runs behind them showed, by enough to say. The size is an estimate, not a measurement of the athlete. Heart-rate targets are unchanged.",
-                        "default": null,
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "todayAltitudeM": {
-                                "description": "The altitude today's session is expected at, metres.",
-                                "type": "number"
-                              },
-                              "basis": {
-                                "description": "Where that came from, as in `altitude.basis`. Known values: confirmed, recent_recordings, home. Treat unknown values as \"other\".",
-                                "type": "string"
-                              },
-                              "effortsAltitudeM": {
-                                "description": "The median altitude of the runs the critical speed behind today's paces was worked out from, metres.",
-                                "type": "number"
-                              },
-                              "speedFactor": {
-                                "description": "Today's paces as a fraction of the paces at the runs' altitude, as speed: below 1 is slower (higher today), above 1 faster.",
-                                "type": "number"
-                              }
-                            },
-                            "required": [
-                              "todayAltitudeM",
-                              "basis",
-                              "effortsAltitudeM",
-                              "speedFactor"
-                            ]
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "altitude",
-                      "heat",
-                      "pace"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "equipmentNote": {
-                "description": "What to say beside the targets about the kit this was written for — a place that isn't home, or a pattern the kit can't fill. Null when there's nothing to say.",
-                "default": null,
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "placeName": {
-                        "description": "The equipment place this session was written for, when it isn't the athlete's home one; null when it is.",
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "justForToday": {
-                        "description": "Whether that kit is the one-off the athlete set for today, which expires on its own tonight. It has no name, so placeName is null and this says which kind of null it is — a client still draws the line, because the line is how the athlete changes it.",
-                        "default": false,
-                        "type": "boolean"
-                      },
-                      "gaps": {
-                        "description": "Patterns the athlete's kit could not fill, in reading order. Empty when the session is whole, in which case placeName is what the note is for.",
-                        "type": "array",
-                        "items": {
-                          "type": "object",
-                          "properties": {
-                            "pattern": {
-                              "description": "A movement pattern the session has none of, in the athlete's words: \"vertical pull\".",
-                              "type": "string"
-                            },
-                            "wouldAdd": {
-                              "description": "Items that would each restore the pattern, best first. Never empty.",
-                              "type": "array",
-                              "items": {
-                                "description": "An item that would, on its own, put the pattern back — best first. Known values: barbell, rack, bench, dumbbells, kettlebells, pull_up_bar, low_bar, bands, step, machines. Treat unknown values as \"other\".",
-                                "type": "string"
-                              }
-                            }
-                          },
-                          "required": [
-                            "pattern",
-                            "wouldAdd"
-                          ]
-                        }
-                      }
-                    },
-                    "required": [
-                      "placeName",
-                      "justForToday",
-                      "gaps"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "alsoCommitted": {
-                "description": "Other sessions the athlete (or an app they connected) put on this date, beside `primary`: a strength routine after a club ride, a second ride, a morning and an evening routine. Each is done as well as `primary`, not instead of it, and none is cut by a taper or a recovery week. Absent when the date holds one committed session or none.",
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/__schema1"
-                }
-              }
-            },
-            "required": [
-              "additional",
-              "deload",
-              "sessionClass",
-              "primary",
-              "alternates",
-              "variants",
-              "unavailable",
-              "flags",
-              "flagItems",
-              "rationale",
-              "environment",
-              "equipmentNote"
-            ]
+            "description": "Today's main session is done; this is an optional extra.",
+            "type": "boolean"
           },
           "__schema1": {
+            "type": "boolean"
+          },
+          "__schema2": {
+            "type": "string",
+            "enum": [
+              "rest",
+              "recovery",
+              "easy",
+              "build",
+              "quality",
+              "strength",
+              "complete"
+            ]
+          },
+          "__schema3": {
             "description": "One prescribed session. `kind` is the discriminator; new kinds are a breaking change.",
             "anyOf": [
               {
@@ -1262,7 +1094,7 @@
                     "const": "endurance"
                   },
                   "modality": {
-                    "$ref": "#/$defs/__schema2"
+                    "$ref": "#/$defs/__schema4"
                   },
                   "durationMin": {
                     "type": "number"
@@ -1350,12 +1182,12 @@
                           "minimum": 1
                         },
                         "work": {
-                          "$ref": "#/$defs/__schema3"
+                          "$ref": "#/$defs/__schema5"
                         },
                         "recovery": {
                           "anyOf": [
                             {
-                              "$ref": "#/$defs/__schema3"
+                              "$ref": "#/$defs/__schema5"
                             },
                             {
                               "type": "null"
@@ -1401,7 +1233,10 @@
                     "type": "string"
                   },
                   "tradeoff": {
-                    "$ref": "#/$defs/__schema4"
+                    "$ref": "#/$defs/__schema6"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema7"
                   }
                 },
                 "required": [
@@ -1441,7 +1276,7 @@
                       "type": "object",
                       "properties": {
                         "exerciseId": {
-                          "$ref": "#/$defs/__schema5"
+                          "$ref": "#/$defs/__schema9"
                         },
                         "name": {
                           "type": "string"
@@ -1634,7 +1469,7 @@
                     "type": "string"
                   },
                   "tradeoff": {
-                    "$ref": "#/$defs/__schema4"
+                    "$ref": "#/$defs/__schema6"
                   },
                   "routine": {
                     "description": "The routine this session is. Absent or null for one of Orodell's own; `template` is \"routine\" when it's set.",
@@ -1644,7 +1479,7 @@
                         "properties": {
                           "id": {
                             "description": "The routine, as `GET /strength-routines` lists it and `POST /strength-sessions` takes it as `routineId`.",
-                            "$ref": "#/$defs/__schema5"
+                            "$ref": "#/$defs/__schema9"
                           },
                           "name": {
                             "description": "What the routine was called: \"Upper day\".",
@@ -1680,6 +1515,9 @@
                   "official": {
                     "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema7"
                   }
                 },
                 "required": [
@@ -1702,7 +1540,10 @@
                     "type": "string"
                   },
                   "tradeoff": {
-                    "$ref": "#/$defs/__schema4"
+                    "$ref": "#/$defs/__schema6"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema7"
                   }
                 },
                 "required": [
@@ -1713,11 +1554,11 @@
               }
             ]
           },
-          "__schema2": {
+          "__schema4": {
             "description": "Sport, from the engine's vocabulary (packages/engine/src/sports.ts), e.g. road_biking, running, hiking, strength_training. Known values: road_biking, running, hiking, strength_training, other. Treat unknown values as \"other\".",
             "type": "string"
           },
-          "__schema3": {
+          "__schema5": {
             "type": "object",
             "properties": {
               "minutes": {
@@ -1803,7 +1644,7 @@
               "speedHighMs"
             ]
           },
-          "__schema4": {
+          "__schema6": {
             "description": "What choosing this instead of today's session costs or gains, one sentence. Set only on alternates; null on the prescribed session and on variants.",
             "anyOf": [
               {
@@ -1814,31 +1655,387 @@
               }
             ]
           },
-          "__schema5": {
+          "__schema7": {
+            "description": "Send this to PUT /training/today-choice to do today this way. Set by the server on today's offers only (the primary, variants, otherSports, alternates and alternateSports), and only when the recommendation was asked for with the default `days` (120), the window a choice is made against; absent or null everywhere else, including tomorrow.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema8"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "__schema8": {
+            "description": "A way to do today, named by the session and never by a position. sport:<sport> is Orodell's pick on a sport (its own sport for the pick itself); alt:<workout>:<sport> an endurance alternate on its own sport, and alt:<workout>:<alternate's sport>:<sport> that alternate on another sport (<workout> is the workout's id, or zone<N> for a steady session); alt:strength the suggested lift, which is also the pick's key on a day of Orodell's own lift (a routine on today's calendar is the pick as routine:<id>); alt:rest a day off; routine:<id> a routine, by the id the routine picker lists (official_a, official_b, official_foundation, a saved routine, today's dated routine); empty (or routine:empty) an empty session. Send back a session's choiceKey rather than building one; the routines, which aren't listed on the day, are the one exception. Known values: sport, alt, routine, empty. Treat unknown values as \"other\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "__schema9": {
             "description": "Opaque identifier.",
             "type": "string",
             "minLength": 1,
             "maxLength": 64
           },
-          "__schema6": {
+          "__schema10": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            }
+          },
+          "__schema11": {
+            "description": "The same session on every other sport that could carry it today, best first.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            }
+          },
+          "__schema12": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "modality": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "modality",
+                "reason"
+              ]
+            }
+          },
+          "__schema13": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "__schema14": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "description": "Stable for the condition, e.g. `strength.floor`, `load.ramp`, `plan.recovery_week_next`.",
+                  "type": "string"
+                },
+                "urgency": {
+                  "description": "timely: changes today. ahead: about a coming day or next week. standing: a slow structural note.",
+                  "type": "string",
+                  "enum": [
+                    "timely",
+                    "ahead",
+                    "standing"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "urgency",
+                "text"
+              ]
+            }
+          },
+          "__schema15": {
+            "description": "Why, citing the metric behind each call — the deciding reason first.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "description": "What this reason is doing. Known values: decision, phase, context. Treat unknown values as \"other\".",
+                  "type": "string"
+                },
+                "headline": {
+                  "description": "The claim: metric, value, threshold. One line.",
+                  "type": "string"
+                },
+                "detail": {
+                  "description": "The mechanism, and any citation. Null when the headline is all of it.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "role",
+                "headline",
+                "detail"
+              ]
+            }
+          },
+          "__schema16": {
+            "description": "Altitude and recent heat, where either applies today; null otherwise.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "altitude": {
+                    "description": "Set when watt targets were lowered for altitude. Heart-rate targets never are.",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "todayAltitudeM": {
+                            "description": "The altitude today's session is expected at, metres.",
+                            "type": "number"
+                          },
+                          "basis": {
+                            "description": "Where that came from, most trustworthy first: confirmed means the athlete confirmed it for today; recent_recordings means the last two days' recordings both started there; home is the profile's home altitude. Known values: confirmed, recent_recordings, home. Treat unknown values as \"other\".",
+                            "type": "string"
+                          },
+                          "ftpAltitudeM": {
+                            "description": "The altitude the FTP behind the watt targets was set at, metres: from rides around its date, or home.",
+                            "type": "number"
+                          },
+                          "powerFactor": {
+                            "description": "What every watt target was multiplied by: below 1, never above.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "todayAltitudeM",
+                          "basis",
+                          "ftpAltitudeM",
+                          "powerFactor"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "heat": {
+                    "description": "Set when a recent session was recorded in hot air. Nothing is known about today's weather; sessions and targets are unchanged.",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "temperatureC": {
+                            "description": "Air temperature of the hottest session in the last few days, °C. Never a wrist reading.",
+                            "type": "number"
+                          },
+                          "recordedOn": {
+                            "$ref": "#/$defs/__schema17"
+                          },
+                          "daysAgo": {
+                            "type": "integer"
+                          },
+                          "hotDaysLast14": {
+                            "description": "Days in the last two weeks with a hot session of an hour or more.",
+                            "type": "integer"
+                          },
+                          "acclimatised": {
+                            "description": "Whether that is enough hot days for heat adaptation to be under way.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "temperatureC",
+                          "recordedOn",
+                          "daysAgo",
+                          "hotDaysLast14",
+                          "acclimatised"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "pace": {
+                    "description": "Set when today's pace targets differ for altitude from what the runs behind them showed, by enough to say. The size is an estimate, not a measurement of the athlete. Heart-rate targets are unchanged.",
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "todayAltitudeM": {
+                            "description": "The altitude today's session is expected at, metres.",
+                            "type": "number"
+                          },
+                          "basis": {
+                            "description": "Where that came from, as in `altitude.basis`. Known values: confirmed, recent_recordings, home. Treat unknown values as \"other\".",
+                            "type": "string"
+                          },
+                          "effortsAltitudeM": {
+                            "description": "The median altitude of the runs the critical speed behind today's paces was worked out from, metres.",
+                            "type": "number"
+                          },
+                          "speedFactor": {
+                            "description": "Today's paces as a fraction of the paces at the runs' altitude, as speed: below 1 is slower (higher today), above 1 faster.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "todayAltitudeM",
+                          "basis",
+                          "effortsAltitudeM",
+                          "speedFactor"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "altitude",
+                  "heat",
+                  "pace"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "__schema17": {
             "description": "A day on the athlete's own calendar: YYYY-MM-DD, no time zone.",
             "type": "string",
             "format": "date"
           },
-          "__schema7": {
+          "__schema18": {
+            "description": "What to say beside the targets about the kit this was written for — a place that isn't home, or a pattern the kit can't fill. Null when there's nothing to say.",
+            "default": null,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "placeName": {
+                    "description": "The equipment place this session was written for, when it isn't the athlete's home one; null when it is.",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "justForToday": {
+                    "description": "Whether that kit is the one-off the athlete set for today, which expires on its own tonight. It has no name, so placeName is null and this says which kind of null it is — a client still draws the line, because the line is how the athlete changes it.",
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "gaps": {
+                    "description": "Patterns the athlete's kit could not fill, in reading order. Empty when the session is whole, in which case placeName is what the note is for.",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "description": "A movement pattern the session has none of, in the athlete's words: \"vertical pull\".",
+                          "type": "string"
+                        },
+                        "wouldAdd": {
+                          "description": "Items that would each restore the pattern, best first. Never empty.",
+                          "type": "array",
+                          "items": {
+                            "description": "An item that would, on its own, put the pattern back — best first. Known values: barbell, rack, bench, dumbbells, kettlebells, pull_up_bar, low_bar, bands, step, machines. Treat unknown values as \"other\".",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "pattern",
+                        "wouldAdd"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "placeName",
+                  "justForToday",
+                  "gaps"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "__schema19": {
+            "description": "Other sessions the athlete (or an app they connected) put on this date, beside `primary`: a strength routine after a club ride, a second ride, a morning and an evening routine. Each is done as well as `primary`, not instead of it, and none is cut by a taper or a recovery week. Absent when the date holds one committed session or none.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            }
+          },
+          "__schema20": {
+            "description": "On a lifting day, each endurance alternate's other sports, by the alternate's choiceKey. Empty on other days.",
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "description": "The alternate these sports are for, by its own choiceKey.",
+                  "$ref": "#/$defs/__schema8"
+                },
+                "variants": {
+                  "description": "The alternate on every other sport that could carry it, best first.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema3"
+                  }
+                },
+                "unavailable": {
+                  "description": "Sports a rule ruled out for this alternate, with the rule's words.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "modality": {
+                        "$ref": "#/$defs/__schema4"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "modality",
+                      "reason"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "variants",
+                "unavailable"
+              ]
+            }
+          },
+          "__schema21": {
             "description": "An instant: ISO-8601 with offset, e.g. 2026-09-13T06:30:00Z.",
             "type": "string",
             "format": "date-time"
           },
-          "__schema8": {
+          "__schema22": {
             "description": "Which part of the run-up to an A event a day sits in. An emphasis worked out each morning from the event's date, not a stored plan. Known values: base, build, specific, taper. Treat unknown values as \"other\".",
             "type": "string"
           },
-          "__schema9": {
+          "__schema23": {
             "description": "mild: symptoms above the neck only (runny or blocked nose, sneezing, sore throat). systemic: fever, chest symptoms, body aches or feeling generally unwell. The split is a widely used convention, not an evidence-based threshold. Known values: mild, systemic. Treat unknown values as \"other\".",
             "type": "string"
           },
-          "__schema10": {
+          "__schema24": {
             "description": "Where it hurts, coarsely: foot_ankle (foot or ankle), lower_leg (shin, calf or Achilles), knee, hip_thigh, lower_back, neck_upper_back, shoulder, arm_hand (elbow, wrist or hand). Known values: foot_ankle, lower_leg, knee, hip_thigh, lower_back, neck_upper_back, shoulder, arm_hand. Treat unknown values as \"other\".",
             "type": "string"
           }
@@ -2472,6 +2669,51 @@
                 "items": {
                   "$ref": "#/$defs/__schema5"
                 }
+              },
+              "alternateSports": {
+                "description": "On a lifting day, each endurance alternate's other sports, by the alternate's choiceKey. Empty on other days.",
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "description": "The alternate these sports are for, by its own choiceKey.",
+                      "$ref": "#/$defs/__schema9"
+                    },
+                    "variants": {
+                      "description": "The alternate on every other sport that could carry it, best first.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/__schema5"
+                      }
+                    },
+                    "unavailable": {
+                      "description": "Sports a rule ruled out for this alternate, with the rule's words.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "modality": {
+                            "$ref": "#/$defs/__schema1"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "modality",
+                          "reason"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "variants",
+                    "unavailable"
+                  ]
+                }
               }
             },
             "required": [
@@ -2486,7 +2728,8 @@
               "flagItems",
               "rationale",
               "environment",
-              "equipmentNote"
+              "equipmentNote",
+              "alternateSports"
             ]
           },
           "todayIsDone": {
@@ -2676,6 +2919,9 @@
                   },
                   "tradeoff": {
                     "$ref": "#/$defs/__schema7"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema8"
                   }
                 },
                 "required": [
@@ -2954,6 +3200,9 @@
                   "official": {
                     "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema8"
                   }
                 },
                 "required": [
@@ -2977,6 +3226,9 @@
                   },
                   "tradeoff": {
                     "$ref": "#/$defs/__schema7"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema8"
                   }
                 },
                 "required": [
@@ -3083,6 +3335,23 @@
                 "type": "null"
               }
             ]
+          },
+          "__schema8": {
+            "description": "Send this to PUT /training/today-choice to do today this way. Set by the server on today's offers only (the primary, variants, otherSports, alternates and alternateSports), and only when the recommendation was asked for with the default `days` (120), the window a choice is made against; absent or null everywhere else, including tomorrow.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema9"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "__schema9": {
+            "description": "A way to do today, named by the session and never by a position. sport:<sport> is Orodell's pick on a sport (its own sport for the pick itself); alt:<workout>:<sport> an endurance alternate on its own sport, and alt:<workout>:<alternate's sport>:<sport> that alternate on another sport (<workout> is the workout's id, or zone<N> for a steady session); alt:strength the suggested lift, which is also the pick's key on a day of Orodell's own lift (a routine on today's calendar is the pick as routine:<id>); alt:rest a day off; routine:<id> a routine, by the id the routine picker lists (official_a, official_b, official_foundation, a saved routine, today's dated routine); empty (or routine:empty) an empty session. Send back a session's choiceKey rather than building one; the routines, which aren't listed on the day, are the one exception. Known values: sport, alt, routine, empty. Treat unknown values as \"other\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       }
@@ -3500,6 +3769,51 @@
                 "items": {
                   "$ref": "#/$defs/__schema3"
                 }
+              },
+              "alternateSports": {
+                "description": "On a lifting day, each endurance alternate's other sports, by the alternate's choiceKey. Empty on other days.",
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "description": "The alternate these sports are for, by its own choiceKey.",
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "variants": {
+                      "description": "The alternate on every other sport that could carry it, best first.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/__schema3"
+                      }
+                    },
+                    "unavailable": {
+                      "description": "Sports a rule ruled out for this alternate, with the rule's words.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "modality": {
+                            "$ref": "#/$defs/__schema4"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "modality",
+                          "reason"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "variants",
+                    "unavailable"
+                  ]
+                }
               }
             },
             "required": [
@@ -3514,7 +3828,8 @@
               "flagItems",
               "rationale",
               "environment",
-              "equipmentNote"
+              "equipmentNote",
+              "alternateSports"
             ]
           },
           "todayIsDone": {
@@ -3777,6 +4092,9 @@
                   },
                   "tradeoff": {
                     "$ref": "#/$defs/__schema6"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema7"
                   }
                 },
                 "required": [
@@ -4055,6 +4373,9 @@
                   "official": {
                     "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema7"
                   }
                 },
                 "required": [
@@ -4078,6 +4399,9 @@
                   },
                   "tradeoff": {
                     "$ref": "#/$defs/__schema6"
+                  },
+                  "choiceKey": {
+                    "$ref": "#/$defs/__schema7"
                   }
                 },
                 "required": [
@@ -4188,6 +4512,23 @@
                 "type": "null"
               }
             ]
+          },
+          "__schema7": {
+            "description": "Send this to PUT /training/today-choice to do today this way. Set by the server on today's offers only (the primary, variants, otherSports, alternates and alternateSports), and only when the recommendation was asked for with the default `days` (120), the window a choice is made against; absent or null everywhere else, including tomorrow.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema8"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "__schema8": {
+            "description": "A way to do today, named by the session and never by a position. sport:<sport> is Orodell's pick on a sport (its own sport for the pick itself); alt:<workout>:<sport> an endurance alternate on its own sport, and alt:<workout>:<alternate's sport>:<sport> that alternate on another sport (<workout> is the workout's id, or zone<N> for a steady session); alt:strength the suggested lift, which is also the pick's key on a day of Orodell's own lift (a routine on today's calendar is the pick as routine:<id>); alt:rest a day off; routine:<id> a routine, by the id the routine picker lists (official_a, official_b, official_foundation, a saved routine, today's dated routine); empty (or routine:empty) an empty session. Send back a session's choiceKey rather than building one; the routines, which aren't listed on the day, are the one exception. Known values: sport, alt, routine, empty. Treat unknown values as \"other\".",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       }
@@ -4447,6 +4788,66 @@
                   "anyOf": [
                     {
                       "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "chosen": {
+                  "description": "On today's day of `recommendation`'s week only, how the athlete chose to do it, when it isn't Orodell's pick. Absent or null otherwise. Every other field of the day, its load estimate included, stays Orodell's pick.",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "endurance",
+                            "strength",
+                            "rest"
+                          ]
+                        },
+                        "modality": {
+                          "description": "The sport, for an endurance session.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema1"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "workoutName": {
+                          "description": "The workout's name, as `workoutName`; a strength session's title.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "durationMin": {
+                          "description": "Null on a rest day.",
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "modality",
+                        "workoutName",
+                        "durationMin"
+                      ]
                     },
                     {
                       "type": "null"
@@ -5102,6 +5503,66 @@
                       "type": "null"
                     }
                   ]
+                },
+                "chosen": {
+                  "description": "On today's day of `recommendation`'s week only, how the athlete chose to do it, when it isn't Orodell's pick. Absent or null otherwise. Every other field of the day, its load estimate included, stays Orodell's pick.",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "endurance",
+                            "strength",
+                            "rest"
+                          ]
+                        },
+                        "modality": {
+                          "description": "The sport, for an endurance session.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema1"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "workoutName": {
+                          "description": "The workout's name, as `workoutName`; a strength session's title.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "durationMin": {
+                          "description": "Null on a rest day.",
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "modality",
+                        "workoutName",
+                        "durationMin"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -5517,6 +5978,66 @@
                     "anyOf": [
                       {
                         "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "chosen": {
+                    "description": "On today's day of `recommendation`'s week only, how the athlete chose to do it, when it isn't Orodell's pick. Absent or null otherwise. Every other field of the day, its load estimate included, stays Orodell's pick.",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "endurance",
+                              "strength",
+                              "rest"
+                            ]
+                          },
+                          "modality": {
+                            "description": "The sport, for an endurance session.",
+                            "anyOf": [
+                              {
+                                "$ref": "#/$defs/__schema2"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "workoutName": {
+                            "description": "The workout's name, as `workoutName`; a strength session's title.",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "durationMin": {
+                            "description": "Null on a rest day.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "modality",
+                          "workoutName",
+                          "durationMin"
+                        ]
                       },
                       {
                         "type": "null"
@@ -6268,6 +6789,66 @@
                       "type": "null"
                     }
                   ]
+                },
+                "chosen": {
+                  "description": "On today's day of `recommendation`'s week only, how the athlete chose to do it, when it isn't Orodell's pick. Absent or null otherwise. Every other field of the day, its load estimate included, stays Orodell's pick.",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "endurance",
+                            "strength",
+                            "rest"
+                          ]
+                        },
+                        "modality": {
+                          "description": "The sport, for an endurance session.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema2"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "workoutName": {
+                          "description": "The workout's name, as `workoutName`; a strength session's title.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "durationMin": {
+                          "description": "Null on a rest day.",
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "modality",
+                        "workoutName",
+                        "durationMin"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -6559,6 +7140,20 @@
                   "official": {
                     "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
+                  },
+                  "choiceKey": {
+                    "description": "Send this to PUT /training/today-choice to do today this way. Set by the server on today's offers only (the primary, variants, otherSports, alternates and alternateSports), and only when the recommendation was asked for with the default `days` (120), the window a choice is made against; absent or null everywhere else, including tomorrow.",
+                    "anyOf": [
+                      {
+                        "description": "A way to do today, named by the session and never by a position. sport:<sport> is Orodell's pick on a sport (its own sport for the pick itself); alt:<workout>:<sport> an endurance alternate on its own sport, and alt:<workout>:<alternate's sport>:<sport> that alternate on another sport (<workout> is the workout's id, or zone<N> for a steady session); alt:strength the suggested lift, which is also the pick's key on a day of Orodell's own lift (a routine on today's calendar is the pick as routine:<id>); alt:rest a day off; routine:<id> a routine, by the id the routine picker lists (official_a, official_b, official_foundation, a saved routine, today's dated routine); empty (or routine:empty) an empty session. Send back a session's choiceKey rather than building one; the routines, which aren't listed on the day, are the one exception. Known values: sport, alt, routine, empty. Treat unknown values as \"other\".",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -7413,6 +8008,66 @@
                     "anyOf": [
                       {
                         "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "chosen": {
+                    "description": "On today's day of `recommendation`'s week only, how the athlete chose to do it, when it isn't Orodell's pick. Absent or null otherwise. Every other field of the day, its load estimate included, stays Orodell's pick.",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "endurance",
+                              "strength",
+                              "rest"
+                            ]
+                          },
+                          "modality": {
+                            "description": "The sport, for an endurance session.",
+                            "anyOf": [
+                              {
+                                "$ref": "#/$defs/__schema2"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "workoutName": {
+                            "description": "The workout's name, as `workoutName`; a strength session's title.",
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "durationMin": {
+                            "description": "Null on a rest day.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "modality",
+                          "workoutName",
+                          "durationMin"
+                        ]
                       },
                       {
                         "type": "null"
@@ -11798,6 +12453,20 @@
                   "official": {
                     "description": "An Orodell Official routine: Orodell's own program, read-only, which may be duplicated. False for a routine the athlete or an app wrote. Absent from a server that predates it.",
                     "type": "boolean"
+                  },
+                  "choiceKey": {
+                    "description": "Send this to PUT /training/today-choice to do today this way. Set by the server on today's offers only (the primary, variants, otherSports, alternates and alternateSports), and only when the recommendation was asked for with the default `days` (120), the window a choice is made against; absent or null everywhere else, including tomorrow.",
+                    "anyOf": [
+                      {
+                        "description": "A way to do today, named by the session and never by a position. sport:<sport> is Orodell's pick on a sport (its own sport for the pick itself); alt:<workout>:<sport> an endurance alternate on its own sport, and alt:<workout>:<alternate's sport>:<sport> that alternate on another sport (<workout> is the workout's id, or zone<N> for a steady session); alt:strength the suggested lift, which is also the pick's key on a day of Orodell's own lift (a routine on today's calendar is the pick as routine:<id>); alt:rest a day off; routine:<id> a routine, by the id the routine picker lists (official_a, official_b, official_foundation, a saved routine, today's dated routine); empty (or routine:empty) an empty session. Send back a session's choiceKey rather than building one; the routines, which aren't listed on the day, are the one exception. Known values: sport, alt, routine, empty. Treat unknown values as \"other\".",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
