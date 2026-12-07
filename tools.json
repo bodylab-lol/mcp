@@ -524,6 +524,17 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "weeksToGo": {
+                    "description": "Whole weeks left to the event, rounded, never below 1 — set only while the athlete hasn't yet trained through a whole Monday-to-Sunday week of this run-up (a new account, with no longer history synced). `week` counts back from race day, so on an account's first morning it numbers weeks they never trained; say the phase and the weeks to go instead (\"Base · 19 weeks to go\"), not the week number. Null once a week is behind them, when `week` of `weeks` is the line, and in the taper.",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -535,7 +546,8 @@
                   "startsOn",
                   "endsOn",
                   "nextPhase",
-                  "nextStartsOn"
+                  "nextStartsOn",
+                  "weeksToGo"
                 ]
               },
               {
@@ -4581,7 +4593,7 @@
     {
       "name": "get_week",
       "title": "The week ahead",
-      "description": "A projection of the next seven days, today first: for each day the kind of session (rest, easy, long/build, quality, strength), the sport and roughly how long, which day is the long one, when strength follows a session, planned volume cuts, and whether a taper, event day, post-event recovery or recovery week shapes it, with any illness or injury it assumes is still active. Each day carries its preparation phase too (Base, Build, Specific — often called Peak — or Taper): an emphasis recomputed each morning from the A event's date, not a plan. Today and tomorrow match get_today; later days are outlines with no targets. It is not a plan: each day is decided that morning from how training and recovery actually went, so always pass on the `note` and the assumptions. Use for 'what does my week look like', 'when's my long day', or planning around rest days and a race.",
+      "description": "A projection of the next seven days, today first: for each day the kind of session (rest, easy, long/build, quality, strength), the sport and roughly how long, which day is the long one, when strength follows a session or an easy session follows a lift (with its sport and length), planned volume cuts, and whether a taper, event day, post-event recovery or recovery week shapes it, with any illness or injury it assumes is still active. Each day carries its preparation phase too (Base, Build, Specific — often called Peak — or Taper): an emphasis recomputed each morning from the A event's date, not a plan. Today and tomorrow match get_today; later days are outlines with no targets. It is not a plan: each day is decided that morning from how training and recovery actually went, so always pass on the `note` and the assumptions. Use for 'what does my week look like', 'when's my long day', or planning around rest days and a race.",
       "scope": "training:read",
       "readOnly": true,
       "annotations": {
@@ -4736,6 +4748,24 @@
                 "strengthAfter": {
                   "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                   "type": "boolean"
+                },
+                "enduranceAfter": {
+                  "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
+                  "type": "object",
+                  "properties": {
+                    "modality": {
+                      "description": "The sport of the easy session.",
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "durationMin": {
+                      "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "modality",
+                    "durationMin"
+                  ]
                 },
                 "deload": {
                   "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -5092,6 +5122,17 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "weeksToGo": {
+                    "description": "Whole weeks left to the event, rounded, never below 1 — set only while the athlete hasn't yet trained through a whole Monday-to-Sunday week of this run-up (a new account, with no longer history synced). `week` counts back from race day, so on an account's first morning it numbers weeks they never trained; say the phase and the weeks to go instead (\"Base · 19 weeks to go\"), not the week number. Null once a week is behind them, when `week` of `weeks` is the line, and in the taper.",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -5103,7 +5144,8 @@
                   "startsOn",
                   "endsOn",
                   "nextPhase",
-                  "nextStartsOn"
+                  "nextStartsOn",
+                  "weeksToGo"
                 ]
               },
               {
@@ -5490,6 +5532,24 @@
                 "strengthAfter": {
                   "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                   "type": "boolean"
+                },
+                "enduranceAfter": {
+                  "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
+                  "type": "object",
+                  "properties": {
+                    "modality": {
+                      "description": "The sport of the easy session.",
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "durationMin": {
+                      "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "modality",
+                    "durationMin"
+                  ]
                 },
                 "deload": {
                   "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -6015,6 +6075,24 @@
                   "strengthAfter": {
                     "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                     "type": "boolean"
+                  },
+                  "enduranceAfter": {
+                    "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
+                    "type": "object",
+                    "properties": {
+                      "modality": {
+                        "description": "The sport of the easy session.",
+                        "$ref": "#/$defs/__schema2"
+                      },
+                      "durationMin": {
+                        "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "modality",
+                      "durationMin"
+                    ]
                   },
                   "deload": {
                     "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -6866,6 +6944,24 @@
                 "strengthAfter": {
                   "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                   "type": "boolean"
+                },
+                "enduranceAfter": {
+                  "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
+                  "type": "object",
+                  "properties": {
+                    "modality": {
+                      "description": "The sport of the easy session.",
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    "durationMin": {
+                      "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "modality",
+                    "durationMin"
+                  ]
                 },
                 "deload": {
                   "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -8193,6 +8289,24 @@
                   "strengthAfter": {
                     "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                     "type": "boolean"
+                  },
+                  "enduranceAfter": {
+                    "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
+                    "type": "object",
+                    "properties": {
+                      "modality": {
+                        "description": "The sport of the easy session.",
+                        "$ref": "#/$defs/__schema2"
+                      },
+                      "durationMin": {
+                        "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "modality",
+                      "durationMin"
+                    ]
                   },
                   "deload": {
                     "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -10137,6 +10251,17 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "weeksToGo": {
+                    "description": "Whole weeks left to the event, rounded, never below 1 — set only while the athlete hasn't yet trained through a whole Monday-to-Sunday week of this run-up (a new account, with no longer history synced). `week` counts back from race day, so on an account's first morning it numbers weeks they never trained; say the phase and the weeks to go instead (\"Base · 19 weeks to go\"), not the week number. Null once a week is behind them, when `week` of `weeks` is the line, and in the taper.",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -10148,7 +10273,8 @@
                   "startsOn",
                   "endsOn",
                   "nextPhase",
-                  "nextStartsOn"
+                  "nextStartsOn",
+                  "weeksToGo"
                 ]
               },
               {
