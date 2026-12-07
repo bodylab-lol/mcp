@@ -377,7 +377,12 @@
                     {
                       "type": "object",
                       "properties": {
+                        "name": {
+                          "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+                          "type": "string"
+                        },
                         "raceName": {
+                          "description": "The race's own name, without the distance. Use `name` when naming it to the athlete.",
                           "type": "string"
                         },
                         "distanceLabel": {
@@ -402,6 +407,7 @@
                         }
                       },
                       "required": [
+                        "name",
                         "raceName",
                         "distanceLabel",
                         "editionDate",
@@ -4821,7 +4827,12 @@
                           {
                             "type": "object",
                             "properties": {
+                              "name": {
+                                "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+                                "type": "string"
+                              },
                               "raceName": {
+                                "description": "The race's own name, without the distance. Use `name` when naming it to the athlete.",
                                 "type": "string"
                               },
                               "distanceLabel": {
@@ -4846,6 +4857,7 @@
                               }
                             },
                             "required": [
+                              "name",
                               "raceName",
                               "distanceLabel",
                               "editionDate",
@@ -5606,7 +5618,12 @@
                           {
                             "type": "object",
                             "properties": {
+                              "name": {
+                                "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+                                "type": "string"
+                              },
                               "raceName": {
+                                "description": "The race's own name, without the distance. Use `name` when naming it to the athlete.",
                                 "type": "string"
                               },
                               "distanceLabel": {
@@ -5631,6 +5648,7 @@
                               }
                             },
                             "required": [
+                              "name",
                               "raceName",
                               "distanceLabel",
                               "editionDate",
@@ -6149,7 +6167,12 @@
                             {
                               "type": "object",
                               "properties": {
+                                "name": {
+                                  "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+                                  "type": "string"
+                                },
                                 "raceName": {
+                                  "description": "The race's own name, without the distance. Use `name` when naming it to the athlete.",
                                   "type": "string"
                                 },
                                 "distanceLabel": {
@@ -6174,6 +6197,7 @@
                                 }
                               },
                               "required": [
+                                "name",
                                 "raceName",
                                 "distanceLabel",
                                 "editionDate",
@@ -7018,7 +7042,12 @@
                           {
                             "type": "object",
                             "properties": {
+                              "name": {
+                                "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+                                "type": "string"
+                              },
                               "raceName": {
+                                "description": "The race's own name, without the distance. Use `name` when naming it to the athlete.",
                                 "type": "string"
                               },
                               "distanceLabel": {
@@ -7043,6 +7072,7 @@
                               }
                             },
                             "required": [
+                              "name",
                               "raceName",
                               "distanceLabel",
                               "editionDate",
@@ -8114,6 +8144,9 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "name": {
+                        "$ref": "#/$defs/__schema7"
                       }
                     },
                     "required": [
@@ -8124,7 +8157,8 @@
                       "editionDate",
                       "raceDate",
                       "state",
-                      "nextEditionDate"
+                      "nextEditionDate",
+                      "name"
                     ]
                   },
                   {
@@ -8133,10 +8167,10 @@
                 ]
               },
               "createdAt": {
-                "$ref": "#/$defs/__schema7"
+                "$ref": "#/$defs/__schema8"
               },
               "updatedAt": {
-                "$ref": "#/$defs/__schema7"
+                "$ref": "#/$defs/__schema8"
               }
             },
             "required": [
@@ -8363,7 +8397,11 @@
                             {
                               "type": "object",
                               "properties": {
+                                "name": {
+                                  "$ref": "#/$defs/__schema7"
+                                },
                                 "raceName": {
+                                  "description": "The race's own name, without the distance. Use `name` when naming it to the athlete.",
                                   "type": "string"
                                 },
                                 "distanceLabel": {
@@ -8384,6 +8422,7 @@
                                 }
                               },
                               "required": [
+                                "name",
                                 "raceName",
                                 "distanceLabel",
                                 "editionDate",
@@ -8582,6 +8621,10 @@
             "type": "string"
           },
           "__schema7": {
+            "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+            "type": "string"
+          },
+          "__schema8": {
             "description": "An instant: ISO-8601 with offset, e.g. 2026-09-13T06:30:00Z.",
             "type": "string",
             "format": "date-time"
@@ -8727,6 +8770,10 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "name": {
+                        "description": "What to call the race, as Orodell shows it: the race's name alone when that already says the distance (\"California International Marathon\"), otherwise the name and the distance (\"Ridgeline Gravel · 100 mi\").",
+                        "type": "string"
                       }
                     },
                     "required": [
@@ -8737,7 +8784,8 @@
                       "editionDate",
                       "raceDate",
                       "state",
-                      "nextEditionDate"
+                      "nextEditionDate",
+                      "name"
                     ]
                   },
                   {
@@ -9755,7 +9803,7 @@
                 "type": "number"
               },
               "acwr": {
-                "description": "Acute:chronic ratio; null until there's enough chronic load to divide by.",
+                "description": "Acute:chronic ratio; null until there are 28 days of the athlete's training with enough load in them to divide by.",
                 "anyOf": [
                   {
                     "type": "number"
