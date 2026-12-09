@@ -880,6 +880,28 @@
                         }
                       ]
                     },
+                    "usual": {
+                      "description": "The athlete's usual for this signal, in the reading's own units: the baseline `z` was judged against. HRV's (`hrv`, `hrvSdnn`) is the geometric mean in ms; resting heart rate's is bpm; a sleep score's or energy's is the device's own points. With `spread`, what labels `score` in units an athlete reads rather than standard deviations: `score` is z / 2 clamped to ±1, so ±1 sits two spreads either side of usual. Null exactly when `z` is.",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "spread": {
+                      "description": "One morning's spread around `usual`: the single-morning standard deviation `z` is measured in, in the same units, except HRV's, which is the standard deviation of ln HRV, so a reading k spreads from usual is usual × e^(k × spread). Null exactly when `z` is.",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "reason": {
                       "anyOf": [
                         {
@@ -900,6 +922,8 @@
                     "weight",
                     "z",
                     "deviationPct",
+                    "usual",
+                    "spread",
                     "reason"
                   ]
                 }
@@ -1823,7 +1847,7 @@
                   "type": "string"
                 },
                 "detail": {
-                  "description": "The mechanism, and any citation. Null when the headline is all of it.",
+                  "description": "How the rule works, with the athlete's own numbers. Null when the headline is all of it.",
                   "anyOf": [
                     {
                       "type": "string"
@@ -1832,6 +1856,10 @@
                       "type": "null"
                     }
                   ]
+                },
+                "evidence": {
+                  "description": "What the rule rests on: a study and who it studied, or that the number is a convention. Absent where the reason carries none.",
+                  "type": "string"
                 }
               },
               "required": [
@@ -2521,7 +2549,7 @@
                       "type": "string"
                     },
                     "detail": {
-                      "description": "The mechanism, and any citation. Null when the headline is all of it.",
+                      "description": "How the rule works, with the athlete's own numbers. Null when the headline is all of it.",
                       "anyOf": [
                         {
                           "type": "string"
@@ -2530,6 +2558,10 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "evidence": {
+                      "description": "What the rule rests on: a study and who it studied, or that the number is a convention. Absent where the reason carries none.",
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -3621,7 +3653,7 @@
                       "type": "string"
                     },
                     "detail": {
-                      "description": "The mechanism, and any citation. Null when the headline is all of it.",
+                      "description": "How the rule works, with the athlete's own numbers. Null when the headline is all of it.",
                       "anyOf": [
                         {
                           "type": "string"
@@ -3630,6 +3662,10 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "evidence": {
+                      "description": "What the rule rests on: a study and who it studied, or that the number is a convention. Absent where the reason carries none.",
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -10069,6 +10105,28 @@
                         }
                       ]
                     },
+                    "usual": {
+                      "description": "The athlete's usual for this signal, in the reading's own units: the baseline `z` was judged against. HRV's (`hrv`, `hrvSdnn`) is the geometric mean in ms; resting heart rate's is bpm; a sleep score's or energy's is the device's own points. With `spread`, what labels `score` in units an athlete reads rather than standard deviations: `score` is z / 2 clamped to ±1, so ±1 sits two spreads either side of usual. Null exactly when `z` is.",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "spread": {
+                      "description": "One morning's spread around `usual`: the single-morning standard deviation `z` is measured in, in the same units, except HRV's, which is the standard deviation of ln HRV, so a reading k spreads from usual is usual × e^(k × spread). Null exactly when `z` is.",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "reason": {
                       "anyOf": [
                         {
@@ -10089,6 +10147,8 @@
                     "weight",
                     "z",
                     "deviationPct",
+                    "usual",
+                    "spread",
                     "reason"
                   ]
                 }
@@ -13702,7 +13762,18 @@
                 }
               },
               "windDownFromHour": {
-                "description": "The hour on the athlete's own clock they chose to be off screens by, 18-23 or 0-2, or null for not set. A convention the athlete picked, never a target Orodell derived: no published study supports a particular cutoff, and the one popularly quoted was tested as a behaviour and did not hold up. Nothing is measured against it but what the athlete reports, and nothing about it reaches a prescription.",
+                "description": "The whole hour of `windDownFromMinute` (21:45 reads as 21), or null for not set. For apps from before quarter hours; read `windDownFromMinute` instead.",
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "windDownFromMinute": {
+                "description": "The time on the athlete's own clock they chose to be off screens by, in minutes after midnight (1290 is 21:30): 18:00 to 23:45 or 00:00 to 02:45, on a quarter hour, or null for not set. A convention the athlete picked, never a target Orodell derived: no published study supports a particular cutoff, and the one popularly quoted was tested as a behaviour and did not hold up. Nothing is measured against it but what the athlete reports, and nothing about it reaches a prescription.",
                 "anyOf": [
                   {
                     "type": "integer"
@@ -18693,7 +18764,7 @@
     {
       "name": "get_patterns",
       "title": "Patterns from the daily updates",
-      "description": "What the athlete's daily updates add up to over the last 90 days: for each thing they can note about a night (drinks, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom), how the next morning's one fixed reading compared with ordinary nights, with yesterday's training accounted for. Each card's `state` says whether it has enough nights (collecting), shows a difference (pattern), shows none (no_difference) or can't tell yet (unclear). Pass `text` and `cantTell` on together, as written: these compare one person's nights, so never say something caused a reading, and never turn a card into advice beyond it. Also the running or latest 14-night experiment and the ones on offer. None of it changes training.",
+      "description": "What the athlete's daily updates add up to over the last 90 days: for each thing they can note about a night (drinks, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom), how the next morning's one fixed reading compared with the other answered nights (any night that didn't note it), with yesterday's training accounted for. Each card's `state` says whether it has enough nights (collecting), shows a difference (pattern), shows none (no_difference) or can't tell yet (unclear). Pass `text` and `cantTell` on together, as written: these compare one person's nights, so never say something caused a reading, and never turn a card into advice beyond it. Also the running or latest 14-night experiment and the ones on offer. None of it changes training.",
       "scope": "checkins:read",
       "readOnly": true,
       "annotations": {
@@ -18743,7 +18814,7 @@
                   "type": "integer"
                 },
                 "comparisonNights": {
-                  "description": "Answered \"Nothing unusual\" nights in the last 90 days with a reading.",
+                  "description": "Answered nights in the last 90 days without the exposure (and not woken), with a reading.",
                   "type": "integer"
                 },
                 "neededExposureNights": {
@@ -18751,6 +18822,42 @@
                 },
                 "neededComparisonNights": {
                   "type": "integer"
+                },
+                "progress": {
+                  "description": "The comparison's two sides as rows, the nights with the exposure first, then those without. Draw each as its label over a bar of withReading toward needed, with its text.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "description": "The side, named to read without the card's title: \"Stressful day\", \"No stressful day\".",
+                        "type": "string"
+                      },
+                      "nights": {
+                        "description": "Answered nights on this side in the last 90 days, with or without the outcome's reading.",
+                        "type": "integer"
+                      },
+                      "withReading": {
+                        "description": "Those whose morning has the outcome's reading: what the comparison can use.",
+                        "type": "integer"
+                      },
+                      "needed": {
+                        "description": "How many with the reading the comparison needs on this side.",
+                        "type": "integer"
+                      },
+                      "text": {
+                        "description": "\"6 nights · 3 with HRV of 6 needed\".",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "nights",
+                      "withReading",
+                      "needed",
+                      "text"
+                    ]
+                  }
                 },
                 "effect": {
                   "description": "The difference with yesterday's training accounted for, in `unit` (HRV as a percentage). Null while collecting.",
@@ -18791,11 +18898,11 @@
                   "type": "string"
                 },
                 "cantTell": {
-                  "description": "What the comparison can't tell. Always shown with the card.",
+                  "description": "What this card's nights shared that the comparison can't separate from the exposure (\"On most of those nights you also noted …\"), or an empty string when nothing did: draw nothing then. That any comparison of one's own nights can't say what caused a difference is the screen's to say once, not each card's.",
                   "type": "string"
                 },
                 "dose": {
-                  "description": "Drinks only: ordinary nights, 1, 2, and 3 or more, as description.",
+                  "description": "Drinks only: no drinks (any answered night without the chip), 1, 2, and 3 or more, as description.",
                   "anyOf": [
                     {
                       "type": "array",
@@ -18848,6 +18955,7 @@
                 "comparisonNights",
                 "neededExposureNights",
                 "neededComparisonNights",
+                "progress",
                 "effect",
                 "low",
                 "high",
@@ -19059,7 +19167,7 @@
         "type": "object",
         "properties": {
           "feel": {
-            "description": "How the athlete says they feel this morning, in their words mapped to 1 Wrecked, 2 Flat, 3 OK, 4 Good, 5 Ready to go. Ask; never infer it from readings.",
+            "description": "How the athlete says they feel this morning, in their words mapped to 1 Spent, 2 Flat, 3 OK, 4 Good, 5 Fresh. Ask; never infer it from readings.",
             "type": "integer",
             "minimum": 1,
             "maximum": 5

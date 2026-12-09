@@ -454,7 +454,7 @@ Scope: `body:write`. Writes: adds data, and can't change or delete it. The same 
 
 ## `get_patterns` — Patterns from the daily updates
 
-What the athlete's daily updates add up to over the last 90 days: for each thing they can note about a night (drinks, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom), how the next morning's one fixed reading compared with ordinary nights, with yesterday's training accounted for. Each card's `state` says whether it has enough nights (collecting), shows a difference (pattern), shows none (no_difference) or can't tell yet (unclear). Pass `text` and `cantTell` on together, as written: these compare one person's nights, so never say something caused a reading, and never turn a card into advice beyond it. Also the running or latest 14-night experiment and the ones on offer. None of it changes training.
+What the athlete's daily updates add up to over the last 90 days: for each thing they can note about a night (drinks, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom), how the next morning's one fixed reading compared with the other answered nights (any night that didn't note it), with yesterday's training accounted for. Each card's `state` says whether it has enough nights (collecting), shows a difference (pattern), shows none (no_difference) or can't tell yet (unclear). Pass `text` and `cantTell` on together, as written: these compare one person's nights, so never say something caused a reading, and never turn a card into advice beyond it. Also the running or latest 14-night experiment and the ones on offer. None of it changes training.
 
 Scope: `checkins:read`. Read-only.
 
@@ -468,7 +468,7 @@ Scope: `checkins:write`. Writes: can change or take back something already there
 
 | Argument | Type | |
 | --- | --- | --- |
-| `feel` | integer (optional) | How the athlete says they feel this morning, in their words mapped to 1 Wrecked, 2 Flat, 3 OK, 4 Good, 5 Ready to go. Ask; never infer it from readings. min 1, max 5 |
+| `feel` | integer (optional) | How the athlete says they feel this morning, in their words mapped to 1 Spent, 2 Flat, 3 OK, 4 Good, 5 Fresh. Ask; never infer it from readings. min 1, max 5 |
 | `exposures` | array (optional) | What happened last night that the athlete mentions. Added to anything they already noted today; nothing they noted is removed. at most 9 |
 | `exposures[].key` | string | drinks (needs amount), caffeine_late (within 6 h of bed), stress (a stressful day), late_dinner (late or big), warm_bath (bath or shower before bed), hot_bedroom, screens_late, travel, woken (woken by someone). |
 | `exposures[].amount` | integer (optional) | Drinks only: 1–3, or 4 for 4 or more. min 1, max 4 |
