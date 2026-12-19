@@ -4828,24 +4828,6 @@
                   "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                   "type": "boolean"
                 },
-                "enduranceAfter": {
-                  "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
-                  "type": "object",
-                  "properties": {
-                    "modality": {
-                      "description": "The sport of the easy session.",
-                      "$ref": "#/$defs/__schema1"
-                    },
-                    "durationMin": {
-                      "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "modality",
-                    "durationMin"
-                  ]
-                },
                 "deload": {
                   "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
                   "type": "boolean"
@@ -5618,24 +5600,6 @@
                   "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                   "type": "boolean"
                 },
-                "enduranceAfter": {
-                  "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
-                  "type": "object",
-                  "properties": {
-                    "modality": {
-                      "description": "The sport of the easy session.",
-                      "$ref": "#/$defs/__schema1"
-                    },
-                    "durationMin": {
-                      "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "modality",
-                    "durationMin"
-                  ]
-                },
                 "deload": {
                   "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
                   "type": "boolean"
@@ -6166,24 +6130,6 @@
                   "strengthAfter": {
                     "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                     "type": "boolean"
-                  },
-                  "enduranceAfter": {
-                    "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
-                    "type": "object",
-                    "properties": {
-                      "modality": {
-                        "description": "The sport of the easy session.",
-                        "$ref": "#/$defs/__schema2"
-                      },
-                      "durationMin": {
-                        "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "modality",
-                      "durationMin"
-                    ]
                   },
                   "deload": {
                     "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -7041,24 +6987,6 @@
                 "strengthAfter": {
                   "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                   "type": "boolean"
-                },
-                "enduranceAfter": {
-                  "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
-                  "type": "object",
-                  "properties": {
-                    "modality": {
-                      "description": "The sport of the easy session.",
-                      "$ref": "#/$defs/__schema2"
-                    },
-                    "durationMin": {
-                      "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "modality",
-                    "durationMin"
-                  ]
                 },
                 "deload": {
                   "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
@@ -8396,24 +8324,6 @@
                   "strengthAfter": {
                     "description": "A strength session follows the day's endurance session: the strength floor is owed one, and it's offered once the ride or run is done.",
                     "type": "boolean"
-                  },
-                  "enduranceAfter": {
-                    "description": "An easy endurance session follows the day's lift: on a day planned as the lift and then an easy ride or run (at Strength and endurance equally), the session the projection counts after it. Absent on every other day.",
-                    "type": "object",
-                    "properties": {
-                      "modality": {
-                        "description": "The sport of the easy session.",
-                        "$ref": "#/$defs/__schema2"
-                      },
-                      "durationMin": {
-                        "description": "At the day's precision, like `durationMin`: exact on a session day, rounded to 5 minutes on an outline day.",
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "modality",
-                      "durationMin"
-                    ]
                   },
                   "deload": {
                     "description": "A planned volume cut: a recovery week, a taper or post-event recovery.",
