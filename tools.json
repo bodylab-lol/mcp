@@ -12183,6 +12183,966 @@
       }
     },
     {
+      "name": "get_home_air",
+      "title": "Home air",
+      "description": "The air in each room the athlete's room sensors (e.g. Airthings) are in, for questions like 'how was my bedroom overnight' or 'how's the living room air today'. Each room comes with its sensor and service. The room marked as where they sleep has its overnight summaries: each night's sleep window, newest first. Every other room has its waking-hours summaries: each day from the wake to the next sleep, or to now for today; wholeDay means there was no sleep record that day, so the whole day is summarised. Each reading (temperature °C, humidity %, CO2 ppm, radon Bq/m³, VOC ppb, PM2.5 and PM1 µg/m³, pressure hPa, light lux, sound dBA, where the sensor measures them) is its lowest, median and highest value and how many samples had it; a reading the sensor doesn't have is null. `attention` says why there's no overnight summary (no sleep room marked, no sensors listed, or the sleep room's sensor can't be read). Report the readings as plain values in the athlete's units. Orodell doesn't judge them, so don't call a reading too warm, high, poor or unhealthy, don't link one to how they slept or trained, and don't suggest changing the room.",
+      "scope": "training:read",
+      "readOnly": true,
+      "annotations": {
+        "title": "Home air",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "description": "How many days back from today.",
+            "default": 7,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "today": {
+            "description": "Today on the athlete's calendar, in their time zone.",
+            "$ref": "#/$defs/__schema0"
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "description": "The connected service the sensor belongs to (e.g. airthings)."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "The service's name."
+                },
+                "sensor": {
+                  "type": "object",
+                  "properties": {
+                    "serialNumber": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The athlete's own name for the sensor."
+                    },
+                    "productName": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The sensor's model."
+                    }
+                  },
+                  "required": [
+                    "serialNumber",
+                    "name",
+                    "productName"
+                  ]
+                },
+                "room": {
+                  "type": "string",
+                  "description": "The room, as the athlete says: bedroom, living_room, office, kitchen or other."
+                },
+                "roomName": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The athlete's own name for the room, when they gave one."
+                },
+                "sleepsHere": {
+                  "type": "boolean",
+                  "description": "Whether this is where the athlete sleeps."
+                },
+                "state": {
+                  "type": "string",
+                  "description": "ok, gone (the service no longer lists it) or unavailable (the service won't share its readings)."
+                },
+                "overnight": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "$ref": "#/$defs/__schema0"
+                          },
+                          "start": {
+                            "type": "string",
+                            "description": "When the stretch starts (ISO-8601 UTC)."
+                          },
+                          "end": {
+                            "type": "string",
+                            "description": "When it ends."
+                          },
+                          "tempC": {
+                            "description": "Air temperature, °C. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "humidityPct": {
+                            "description": "Relative humidity, %. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "co2Ppm": {
+                            "description": "Carbon dioxide, ppm. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "radonBqM3": {
+                            "description": "Radon, short-term average, Bq/m³. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "vocPpb": {
+                            "description": "Volatile organic compounds, ppb. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pm25UgM3": {
+                            "description": "Fine particulate matter (PM2.5), µg/m³. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pm1UgM3": {
+                            "description": "Fine particulate matter (PM1), µg/m³. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pressureHpa": {
+                            "description": "Air pressure, hPa. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "lux": {
+                            "description": "Light, lux. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "soundDba": {
+                            "description": "Sound level, dBA. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "start",
+                          "end",
+                          "tempC",
+                          "humidityPct",
+                          "co2Ppm",
+                          "radonBqM3",
+                          "vocPpb",
+                          "pm25UgM3",
+                          "pm1UgM3",
+                          "pressureHpa",
+                          "lux",
+                          "soundDba"
+                        ],
+                        "description": "One night's sleep window in the room the athlete sleeps in."
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "For the room the athlete sleeps in: each night, newest first. Null for every other room."
+                },
+                "waking": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "$ref": "#/$defs/__schema0"
+                          },
+                          "start": {
+                            "type": "string",
+                            "description": "When the stretch starts (ISO-8601 UTC)."
+                          },
+                          "end": {
+                            "type": "string",
+                            "description": "When it ends."
+                          },
+                          "wholeDay": {
+                            "type": "boolean",
+                            "description": "No sleep record ended that morning, so the stretch is the whole day rather than the waking hours."
+                          },
+                          "tempC": {
+                            "description": "Air temperature, °C. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "humidityPct": {
+                            "description": "Relative humidity, %. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "co2Ppm": {
+                            "description": "Carbon dioxide, ppm. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "radonBqM3": {
+                            "description": "Radon, short-term average, Bq/m³. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "vocPpb": {
+                            "description": "Volatile organic compounds, ppb. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pm25UgM3": {
+                            "description": "Fine particulate matter (PM2.5), µg/m³. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pm1UgM3": {
+                            "description": "Fine particulate matter (PM1), µg/m³. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pressureHpa": {
+                            "description": "Air pressure, hPa. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "lux": {
+                            "description": "Light, lux. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "soundDba": {
+                            "description": "Sound level, dBA. Null when no sample in the stretch has it, which includes a sensor that doesn't measure it.",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "min": {
+                                    "description": "The stretch's lowest sample.",
+                                    "type": "number"
+                                  },
+                                  "median": {
+                                    "description": "The stretch's median sample.",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "description": "The stretch's highest sample.",
+                                    "type": "number"
+                                  },
+                                  "samples": {
+                                    "description": "How many samples had this reading.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "min",
+                                  "median",
+                                  "max",
+                                  "samples"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "start",
+                          "end",
+                          "wholeDay",
+                          "tempC",
+                          "humidityPct",
+                          "co2Ppm",
+                          "radonBqM3",
+                          "vocPpb",
+                          "pm25UgM3",
+                          "pm1UgM3",
+                          "pressureHpa",
+                          "lux",
+                          "soundDba"
+                        ],
+                        "description": "One day's waking hours, from that day's wake to the next sleep, or to now for today."
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "For every other room: each day's waking hours, newest first. Null for the sleep room."
+                }
+              },
+              "required": [
+                "provider",
+                "label",
+                "sensor",
+                "room",
+                "roomName",
+                "sleepsHere",
+                "state",
+                "overnight",
+                "waking"
+              ]
+            },
+            "description": "Every room sensor, the room the athlete sleeps in first."
+          },
+          "attention": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "choose_sleep_room: no room is marked as where the athlete sleeps. no_sensors_listed: no sensor can be read. sensor_unavailable: the sleep room's sensor can't be read."
+                  },
+                  "sensorName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "canChoose": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "label",
+                  "reason",
+                  "sensorName",
+                  "canChoose"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the overnight summary can't be given although a room sensor is connected; null otherwise."
+          }
+        },
+        "required": [
+          "today",
+          "rooms",
+          "attention"
+        ],
+        "$defs": {
+          "__schema0": {
+            "description": "A day on the athlete's own calendar: YYYY-MM-DD, no time zone.",
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    {
       "name": "get_daily_steps",
       "title": "Daily steps",
       "description": "Steps counted each day, newest first, with the source each count came from, and the mean of the last seven complete days. Use for 'how much have I moved outside training lately?'. Each day is one source's count, never several devices added together; days without a count are absent, not zero. Today's count is marked partial and is only so far. A whoop count is a cycle, which runs from one sleep to the next, dated by the morning that sleep ended. Recorded sessions' steps are inside these totals, and nothing in Orodell's prescription reads steps. For steps beside other series, or a chosen range, use get_measurements.",

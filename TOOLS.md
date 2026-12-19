@@ -199,6 +199,16 @@ Scope: `training:read`. Read-only.
 | --- | --- | --- |
 | `days` | integer (optional) | How many days back from today. min 7, max 365, default 28 |
 
+## `get_home_air` — Home air
+
+The air in each room the athlete's room sensors (e.g. Airthings) are in, for questions like 'how was my bedroom overnight' or 'how's the living room air today'. Each room comes with its sensor and service. The room marked as where they sleep has its overnight summaries: each night's sleep window, newest first. Every other room has its waking-hours summaries: each day from the wake to the next sleep, or to now for today; wholeDay means there was no sleep record that day, so the whole day is summarised. Each reading (temperature °C, humidity %, CO2 ppm, radon Bq/m³, VOC ppb, PM2.5 and PM1 µg/m³, pressure hPa, light lux, sound dBA, where the sensor measures them) is its lowest, median and highest value and how many samples had it; a reading the sensor doesn't have is null. `attention` says why there's no overnight summary (no sleep room marked, no sensors listed, or the sleep room's sensor can't be read). Report the readings as plain values in the athlete's units. Orodell doesn't judge them, so don't call a reading too warm, high, poor or unhealthy, don't link one to how they slept or trained, and don't suggest changing the room.
+
+Scope: `training:read`. Read-only.
+
+| Argument | Type | |
+| --- | --- | --- |
+| `days` | integer (optional) | How many days back from today. min 1, max 14, default 7 |
+
 ## `get_daily_steps` — Daily steps
 
 Steps counted each day, newest first, with the source each count came from, and the mean of the last seven complete days. Use for 'how much have I moved outside training lately?'. Each day is one source's count, never several devices added together; days without a count are absent, not zero. Today's count is marked partial and is only so far. A whoop count is a cycle, which runs from one sleep to the next, dated by the morning that sleep ended. Recorded sessions' steps are inside these totals, and nothing in Orodell's prescription reads steps. For steps beside other series, or a chosen range, use get_measurements.

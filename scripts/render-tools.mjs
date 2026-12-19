@@ -1,5 +1,5 @@
 // Renders TOOLS.md from tools.json, which is generated from the server's
-// source (packages/mcp in the private monorepo: `npm run tools`).
+// source (crates/api in the private monorepo: `pnpm mcp-tools`).
 //
 //   node scripts/render-tools.mjs
 
