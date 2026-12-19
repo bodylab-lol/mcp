@@ -859,7 +859,7 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. A device's sleep score and energy are the latest reading against the 60 days before it. Null when the signal isn't judged against a baseline: sleep time, read in minutes against the athlete's median, and a sleep score or energy with fewer than 10 earlier readings, or none that differ, which is scored on the device's own scale instead.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 28 days before that week (60 when those 28 hold fewer than 10 readings), in the spread of single mornings. A device's sleep score and energy are the latest reading against the 60 days before it. Null when the signal isn't judged against a baseline: sleep time, read in minutes against the athlete's median, and a sleep score or energy with fewer than 10 earlier readings, or none that differ, which is scored on the device's own scale instead.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -870,7 +870,7 @@
                       ]
                     },
                     "deviationPct": {
-                      "description": "For an HRV row (`hrv` or `hrvSdnn`) that scored: its 7-day average against the athlete's usual (the 60 days before that week), in percent, from the geometric means: −13 is 13% below. What to show an athlete for HRV in place of `z`, since it needs no statistics and matches what their own device's app shows. Null for every other row and state.",
+                      "description": "For an HRV row (`hrv` or `hrvSdnn`) that scored: its 7-day average against the athlete's usual (the 28 days before that week, or 60 when those 28 hold fewer than 10 readings), in percent, from the geometric means: −13 is 13% below. What to show an athlete for HRV in place of `z`, since it needs no statistics and matches what their own device's app shows. Null for every other row and state.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -929,7 +929,7 @@
                 }
               },
               "hrvZ": {
-                "description": "Overnight HRV's 7-day mean against the 60 days before that week, in single-morning SDs: the `z` of the `hrv` contributor. Null unless that term scored; never the Apple Watch estimate's.",
+                "description": "Overnight HRV's 7-day mean against the 28 days before that week (60 when those 28 hold fewer than 10 readings), in single-morning SDs: the `z` of the `hrv` contributor. Null unless that term scored; never the Apple Watch estimate's.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -940,7 +940,7 @@
                 ]
               },
               "restingHrDelta": {
-                "description": "Resting heart rate's 7-day mean minus its baseline (the 60 days before that week), in bpm. Null unless resting heart rate scored.",
+                "description": "Resting heart rate's 7-day mean minus its baseline (the 28 days before that week, or 60 when those 28 hold fewer than 10 readings), in bpm. Null unless resting heart rate scored.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -951,7 +951,7 @@
                 ]
               },
               "restingHrRaised": {
-                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does, or a red run whose HRV keeps falling. Absent means not raised.",
+                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 28 mornings before it (60 when those 28 hold fewer than 10 readings), whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does, or a red run whose HRV keeps falling. Absent means not raised.",
                 "type": "boolean"
               },
               "restingHrHeld": {
@@ -966,6 +966,43 @@
                 "description": "Mornings in a row, ending this one, that were amber only because resting heart rate's 7-day mean was above the athlete's usual. 0 on any other morning. From 14 the rationale says how long; it changes nothing about the session.",
                 "type": "integer",
                 "minimum": 0
+              },
+              "hrvChange": {
+                "description": "What the athlete put HRV's lasting low down to, answering the Daily Update's `hrv_change` step, while that low lasts: null once HRV has been back inside its band for a week of mornings or gone three weeks without a reading, and while nothing has been answered. Shown beside the HRV row. It changes nothing: not the baseline, the band, the score or the session.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "description": "The answer given. Known values: moved, device, unwell, training, stress, nothing. Treat unknown values as \"other\".",
+                        "type": "string"
+                      },
+                      "label": {
+                        "description": "The answer in words, to show as given: \"Life stress\".",
+                        "type": "string"
+                      },
+                      "notedOn": {
+                        "description": "The morning it was given.",
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "since": {
+                        "description": "The first low morning of the stretch it answers, which the answer stays with until a week back in the usual range or three weeks without a reading. Not always where the headline's weeks count from: those start at the earliest low of the first 21 mornings with a reading in the stretch of which 14 were low, which can be later than this.",
+                        "type": "string",
+                        "format": "date"
+                      }
+                    },
+                    "required": [
+                      "reason",
+                      "label",
+                      "notedOn",
+                      "since"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -10084,7 +10121,7 @@
                       "type": "number"
                     },
                     "z": {
-                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 60 days before that week, in the spread of single mornings. A device's sleep score and energy are the latest reading against the 60 days before it. Null when the signal isn't judged against a baseline: sleep time, read in minutes against the athlete's median, and a sleep score or energy with fewer than 10 earlier readings, or none that differ, which is scored on the device's own scale instead.",
+                      "description": "Signed deviation from this signal's own rolling baseline in standard deviations, in the direction of the reading: resting heart rate above baseline is positive, though that's the unfavourable direction — `score` is the field that always points the same way. HRV's and resting heart rate's are each the 7-day mean against the 28 days before that week (60 when those 28 hold fewer than 10 readings), in the spread of single mornings. A device's sleep score and energy are the latest reading against the 60 days before it. Null when the signal isn't judged against a baseline: sleep time, read in minutes against the athlete's median, and a sleep score or energy with fewer than 10 earlier readings, or none that differ, which is scored on the device's own scale instead.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -10095,7 +10132,7 @@
                       ]
                     },
                     "deviationPct": {
-                      "description": "For an HRV row (`hrv` or `hrvSdnn`) that scored: its 7-day average against the athlete's usual (the 60 days before that week), in percent, from the geometric means: −13 is 13% below. What to show an athlete for HRV in place of `z`, since it needs no statistics and matches what their own device's app shows. Null for every other row and state.",
+                      "description": "For an HRV row (`hrv` or `hrvSdnn`) that scored: its 7-day average against the athlete's usual (the 28 days before that week, or 60 when those 28 hold fewer than 10 readings), in percent, from the geometric means: −13 is 13% below. What to show an athlete for HRV in place of `z`, since it needs no statistics and matches what their own device's app shows. Null for every other row and state.",
                       "anyOf": [
                         {
                           "type": "number"
@@ -10154,7 +10191,7 @@
                 }
               },
               "hrvZ": {
-                "description": "Overnight HRV's 7-day mean against the 60 days before that week, in single-morning SDs: the `z` of the `hrv` contributor. Null unless that term scored; never the Apple Watch estimate's.",
+                "description": "Overnight HRV's 7-day mean against the 28 days before that week (60 when those 28 hold fewer than 10 readings), in single-morning SDs: the `z` of the `hrv` contributor. Null unless that term scored; never the Apple Watch estimate's.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -10165,7 +10202,7 @@
                 ]
               },
               "restingHrDelta": {
-                "description": "Resting heart rate's 7-day mean minus its baseline (the 60 days before that week), in bpm. Null unless resting heart rate scored.",
+                "description": "Resting heart rate's 7-day mean minus its baseline (the 28 days before that week, or 60 when those 28 hold fewer than 10 readings), in bpm. Null unless resting heart rate scored.",
                 "anyOf": [
                   {
                     "type": "number"
@@ -10176,7 +10213,7 @@
                 ]
               },
               "restingHrRaised": {
-                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 60 mornings before it, whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does, or a red run whose HRV keeps falling. Absent means not raised.",
+                "description": "This morning and the one before each had a resting heart rate at least 3 bpm or 1.5 SD over the 28 mornings before it (60 when those 28 hold fewer than 10 readings), whichever is more. Holds the band at amber at least; it never makes a rest day, which only a reported illness does, or a red run whose HRV keeps falling. Absent means not raised.",
                 "type": "boolean"
               },
               "restingHrHeld": {
@@ -10191,6 +10228,43 @@
                 "description": "Mornings in a row, ending this one, that were amber only because resting heart rate's 7-day mean was above the athlete's usual. 0 on any other morning. From 14 the rationale says how long; it changes nothing about the session.",
                 "type": "integer",
                 "minimum": 0
+              },
+              "hrvChange": {
+                "description": "What the athlete put HRV's lasting low down to, answering the Daily Update's `hrv_change` step, while that low lasts: null once HRV has been back inside its band for a week of mornings or gone three weeks without a reading, and while nothing has been answered. Shown beside the HRV row. It changes nothing: not the baseline, the band, the score or the session.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "description": "The answer given. Known values: moved, device, unwell, training, stress, nothing. Treat unknown values as \"other\".",
+                        "type": "string"
+                      },
+                      "label": {
+                        "description": "The answer in words, to show as given: \"Life stress\".",
+                        "type": "string"
+                      },
+                      "notedOn": {
+                        "description": "The morning it was given.",
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "since": {
+                        "description": "The first low morning of the stretch it answers, which the answer stays with until a week back in the usual range or three weeks without a reading. Not always where the headline's weeks count from: those start at the earliest low of the first 21 mornings with a reading in the stretch of which 14 were low, which can be later than this.",
+                        "type": "string",
+                        "format": "date"
+                      }
+                    },
+                    "required": [
+                      "reason",
+                      "label",
+                      "notedOn",
+                      "since"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -12167,11 +12241,49 @@
                 "source"
               ]
             }
+          },
+          "hrvChange": {
+            "description": "What the athlete put a lasting low in HRV down to, answering the Daily Update's `hrv_change` step, while that low lasts (readiness's HRV has read below its band on 14 of the last 21 scored mornings, until a week of scored mornings back inside it or three weeks without one); null otherwise. It explains the readings and changes nothing.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "description": "The answer given. Known values: moved, device, unwell, training, stress, nothing. Treat unknown values as \"other\".",
+                    "type": "string"
+                  },
+                  "label": {
+                    "description": "The answer in words, to show as given: \"Life stress\".",
+                    "type": "string"
+                  },
+                  "notedOn": {
+                    "description": "The morning it was given.",
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "since": {
+                    "description": "The first low morning of the stretch it answers, which the answer stays with until a week back in the usual range or three weeks without a reading. Not always where the headline's weeks count from: those start at the earliest low of the first 21 mornings with a reading in the stretch of which 14 were low, which can be later than this.",
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": [
+                  "reason",
+                  "label",
+                  "notedOn",
+                  "since"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "today",
-          "entries"
+          "entries",
+          "hrvChange"
         ],
         "$defs": {
           "__schema0": {
@@ -20112,7 +20224,7 @@
     {
       "name": "record_daily_update",
       "title": "Record today's daily update",
-      "description": "Records what the athlete tells you about this morning and last night: how they feel (1–5), what happened (drinks with an amount, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom, late screens, travel, being woken), or that it was an ordinary night. Ask; never infer an answer from readings. Today only. Anything the athlete already noted in Orodell today is read first and kept, and an ordinary night is never recorded over something they noted. It can't record an illness, an injury or a period start and refuses to try; they do that in the app. It explains readings over time and never changes today's session. Check with the athlete before calling, then read `recorded` back.",
+      "description": "Records what the athlete tells you about this morning and last night: how they feel (1–5), what happened (drinks with an amount, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom, late screens, travel, being woken), or that it was an ordinary night; and, once HRV has read lower than usual on most mornings for two to three weeks (Orodell's daily update then asks \"Has something changed?\"), what the athlete puts that down to (hrvChange), which is refused when there's no such stretch. Ask; never infer an answer from readings. Today only. Anything the athlete already noted in Orodell today is read first and kept, and an ordinary night is never recorded over something they noted. It can't record an illness, an injury or a period start and refuses to try; they do that in the app. It explains readings over time and never changes today's session. Check with the athlete before calling, then read `recorded` back.",
       "scope": "checkins:write",
       "readOnly": false,
       "replaces": true,
@@ -20169,6 +20281,18 @@
           "nothingUnusual": {
             "description": "True when the athlete says last night was ordinary. Refused if they already noted something today.",
             "type": "boolean"
+          },
+          "hrvChange": {
+            "description": "Only once HRV has read lower than usual on most mornings for two to three weeks: what the athlete puts that down to, in their words mapped to moved (moved, or at altitude), device (a new device, or wearing it differently), unwell (unwell, or a medication), training (a hard block of training), stress (life stress) or nothing (nothing they can think of). Ask; never infer it. It explains the readings and changes no baseline, readiness or session.",
+            "type": "string",
+            "enum": [
+              "moved",
+              "device",
+              "unwell",
+              "training",
+              "stress",
+              "nothing"
+            ]
           }
         },
         "additionalProperties": {}
@@ -20237,13 +20361,37 @@
                     "amount"
                   ]
                 }
+              },
+              "hrvChange": {
+                "description": "What the athlete put HRV's lasting low down to, given today; null when nothing was.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "reason",
+                      "label"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
               "status",
               "feel",
               "nothingUnusual",
-              "exposures"
+              "exposures",
+              "hrvChange"
             ]
           },
           "note": {

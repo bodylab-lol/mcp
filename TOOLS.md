@@ -472,7 +472,7 @@ _No arguments._
 
 ## `record_daily_update` — Record today's daily update
 
-Records what the athlete tells you about this morning and last night: how they feel (1–5), what happened (drinks with an amount, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom, late screens, travel, being woken), or that it was an ordinary night. Ask; never infer an answer from readings. Today only. Anything the athlete already noted in Orodell today is read first and kept, and an ordinary night is never recorded over something they noted. It can't record an illness, an injury or a period start and refuses to try; they do that in the app. It explains readings over time and never changes today's session. Check with the athlete before calling, then read `recorded` back.
+Records what the athlete tells you about this morning and last night: how they feel (1–5), what happened (drinks with an amount, late caffeine, a stressful day, a late dinner, a warm bath, a hot bedroom, late screens, travel, being woken), or that it was an ordinary night; and, once HRV has read lower than usual on most mornings for two to three weeks (Orodell's daily update then asks "Has something changed?"), what the athlete puts that down to (hrvChange), which is refused when there's no such stretch. Ask; never infer an answer from readings. Today only. Anything the athlete already noted in Orodell today is read first and kept, and an ordinary night is never recorded over something they noted. It can't record an illness, an injury or a period start and refuses to try; they do that in the app. It explains readings over time and never changes today's session. Check with the athlete before calling, then read `recorded` back.
 
 Scope: `checkins:write`. Writes: can change or take back something already there, and the same call again lands on the same state, so a retry is safe. It never deletes anything, and never touches your training history.
 
@@ -483,6 +483,7 @@ Scope: `checkins:write`. Writes: can change or take back something already there
 | `exposures[].key` | string | drinks (needs amount), caffeine_late (within 6 h of bed), stress (a stressful day), late_dinner (late or big), warm_bath (bath or shower before bed), hot_bedroom, screens_late, travel, woken (woken by someone). |
 | `exposures[].amount` | integer (optional) | Drinks only: 1–3, or 4 for 4 or more. min 1, max 4 |
 | `nothingUnusual` | boolean (optional) | True when the athlete says last night was ordinary. Refused if they already noted something today. |
+| `hrvChange` | string (optional) | Only once HRV has read lower than usual on most mornings for two to three weeks: what the athlete puts that down to, in their words mapped to moved (moved, or at altitude), device (a new device, or wearing it differently), unwell (unwell, or a medication), training (a hard block of training), stress (life stress) or nothing (nothing they can think of). Ask; never infer it. It explains the readings and changes no baseline, readiness or session. |
 
 # Prompts
 

@@ -87,7 +87,17 @@ the answers themselves need `checkins:read`.
   history). Readiness `band` is green, amber, red or unknown. Green
   means the morning readings sit within normal day-to-day variation of the
   athlete's own baseline, not that they're above it; a hard session on a
-  green morning is as planned.
+  green morning is as planned. That baseline is the four weeks of mornings
+  before the last seven (two months when four weeks hold too few readings),
+  the length the HRV-guided training studies used.
+- `readiness.hrvChange` (and `get_recovery`'s `hrvChange`) is set only during
+  a lasting HRV low, once the athlete has said what they put it down to: a
+  move or altitude, a new device or how it's worn, being unwell or a
+  medication, a hard block of training, life stress, or nothing. It explains
+  the reading; it never changes the band or the session. Mention it when
+  talking about their HRV, without judging the cause. If Orodell is asking
+  and the athlete tells you, record it with `record_daily_update`'s
+  `hrvChange`; `HRV_CHANGE_NOT_ASKED` means there's no such stretch now.
 - `excludedActivities` above zero means some sessions had no heart rate,
   effort rating or duration to score. The metrics read low; say so.
 - A reading, target or anchor that's `null` is unknown, not zero.
