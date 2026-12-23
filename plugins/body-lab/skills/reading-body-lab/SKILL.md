@@ -90,6 +90,13 @@ the answers themselves need `checkins:read`.
   green morning is as planned. That baseline is the four weeks of mornings
   before the last seven (two months when four weeks hold too few readings),
   the length the HRV-guided training studies used.
+- Quote `readiness.scoreOutOf100`, the score as the app shows it: 0 to 100,
+  with 50 the athlete's usual and Ready from 38, so 50 is an ordinary morning
+  and not a poor one. Don't quote `readiness.score`, the same number from −1
+  to +1. For a new athlete, until a contributor has a `usual` or time asleep
+  scores, 50 isn't their usual yet. It's Orodell's own score, not a device's
+  sleep or energy score. A morning at 38 or more can still be amber when
+  `restingHrRaised` holds it there: go by `band`.
 - `readiness.hrvChange` (and `get_recovery`'s `hrvChange`) is set only during
   a lasting HRV low, once the athlete has said what they put it down to: a
   move or altitude, a new device or how it's worn, being unwell or a

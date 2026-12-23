@@ -805,7 +805,7 @@
             "type": "object",
             "properties": {
               "band": {
-                "description": "Green from a score of -0.25. Below it, red with HRV scored (overnight HRV or its Apple Watch estimate) and amber without, so a morning scored without HRV is never red. With HRV the score alone never gives amber: `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
+                "description": "Green from a score of -0.25 (38 on `scoreOutOf100`). Below it, red with HRV scored (overnight HRV or its Apple Watch estimate) and amber without, so a morning scored without HRV is never red. With HRV the score alone never gives amber: `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -819,6 +819,19 @@
                 "anyOf": [
                   {
                     "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "scoreOutOf100": {
+                "description": "`score` as Orodell shows it to the athlete: a whole number from 0 to 100, 50 with every signal at its usual, green from 38. Quote this one, not `score`. It is Orodell's own number, not a device's sleep or energy score. For a new athlete, until a contributor has a `usual` or time asleep scores, 50 isn't their usual yet: device scores are measured from a fixed 65. Null when `score` is. Absent from an older server.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
                   },
                   {
                     "type": "null"
@@ -7864,7 +7877,7 @@
                 "type": "boolean"
               },
               "origin": {
-                "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
+                "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session), app (saved by a connected app) or hevy (copied from the athlete's Hevy routines when they asked). Known values: official, new, duplicate, session, app, hevy. Treat unknown values as \"other\".",
                 "type": "string"
               },
               "copiedFrom": {
@@ -9977,7 +9990,7 @@
             "type": "object",
             "properties": {
               "band": {
-                "description": "Green from a score of -0.25. Below it, red with HRV scored (overnight HRV or its Apple Watch estimate) and amber without, so a morning scored without HRV is never red. With HRV the score alone never gives amber: `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
+                "description": "Green from a score of -0.25 (38 on `scoreOutOf100`). Below it, red with HRV scored (overnight HRV or its Apple Watch estimate) and amber without, so a morning scored without HRV is never red. With HRV the score alone never gives amber: `restingHrRaised` holds a morning at amber at least. Red prescribes an easy session, with a rest day only once red has lasted 3 mornings and HRV's 7-day mean is still falling, once in a run of red mornings.",
                 "type": "string",
                 "enum": [
                   "green",
@@ -9991,6 +10004,19 @@
                 "anyOf": [
                   {
                     "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "scoreOutOf100": {
+                "description": "`score` as Orodell shows it to the athlete: a whole number from 0 to 100, 50 with every signal at its usual, green from 38. Quote this one, not `score`. It is Orodell's own number, not a device's sleep or energy score. For a new athlete, until a contributor has a `usual` or time asleep scores, 50 isn't their usual yet: device scores are measured from a fixed 65. Null when `score` is. Absent from an older server.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
                   },
                   {
                     "type": "null"
@@ -16634,7 +16660,7 @@
                     "type": "boolean"
                   },
                   "origin": {
-                    "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
+                    "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session), app (saved by a connected app) or hevy (copied from the athlete's Hevy routines when they asked). Known values: official, new, duplicate, session, app, hevy. Treat unknown values as \"other\".",
                     "type": "string"
                   },
                   "copiedFrom": {
@@ -16944,7 +16970,7 @@
                 "type": "boolean"
               },
               "origin": {
-                "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session) or app (saved by a connected app). Known values: official, new, duplicate, session, app. Treat unknown values as \"other\".",
+                "description": "How it began: official for Orodell's own; new, duplicate, session (saved from a logged session), app (saved by a connected app) or hevy (copied from the athlete's Hevy routines when they asked). Known values: official, new, duplicate, session, app, hevy. Treat unknown values as \"other\".",
                 "type": "string"
               },
               "copiedFrom": {
